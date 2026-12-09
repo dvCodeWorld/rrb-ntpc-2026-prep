@@ -1,0 +1,87 @@
+{
+ "_note": "Hand-rebuilt Testbook 2026 questions whose fractions came out of the PDF text layer as split digits. Each answer was re-derived by hand (see comment) and matches the paper's key. Applied by scripts/merge_testbook_pyq.py --fixes=... \"c\" is the section index (1 = Mathematics).",
+ "20260327_shift1_english.pdf#39": {
+  "q": "At what rate per annum will a sum of money become five times itself in 6 years under simple interest?",
+  "o": [
+   "33 1/3%",
+   "64 2/3%",
+   "66 2/3%",
+   "68 1/3%"
+  ],
+  "a": 2,
+  "check": "SI = 4P in 6 years -> 400/6 = 66 2/3%",
+  "c": 1
+ },
+ "20260325_shift2_english.pdf#87": {
+  "q": "At what rate per annum will a sum of money become five times itself in 11 years under simple interest?",
+  "o": [
+   "36 4/11%",
+   "34 4/11%",
+   "38 8/11%",
+   "72 8/11%"
+  ],
+  "a": 0,
+  "check": "400/11 = 36 4/11%",
+  "c": 1
+ },
+ "20260327_shift2_english.pdf#13": {
+  "q": "Three solid cubes whose edges measure 1 cm, 6 cm, and 8 cm, respectively, are melted and recast into a single cube. What is the length (in cm) of the diagonal of the cube?",
+  "o": [
+   "8√3",
+   "8√2",
+   "9√2",
+   "9√3"
+  ],
+  "a": 3,
+  "check": "1 + 216 + 512 = 729 -> edge 9 -> diagonal 9√3",
+  "c": 1
+ },
+ "20260325_shift2_english.pdf#73": {
+  "q": "A boat goes 20,000 m upstream and 44,000 m downstream in 8 hours while it goes 15,000 m upstream and 22,000 m downstream in 5 hours. The speed of boat in still water is:",
+  "o": [
+   "2 1/9 m/s",
+   "2 2/9 m/s",
+   "3 2/9 m/s",
+   "3 4/9 m/s"
+  ],
+  "a": 1,
+  "check": "upstream 25/18 m/s, downstream 55/18 m/s -> boat (25/18 + 55/18)/2 = 20/9 = 2 2/9 m/s",
+  "c": 1
+ },
+ "20260327_shift2_english.pdf#32": {
+  "q": "A, B, and C can complete a task in 12 days, 15 days, and 18 days, respectively. B works every day and A and C work on alternate days, beginning with C on the first day. How many days will it take to do the task?",
+  "o": [
+   "7 11/27",
+   "7 17/27",
+   "7 5/27",
+   "7 7/27"
+  ],
+  "a": 0,
+  "check": "work 180: A 15, B 12, C 10 per day; 2 days = 49; 7 days = 147 + 22 = 169; 11 left on day 8 (A+B = 27) -> 7 11/27",
+  "c": 1
+ },
+ "20260322_shift1_english.pdf#82": {
+  "q": "Find the solution of the following system of linear equations: x + 4y + 2z = 12, 2x − y + z = 3, x + y − z = 0",
+  "o": [
+   "x = 1, y = 3/2, z = 5/2",
+   "x = 3/2, y = 1, z = 5/2",
+   "x = 1, y = 5/2, z = 3/2",
+   "x = 5/2, y = 1, z = 3/2"
+  ],
+  "a": 0,
+  "check": "1 + 6 + 5 = 12; 2 − 1.5 + 2.5 = 3; 1 + 1.5 − 2.5 = 0",
+  "c": 1
+ },
+ "20260325_shift2_english.pdf#98": {
+  "q": "Solve the following system of equations: x + 2y + 4z = 14, x + 2y + z = 7, 2x + y + 2z = 2",
+  "o": [
+   "x = −10/3, y = 3, z = 7/3",
+   "x = −10/3, y = 4, z = 8/3",
+   "x = −10/3, y = 4, z = 7/3",
+   "x = −11/3, y = 3, z = 7/3"
+  ],
+  "a": 2,
+  "check": "3z = 7 -> z = 7/3; x + 2y = 14/3, 2x + y = −8/3 -> y = 4, x = −10/3",
+  "c": 1
+ }
+}

@@ -1,4 +1,4 @@
-import { matchesSubCategory } from '../data/syllabus';
+import { ALL_CATEGORIES, matchesSubCategory, NTPC_CATEGORIES } from '../data/syllabus';
 import type {
   CategoryScore,
   ExamCategory,
@@ -126,9 +126,8 @@ export function buildPresetMockTest(
         { category: 'General Intelligence & Reasoning', ratio: 35 / 120 },
       ];
 
-  const nonCbatQuestions = allQuestions.filter(
-    (q) => q.category !== 'Station Master Special — CBAT',
-  );
+  // NTPC mocks use NTPC sections only (Station Master CEN 08/2026 sections have their own mock).
+  const nonCbatQuestions = allQuestions.filter((q) => NTPC_CATEGORIES.includes(q.category));
   const maxPossible = nonCbatQuestions.length;
   const targetTotal = Math.min(requestedCount ?? 30, maxPossible);
 
@@ -251,12 +250,7 @@ export function evaluateTestAttempt(
   responses: Record<string, QuestionResponse>,
   timeTakenSeconds: number,
 ): TestAttempt {
-  const categoryOrder: ExamCategory[] = [
-    'General Awareness',
-    'Mathematics',
-    'General Intelligence & Reasoning',
-    'Station Master Special — CBAT',
-  ];
+  const categoryOrder: ExamCategory[] = ALL_CATEGORIES;
 
   const catAccumulator = new Map<
     ExamCategory,

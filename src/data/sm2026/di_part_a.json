@@ -1,0 +1,3044 @@
+[
+  {
+    "id": "SM_DI_001",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Tabular Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the percentage increase in the number of passengers boarding at Itarsi from 2021 to 2024?",
+    "questionHi": "2021 से 2024 तक इटारसी पर चढ़ने वाले यात्रियों की संख्या में कितने प्रतिशत की वृद्धि हुई?",
+    "options": [
+      "50%",
+      "33.3%",
+      "45%",
+      "40%"
+    ],
+    "optionsHi": [
+      "50%",
+      "33.3%",
+      "45%",
+      "40%"
+    ],
+    "correctAnswer": "50%",
+    "correctAnswerHi": "50%",
+    "explanation": "Increase = 270 − 180 = 90 thousand. % increase = 90/180 × 100 = 50%. (Dividing by the 2024 value, 90/270 = 33.3%, uses the wrong base.)",
+    "explanationHi": "वृद्धि = 270 − 180 = 90 हज़ार। प्रतिशत वृद्धि = 90/180 × 100 = 50%। (2024 के मान से भाग देना, 90/270 = 33.3%, गलत आधार है।)",
+    "passage": "Study the table below and answer the questions.",
+    "passageHi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Passengers boarding at five stations (in thousands), 2021–2024",
+          "hi": "पाँच स्टेशनों पर चढ़ने वाले यात्री (हज़ार में), 2021–2024"
+        },
+        "columns": [
+          {
+            "en": "Station",
+            "hi": "स्टेशन"
+          },
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "rows": [
+          [
+            {
+              "en": "Bhopal",
+              "hi": "भोपाल"
+            },
+            "240",
+            "300",
+            "330",
+            "360"
+          ],
+          [
+            {
+              "en": "Itarsi",
+              "hi": "इटारसी"
+            },
+            "180",
+            "198",
+            "216",
+            "270"
+          ],
+          [
+            {
+              "en": "Jhansi",
+              "hi": "झाँसी"
+            },
+            "150",
+            "165",
+            "200",
+            "220"
+          ],
+          [
+            {
+              "en": "Gwalior",
+              "hi": "ग्वालियर"
+            },
+            "200",
+            "180",
+            "240",
+            "250"
+          ],
+          [
+            {
+              "en": "Bina",
+              "hi": "बीना"
+            },
+            "80",
+            "96",
+            "120",
+            "150"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_A1"
+  },
+  {
+    "id": "SM_DI_002",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Tabular Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which station recorded the highest percentage growth in passengers from 2021 to 2024?",
+    "questionHi": "2021 से 2024 तक किस स्टेशन पर यात्रियों की संख्या में सबसे अधिक प्रतिशत वृद्धि दर्ज की गई?",
+    "options": [
+      "Bhopal",
+      "Itarsi",
+      "Bina",
+      "Jhansi"
+    ],
+    "optionsHi": [
+      "भोपाल",
+      "इटारसी",
+      "बीना",
+      "झाँसी"
+    ],
+    "correctAnswer": "Bina",
+    "correctAnswerHi": "बीना",
+    "explanation": "Growth 2021→2024: Bhopal 120/240 = 50%, Itarsi 90/180 = 50%, Jhansi 70/150 ≈ 46.7%, Gwalior 50/200 = 25%, Bina 70/80 = 87.5%. Bina is highest. (Bhopal has the largest absolute increase, not the largest percentage increase.)",
+    "explanationHi": "2021→2024 वृद्धि: भोपाल 120/240 = 50%, इटारसी 90/180 = 50%, झाँसी 70/150 ≈ 46.7%, ग्वालियर 50/200 = 25%, बीना 70/80 = 87.5%। बीना सबसे अधिक है। (भोपाल में निरपेक्ष वृद्धि सबसे अधिक है, प्रतिशत वृद्धि नहीं।)",
+    "passage": "Study the table below and answer the questions.",
+    "passageHi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Passengers boarding at five stations (in thousands), 2021–2024",
+          "hi": "पाँच स्टेशनों पर चढ़ने वाले यात्री (हज़ार में), 2021–2024"
+        },
+        "columns": [
+          {
+            "en": "Station",
+            "hi": "स्टेशन"
+          },
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "rows": [
+          [
+            {
+              "en": "Bhopal",
+              "hi": "भोपाल"
+            },
+            "240",
+            "300",
+            "330",
+            "360"
+          ],
+          [
+            {
+              "en": "Itarsi",
+              "hi": "इटारसी"
+            },
+            "180",
+            "198",
+            "216",
+            "270"
+          ],
+          [
+            {
+              "en": "Jhansi",
+              "hi": "झाँसी"
+            },
+            "150",
+            "165",
+            "200",
+            "220"
+          ],
+          [
+            {
+              "en": "Gwalior",
+              "hi": "ग्वालियर"
+            },
+            "200",
+            "180",
+            "240",
+            "250"
+          ],
+          [
+            {
+              "en": "Bina",
+              "hi": "बीना"
+            },
+            "80",
+            "96",
+            "120",
+            "150"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_A1"
+  },
+  {
+    "id": "SM_DI_003",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Tabular Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the ratio of the total passengers at Jhansi in 2021 and 2022 together to the total passengers at Bina in 2023 and 2024 together?",
+    "questionHi": "2021 और 2022 में मिलाकर झाँसी के कुल यात्रियों का, 2023 और 2024 में मिलाकर बीना के कुल यात्रियों से अनुपात क्या है?",
+    "options": [
+      "6 : 7",
+      "7 : 6",
+      "21 : 16",
+      "5 : 4"
+    ],
+    "optionsHi": [
+      "6 : 7",
+      "7 : 6",
+      "21 : 16",
+      "5 : 4"
+    ],
+    "correctAnswer": "7 : 6",
+    "correctAnswerHi": "7 : 6",
+    "explanation": "Jhansi (2021 + 2022) = 150 + 165 = 315; Bina (2023 + 2024) = 120 + 150 = 270. Ratio = 315 : 270 = 7 : 6.",
+    "explanationHi": "झाँसी (2021 + 2022) = 150 + 165 = 315; बीना (2023 + 2024) = 120 + 150 = 270। अनुपात = 315 : 270 = 7 : 6।",
+    "passage": "Study the table below and answer the questions.",
+    "passageHi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Passengers boarding at five stations (in thousands), 2021–2024",
+          "hi": "पाँच स्टेशनों पर चढ़ने वाले यात्री (हज़ार में), 2021–2024"
+        },
+        "columns": [
+          {
+            "en": "Station",
+            "hi": "स्टेशन"
+          },
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "rows": [
+          [
+            {
+              "en": "Bhopal",
+              "hi": "भोपाल"
+            },
+            "240",
+            "300",
+            "330",
+            "360"
+          ],
+          [
+            {
+              "en": "Itarsi",
+              "hi": "इटारसी"
+            },
+            "180",
+            "198",
+            "216",
+            "270"
+          ],
+          [
+            {
+              "en": "Jhansi",
+              "hi": "झाँसी"
+            },
+            "150",
+            "165",
+            "200",
+            "220"
+          ],
+          [
+            {
+              "en": "Gwalior",
+              "hi": "ग्वालियर"
+            },
+            "200",
+            "180",
+            "240",
+            "250"
+          ],
+          [
+            {
+              "en": "Bina",
+              "hi": "बीना"
+            },
+            "80",
+            "96",
+            "120",
+            "150"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_A1"
+  },
+  {
+    "id": "SM_DI_004",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Tabular Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In 2023, at how many stations was the number of passengers more than the average number of passengers per station for that year?",
+    "questionHi": "2023 में कितने स्टेशनों पर यात्रियों की संख्या उस वर्ष के प्रति स्टेशन औसत यात्रियों से अधिक थी?",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "optionsHi": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "correctAnswer": "2",
+    "correctAnswerHi": "2",
+    "explanation": "Total 2023 = 330 + 216 + 200 + 240 + 120 = 1106; average = 1106/5 = 221.2 thousand. Only Bhopal (330) and Gwalior (240) exceed it; Itarsi (216) is just below. Answer: 2.",
+    "explanationHi": "2023 का योग = 330 + 216 + 200 + 240 + 120 = 1106; औसत = 1106/5 = 221.2 हज़ार। केवल भोपाल (330) और ग्वालियर (240) इससे अधिक हैं; इटारसी (216) थोड़ा कम है। उत्तर: 2।",
+    "passage": "Study the table below and answer the questions.",
+    "passageHi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Passengers boarding at five stations (in thousands), 2021–2024",
+          "hi": "पाँच स्टेशनों पर चढ़ने वाले यात्री (हज़ार में), 2021–2024"
+        },
+        "columns": [
+          {
+            "en": "Station",
+            "hi": "स्टेशन"
+          },
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "rows": [
+          [
+            {
+              "en": "Bhopal",
+              "hi": "भोपाल"
+            },
+            "240",
+            "300",
+            "330",
+            "360"
+          ],
+          [
+            {
+              "en": "Itarsi",
+              "hi": "इटारसी"
+            },
+            "180",
+            "198",
+            "216",
+            "270"
+          ],
+          [
+            {
+              "en": "Jhansi",
+              "hi": "झाँसी"
+            },
+            "150",
+            "165",
+            "200",
+            "220"
+          ],
+          [
+            {
+              "en": "Gwalior",
+              "hi": "ग्वालियर"
+            },
+            "200",
+            "180",
+            "240",
+            "250"
+          ],
+          [
+            {
+              "en": "Bina",
+              "hi": "बीना"
+            },
+            "80",
+            "96",
+            "120",
+            "150"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_A1"
+  },
+  {
+    "id": "SM_DI_005",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Tabular Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which division had the highest punctuality?",
+    "questionHi": "किस मंडल का समयपालन सबसे अधिक था?",
+    "options": [
+      "Mumbai",
+      "Secunderabad",
+      "Delhi",
+      "Chennai"
+    ],
+    "optionsHi": [
+      "मुंबई",
+      "सिकंदराबाद",
+      "दिल्ली",
+      "चेन्नई"
+    ],
+    "correctAnswer": "Delhi",
+    "correctAnswerHi": "दिल्ली",
+    "explanation": "Punctuality: Delhi 360/400 = 90%, Mumbai 430/500 = 86%, Chennai 200/250 = 80%, Kolkata 266/350 = 76%, Secunderabad 255/300 = 85%. Delhi is highest. (Mumbai has the most on-time trains, but not the highest percentage.)",
+    "explanationHi": "समयपालन: दिल्ली 360/400 = 90%, मुंबई 430/500 = 86%, चेन्नई 200/250 = 80%, कोलकाता 266/350 = 76%, सिकंदराबाद 255/300 = 85%। दिल्ली सबसे अधिक है। (मुंबई में समय पर चली गाड़ियाँ सबसे अधिक हैं, पर प्रतिशत सबसे अधिक नहीं।)",
+    "passage": "Study the table below and answer the questions.",
+    "passageHi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Mail/Express trains run and run on time in five divisions (one month)",
+          "hi": "पाँच मंडलों में चलाई गई और समय पर चली मेल/एक्सप्रेस गाड़ियाँ (एक माह)"
+        },
+        "columns": [
+          {
+            "en": "Division",
+            "hi": "मंडल"
+          },
+          {
+            "en": "Trains run",
+            "hi": "चलाई गई गाड़ियाँ"
+          },
+          {
+            "en": "Trains on time",
+            "hi": "समय पर चली गाड़ियाँ"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Delhi",
+              "hi": "दिल्ली"
+            },
+            "400",
+            "360"
+          ],
+          [
+            {
+              "en": "Mumbai",
+              "hi": "मुंबई"
+            },
+            "500",
+            "430"
+          ],
+          [
+            {
+              "en": "Chennai",
+              "hi": "चेन्नई"
+            },
+            "250",
+            "200"
+          ],
+          [
+            {
+              "en": "Kolkata",
+              "hi": "कोलकाता"
+            },
+            "350",
+            "266"
+          ],
+          [
+            {
+              "en": "Secunderabad",
+              "hi": "सिकंदराबाद"
+            },
+            "300",
+            "255"
+          ]
+        ],
+        "note": {
+          "en": "Punctuality (%) = trains on time ÷ trains run × 100",
+          "hi": "समयपालन (%) = समय पर चली गाड़ियाँ ÷ चलाई गई गाड़ियाँ × 100"
+        }
+      }
+    ],
+    "group": "SM_DI_A2"
+  },
+  {
+    "id": "SM_DI_006",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Tabular Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the overall punctuality of the five divisions taken together (correct to one decimal place)?",
+    "questionHi": "पाँचों मंडलों को एक साथ लेने पर कुल समयपालन क्या है (एक दशमलव स्थान तक)?",
+    "options": [
+      "83.9%",
+      "83.4%",
+      "84.5%",
+      "82.7%"
+    ],
+    "optionsHi": [
+      "83.9%",
+      "83.4%",
+      "84.5%",
+      "82.7%"
+    ],
+    "correctAnswer": "83.9%",
+    "correctAnswerHi": "83.9%",
+    "explanation": "Total on time = 360 + 430 + 200 + 266 + 255 = 1511; total run = 1800. Overall = 1511/1800 × 100 ≈ 83.9%. (The simple average of the five percentages, 417/5 = 83.4%, ignores the different number of trains.)",
+    "explanationHi": "कुल समय पर = 360 + 430 + 200 + 266 + 255 = 1511; कुल चलाई गई = 1800। कुल समयपालन = 1511/1800 × 100 ≈ 83.9%। (पाँच प्रतिशतों का साधारण औसत, 417/5 = 83.4%, गाड़ियों की अलग-अलग संख्या को नज़रअंदाज़ करता है।)",
+    "passage": "Study the table below and answer the questions.",
+    "passageHi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Mail/Express trains run and run on time in five divisions (one month)",
+          "hi": "पाँच मंडलों में चलाई गई और समय पर चली मेल/एक्सप्रेस गाड़ियाँ (एक माह)"
+        },
+        "columns": [
+          {
+            "en": "Division",
+            "hi": "मंडल"
+          },
+          {
+            "en": "Trains run",
+            "hi": "चलाई गई गाड़ियाँ"
+          },
+          {
+            "en": "Trains on time",
+            "hi": "समय पर चली गाड़ियाँ"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Delhi",
+              "hi": "दिल्ली"
+            },
+            "400",
+            "360"
+          ],
+          [
+            {
+              "en": "Mumbai",
+              "hi": "मुंबई"
+            },
+            "500",
+            "430"
+          ],
+          [
+            {
+              "en": "Chennai",
+              "hi": "चेन्नई"
+            },
+            "250",
+            "200"
+          ],
+          [
+            {
+              "en": "Kolkata",
+              "hi": "कोलकाता"
+            },
+            "350",
+            "266"
+          ],
+          [
+            {
+              "en": "Secunderabad",
+              "hi": "सिकंदराबाद"
+            },
+            "300",
+            "255"
+          ]
+        ],
+        "note": {
+          "en": "Punctuality (%) = trains on time ÷ trains run × 100",
+          "hi": "समयपालन (%) = समय पर चली गाड़ियाँ ÷ चलाई गई गाड़ियाँ × 100"
+        }
+      }
+    ],
+    "group": "SM_DI_A2"
+  },
+  {
+    "id": "SM_DI_007",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Tabular Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The number of late trains in Chennai division is what percent of the number of late trains in Delhi division?",
+    "questionHi": "चेन्नई मंडल में देर से चली गाड़ियों की संख्या, दिल्ली मंडल में देर से चली गाड़ियों की संख्या का कितना प्रतिशत है?",
+    "options": [
+      "80%",
+      "120%",
+      "75%",
+      "125%"
+    ],
+    "optionsHi": [
+      "80%",
+      "120%",
+      "75%",
+      "125%"
+    ],
+    "correctAnswer": "125%",
+    "correctAnswerHi": "125%",
+    "explanation": "Late trains: Chennai = 250 − 200 = 50, Delhi = 400 − 360 = 40. Required % = 50/40 × 100 = 125%.",
+    "explanationHi": "देर से चली गाड़ियाँ: चेन्नई = 250 − 200 = 50, दिल्ली = 400 − 360 = 40। अभीष्ट प्रतिशत = 50/40 × 100 = 125%।",
+    "passage": "Study the table below and answer the questions.",
+    "passageHi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Mail/Express trains run and run on time in five divisions (one month)",
+          "hi": "पाँच मंडलों में चलाई गई और समय पर चली मेल/एक्सप्रेस गाड़ियाँ (एक माह)"
+        },
+        "columns": [
+          {
+            "en": "Division",
+            "hi": "मंडल"
+          },
+          {
+            "en": "Trains run",
+            "hi": "चलाई गई गाड़ियाँ"
+          },
+          {
+            "en": "Trains on time",
+            "hi": "समय पर चली गाड़ियाँ"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Delhi",
+              "hi": "दिल्ली"
+            },
+            "400",
+            "360"
+          ],
+          [
+            {
+              "en": "Mumbai",
+              "hi": "मुंबई"
+            },
+            "500",
+            "430"
+          ],
+          [
+            {
+              "en": "Chennai",
+              "hi": "चेन्नई"
+            },
+            "250",
+            "200"
+          ],
+          [
+            {
+              "en": "Kolkata",
+              "hi": "कोलकाता"
+            },
+            "350",
+            "266"
+          ],
+          [
+            {
+              "en": "Secunderabad",
+              "hi": "सिकंदराबाद"
+            },
+            "300",
+            "255"
+          ]
+        ],
+        "note": {
+          "en": "Punctuality (%) = trains on time ÷ trains run × 100",
+          "hi": "समयपालन (%) = समय पर चली गाड़ियाँ ÷ चलाई गई गाड़ियाँ × 100"
+        }
+      }
+    ],
+    "group": "SM_DI_A2"
+  },
+  {
+    "id": "SM_DI_008",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Tabular Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Next month Kolkata division will again run 350 trains and wants a punctuality of 80%. How many more trains must run on time than this month?",
+    "questionHi": "अगले माह कोलकाता मंडल फिर से 350 गाड़ियाँ चलाएगा और 80% समयपालन चाहता है। इस माह की तुलना में कितनी अधिक गाड़ियों को समय पर चलना होगा?",
+    "options": [
+      "4",
+      "14",
+      "16",
+      "10"
+    ],
+    "optionsHi": [
+      "4",
+      "14",
+      "16",
+      "10"
+    ],
+    "correctAnswer": "14",
+    "correctAnswerHi": "14",
+    "explanation": "Required on-time trains = 80% of 350 = 280. This month = 266. More needed = 280 − 266 = 14. (4 is just the difference in percentage points, 80 − 76.)",
+    "explanationHi": "आवश्यक समय पर गाड़ियाँ = 350 का 80% = 280। इस माह = 266। अतिरिक्त आवश्यक = 280 − 266 = 14। (4 केवल प्रतिशत अंकों का अंतर है, 80 − 76।)",
+    "passage": "Study the table below and answer the questions.",
+    "passageHi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Mail/Express trains run and run on time in five divisions (one month)",
+          "hi": "पाँच मंडलों में चलाई गई और समय पर चली मेल/एक्सप्रेस गाड़ियाँ (एक माह)"
+        },
+        "columns": [
+          {
+            "en": "Division",
+            "hi": "मंडल"
+          },
+          {
+            "en": "Trains run",
+            "hi": "चलाई गई गाड़ियाँ"
+          },
+          {
+            "en": "Trains on time",
+            "hi": "समय पर चली गाड़ियाँ"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Delhi",
+              "hi": "दिल्ली"
+            },
+            "400",
+            "360"
+          ],
+          [
+            {
+              "en": "Mumbai",
+              "hi": "मुंबई"
+            },
+            "500",
+            "430"
+          ],
+          [
+            {
+              "en": "Chennai",
+              "hi": "चेन्नई"
+            },
+            "250",
+            "200"
+          ],
+          [
+            {
+              "en": "Kolkata",
+              "hi": "कोलकाता"
+            },
+            "350",
+            "266"
+          ],
+          [
+            {
+              "en": "Secunderabad",
+              "hi": "सिकंदराबाद"
+            },
+            "300",
+            "255"
+          ]
+        ],
+        "note": {
+          "en": "Punctuality (%) = trains on time ÷ trains run × 100",
+          "hi": "समयपालन (%) = समय पर चली गाड़ियाँ ÷ चलाई गई गाड़ियाँ × 100"
+        }
+      }
+    ],
+    "group": "SM_DI_A2"
+  },
+  {
+    "id": "SM_DI_009",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Charts & Graphs",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In which year did online bookings show the highest percentage increase over the previous year?",
+    "questionHi": "किस वर्ष ऑनलाइन बुकिंग में पिछले वर्ष की तुलना में सबसे अधिक प्रतिशत वृद्धि हुई?",
+    "options": [
+      "2024",
+      "2022",
+      "2023",
+      "2021"
+    ],
+    "optionsHi": [
+      "2024",
+      "2022",
+      "2023",
+      "2021"
+    ],
+    "correctAnswer": "2022",
+    "correctAnswerHi": "2022",
+    "explanation": "Change over previous year: 2021: −18 (fall); 2022: 24/72 ≈ 33.3%; 2023: 24/96 = 25%; 2024: 30/120 = 25%. Highest is 2022. (2024 has the largest absolute rise, 30 lakh, but on a bigger base.)",
+    "explanationHi": "पिछले वर्ष की तुलना में परिवर्तन: 2021: −18 (कमी); 2022: 24/72 ≈ 33.3%; 2023: 24/96 = 25%; 2024: 30/120 = 25%। सबसे अधिक 2022 में। (2024 में निरपेक्ष वृद्धि सबसे अधिक, 30 लाख, है पर आधार बड़ा है।)",
+    "passage": "Study the bar chart below and answer the questions.",
+    "passageHi": "नीचे दिए गए दंड आरेख का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "bar",
+        "title": {
+          "en": "Reserved tickets booked at counters and online (in lakh), 2020–2024",
+          "hi": "काउंटर और ऑनलाइन बुक किए गए आरक्षित टिकट (लाख में), 2020–2024"
+        },
+        "categories": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Counter (PRS)",
+              "hi": "काउंटर (PRS)"
+            },
+            "values": [
+              60,
+              48,
+              54,
+              40,
+              50
+            ]
+          },
+          {
+            "name": {
+              "en": "Online",
+              "hi": "ऑनलाइन"
+            },
+            "values": [
+              90,
+              72,
+              96,
+              120,
+              150
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Year",
+          "hi": "वर्ष"
+        },
+        "yLabel": {
+          "en": "Tickets (lakh)",
+          "hi": "टिकट (लाख)"
+        },
+        "unit": "lakh"
+      }
+    ],
+    "group": "SM_DI_B1"
+  },
+  {
+    "id": "SM_DI_010",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Charts & Graphs",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the ratio of total counter bookings to total online bookings over the five years?",
+    "questionHi": "पाँच वर्षों में कुल काउंटर बुकिंग और कुल ऑनलाइन बुकिंग का अनुपात क्या है?",
+    "options": [
+      "44 : 21",
+      "7 : 11",
+      "21 : 40",
+      "21 : 44"
+    ],
+    "optionsHi": [
+      "44 : 21",
+      "7 : 11",
+      "21 : 40",
+      "21 : 44"
+    ],
+    "correctAnswer": "21 : 44",
+    "correctAnswerHi": "21 : 44",
+    "explanation": "Counter total = 60 + 48 + 54 + 40 + 50 = 252; Online total = 90 + 72 + 96 + 120 + 150 = 528. Ratio = 252 : 528 = 21 : 44.",
+    "explanationHi": "काउंटर का योग = 60 + 48 + 54 + 40 + 50 = 252; ऑनलाइन का योग = 90 + 72 + 96 + 120 + 150 = 528। अनुपात = 252 : 528 = 21 : 44।",
+    "passage": "Study the bar chart below and answer the questions.",
+    "passageHi": "नीचे दिए गए दंड आरेख का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "bar",
+        "title": {
+          "en": "Reserved tickets booked at counters and online (in lakh), 2020–2024",
+          "hi": "काउंटर और ऑनलाइन बुक किए गए आरक्षित टिकट (लाख में), 2020–2024"
+        },
+        "categories": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Counter (PRS)",
+              "hi": "काउंटर (PRS)"
+            },
+            "values": [
+              60,
+              48,
+              54,
+              40,
+              50
+            ]
+          },
+          {
+            "name": {
+              "en": "Online",
+              "hi": "ऑनलाइन"
+            },
+            "values": [
+              90,
+              72,
+              96,
+              120,
+              150
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Year",
+          "hi": "वर्ष"
+        },
+        "yLabel": {
+          "en": "Tickets (lakh)",
+          "hi": "टिकट (लाख)"
+        },
+        "unit": "lakh"
+      }
+    ],
+    "group": "SM_DI_B1"
+  },
+  {
+    "id": "SM_DI_011",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Charts & Graphs",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In 2024, online bookings were what percent more than counter bookings?",
+    "questionHi": "2024 में ऑनलाइन बुकिंग, काउंटर बुकिंग से कितने प्रतिशत अधिक थी?",
+    "options": [
+      "200%",
+      "300%",
+      "66.7%",
+      "100%"
+    ],
+    "optionsHi": [
+      "200%",
+      "300%",
+      "66.7%",
+      "100%"
+    ],
+    "correctAnswer": "200%",
+    "correctAnswerHi": "200%",
+    "explanation": "Online − Counter = 150 − 50 = 100 lakh. % more = 100/50 × 100 = 200%. (300% is the ratio 150/50 expressed as a percentage, not \"% more\".)",
+    "explanationHi": "ऑनलाइन − काउंटर = 150 − 50 = 100 लाख। प्रतिशत अधिक = 100/50 × 100 = 200%। (300% तो 150/50 का अनुपात है, \"कितना प्रतिशत अधिक\" नहीं।)",
+    "passage": "Study the bar chart below and answer the questions.",
+    "passageHi": "नीचे दिए गए दंड आरेख का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "bar",
+        "title": {
+          "en": "Reserved tickets booked at counters and online (in lakh), 2020–2024",
+          "hi": "काउंटर और ऑनलाइन बुक किए गए आरक्षित टिकट (लाख में), 2020–2024"
+        },
+        "categories": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Counter (PRS)",
+              "hi": "काउंटर (PRS)"
+            },
+            "values": [
+              60,
+              48,
+              54,
+              40,
+              50
+            ]
+          },
+          {
+            "name": {
+              "en": "Online",
+              "hi": "ऑनलाइन"
+            },
+            "values": [
+              90,
+              72,
+              96,
+              120,
+              150
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Year",
+          "hi": "वर्ष"
+        },
+        "yLabel": {
+          "en": "Tickets (lakh)",
+          "hi": "टिकट (लाख)"
+        },
+        "unit": "lakh"
+      }
+    ],
+    "group": "SM_DI_B1"
+  },
+  {
+    "id": "SM_DI_012",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Charts & Graphs",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "By how many percentage points was the share of online bookings in total bookings in 2023 higher than in 2021?",
+    "questionHi": "2023 में कुल बुकिंग में ऑनलाइन बुकिंग का हिस्सा, 2021 की तुलना में कितने प्रतिशत अंक अधिक था?",
+    "options": [
+      "25 percentage points",
+      "20 percentage points",
+      "15 percentage points",
+      "12 percentage points"
+    ],
+    "optionsHi": [
+      "25 प्रतिशत अंक",
+      "20 प्रतिशत अंक",
+      "15 प्रतिशत अंक",
+      "12 प्रतिशत अंक"
+    ],
+    "correctAnswer": "15 percentage points",
+    "correctAnswerHi": "15 प्रतिशत अंक",
+    "explanation": "Share 2023 = 120/(40 + 120) = 75%; share 2021 = 72/(48 + 72) = 60%. Difference = 75 − 60 = 15 percentage points. (25 is the percent change in the share, 15/60, not percentage points.)",
+    "explanationHi": "2023 का हिस्सा = 120/(40 + 120) = 75%; 2021 का हिस्सा = 72/(48 + 72) = 60%। अंतर = 75 − 60 = 15 प्रतिशत अंक। (25 तो हिस्से में प्रतिशत परिवर्तन, 15/60, है, प्रतिशत अंक नहीं।)",
+    "passage": "Study the bar chart below and answer the questions.",
+    "passageHi": "नीचे दिए गए दंड आरेख का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "bar",
+        "title": {
+          "en": "Reserved tickets booked at counters and online (in lakh), 2020–2024",
+          "hi": "काउंटर और ऑनलाइन बुक किए गए आरक्षित टिकट (लाख में), 2020–2024"
+        },
+        "categories": [
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Counter (PRS)",
+              "hi": "काउंटर (PRS)"
+            },
+            "values": [
+              60,
+              48,
+              54,
+              40,
+              50
+            ]
+          },
+          {
+            "name": {
+              "en": "Online",
+              "hi": "ऑनलाइन"
+            },
+            "values": [
+              90,
+              72,
+              96,
+              120,
+              150
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Year",
+          "hi": "वर्ष"
+        },
+        "yLabel": {
+          "en": "Tickets (lakh)",
+          "hi": "टिकट (लाख)"
+        },
+        "unit": "lakh"
+      }
+    ],
+    "group": "SM_DI_B1"
+  },
+  {
+    "id": "SM_DI_013",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Charts & Graphs",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In which year was the profit of the zone the highest?",
+    "questionHi": "किस वर्ष ज़ोन का लाभ सबसे अधिक था?",
+    "options": [
+      "2024",
+      "2022",
+      "2019",
+      "2023"
+    ],
+    "optionsHi": [
+      "2024",
+      "2022",
+      "2019",
+      "2023"
+    ],
+    "correctAnswer": "2023",
+    "correctAnswerHi": "2023",
+    "explanation": "Profit = Revenue − Expenditure: 2019: 80, 2020: 20, 2021: 80, 2022: 100, 2023: 140, 2024: 120. Highest in 2023. (2024 has the highest revenue, but expenditure also rose sharply.)",
+    "explanationHi": "लाभ = राजस्व − व्यय: 2019: 80, 2020: 20, 2021: 80, 2022: 100, 2023: 140, 2024: 120। सबसे अधिक 2023 में। (2024 में राजस्व सबसे अधिक है, पर व्यय भी तेज़ी से बढ़ा।)",
+    "passage": "Study the line graph below and answer the questions.",
+    "passageHi": "नीचे दिए गए रेखा आलेख का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "line",
+        "title": {
+          "en": "Revenue and expenditure of a railway zone (₹ crore), 2019–2024",
+          "hi": "एक रेलवे ज़ोन का राजस्व और व्यय (₹ करोड़), 2019–2024"
+        },
+        "categories": [
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Revenue",
+              "hi": "राजस्व"
+            },
+            "values": [
+              400,
+              360,
+              450,
+              500,
+              560,
+              600
+            ]
+          },
+          {
+            "name": {
+              "en": "Expenditure",
+              "hi": "व्यय"
+            },
+            "values": [
+              320,
+              340,
+              370,
+              400,
+              420,
+              480
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Year",
+          "hi": "वर्ष"
+        },
+        "yLabel": {
+          "en": "₹ crore",
+          "hi": "₹ करोड़"
+        },
+        "unit": "₹ crore",
+        "note": {
+          "en": "Profit = Revenue − Expenditure",
+          "hi": "लाभ = राजस्व − व्यय"
+        }
+      }
+    ],
+    "group": "SM_DI_B2"
+  },
+  {
+    "id": "SM_DI_014",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Charts & Graphs",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What was the profit percentage (profit as a percentage of expenditure) in 2022?",
+    "questionHi": "2022 में लाभ प्रतिशत (व्यय के प्रतिशत के रूप में लाभ) क्या था?",
+    "options": [
+      "20%",
+      "25%",
+      "22.5%",
+      "30%"
+    ],
+    "optionsHi": [
+      "20%",
+      "25%",
+      "22.5%",
+      "30%"
+    ],
+    "correctAnswer": "25%",
+    "correctAnswerHi": "25%",
+    "explanation": "Profit 2022 = 500 − 400 = 100 crore. Profit % on expenditure = 100/400 × 100 = 25%. (100/500 = 20% wrongly uses revenue as the base.)",
+    "explanationHi": "2022 का लाभ = 500 − 400 = 100 करोड़। व्यय पर लाभ प्रतिशत = 100/400 × 100 = 25%। (100/500 = 20% में गलती से राजस्व को आधार लिया गया है।)",
+    "passage": "Study the line graph below and answer the questions.",
+    "passageHi": "नीचे दिए गए रेखा आलेख का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "line",
+        "title": {
+          "en": "Revenue and expenditure of a railway zone (₹ crore), 2019–2024",
+          "hi": "एक रेलवे ज़ोन का राजस्व और व्यय (₹ करोड़), 2019–2024"
+        },
+        "categories": [
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Revenue",
+              "hi": "राजस्व"
+            },
+            "values": [
+              400,
+              360,
+              450,
+              500,
+              560,
+              600
+            ]
+          },
+          {
+            "name": {
+              "en": "Expenditure",
+              "hi": "व्यय"
+            },
+            "values": [
+              320,
+              340,
+              370,
+              400,
+              420,
+              480
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Year",
+          "hi": "वर्ष"
+        },
+        "yLabel": {
+          "en": "₹ crore",
+          "hi": "₹ करोड़"
+        },
+        "unit": "₹ crore",
+        "note": {
+          "en": "Profit = Revenue − Expenditure",
+          "hi": "लाभ = राजस्व − व्यय"
+        }
+      }
+    ],
+    "group": "SM_DI_B2"
+  },
+  {
+    "id": "SM_DI_015",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Charts & Graphs",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In how many years was the expenditure more than 80% of the revenue?",
+    "questionHi": "कितने वर्षों में व्यय, राजस्व के 80% से अधिक था?",
+    "options": [
+      "5",
+      "3",
+      "2",
+      "4"
+    ],
+    "optionsHi": [
+      "5",
+      "3",
+      "2",
+      "4"
+    ],
+    "correctAnswer": "2",
+    "correctAnswerHi": "2",
+    "explanation": "Expenditure ÷ Revenue: 2019: 320/400 = 80%, 2020: 340/360 ≈ 94.4%, 2021: 370/450 ≈ 82.2%, 2022: 400/500 = 80%, 2023: 420/560 = 75%, 2024: 480/600 = 80%. Strictly more than 80% only in 2020 and 2021, i.e. 2 years. (Exactly 80% does not count as \"more than\".)",
+    "explanationHi": "व्यय ÷ राजस्व: 2019: 320/400 = 80%, 2020: 340/360 ≈ 94.4%, 2021: 370/450 ≈ 82.2%, 2022: 400/500 = 80%, 2023: 420/560 = 75%, 2024: 480/600 = 80%। 80% से अधिक केवल 2020 और 2021 में, अर्थात 2 वर्ष। (ठीक 80% \"अधिक\" में नहीं गिना जाता।)",
+    "passage": "Study the line graph below and answer the questions.",
+    "passageHi": "नीचे दिए गए रेखा आलेख का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "line",
+        "title": {
+          "en": "Revenue and expenditure of a railway zone (₹ crore), 2019–2024",
+          "hi": "एक रेलवे ज़ोन का राजस्व और व्यय (₹ करोड़), 2019–2024"
+        },
+        "categories": [
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Revenue",
+              "hi": "राजस्व"
+            },
+            "values": [
+              400,
+              360,
+              450,
+              500,
+              560,
+              600
+            ]
+          },
+          {
+            "name": {
+              "en": "Expenditure",
+              "hi": "व्यय"
+            },
+            "values": [
+              320,
+              340,
+              370,
+              400,
+              420,
+              480
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Year",
+          "hi": "वर्ष"
+        },
+        "yLabel": {
+          "en": "₹ crore",
+          "hi": "₹ करोड़"
+        },
+        "unit": "₹ crore",
+        "note": {
+          "en": "Profit = Revenue − Expenditure",
+          "hi": "लाभ = राजस्व − व्यय"
+        }
+      }
+    ],
+    "group": "SM_DI_B2"
+  },
+  {
+    "id": "SM_DI_016",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Charts & Graphs",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What was the average annual profit of the zone over the six years?",
+    "questionHi": "छह वर्षों में ज़ोन का औसत वार्षिक लाभ कितना था?",
+    "options": [
+      "₹90 crore",
+      "₹108 crore",
+      "₹85 crore",
+      "₹95 crore"
+    ],
+    "optionsHi": [
+      "₹90 करोड़",
+      "₹108 करोड़",
+      "₹85 करोड़",
+      "₹95 करोड़"
+    ],
+    "correctAnswer": "₹90 crore",
+    "correctAnswerHi": "₹90 करोड़",
+    "explanation": "Profits: 80 + 20 + 80 + 100 + 140 + 120 = 540 crore. Average = 540/6 = ₹90 crore.",
+    "explanationHi": "लाभ: 80 + 20 + 80 + 100 + 140 + 120 = 540 करोड़। औसत = 540/6 = ₹90 करोड़।",
+    "passage": "Study the line graph below and answer the questions.",
+    "passageHi": "नीचे दिए गए रेखा आलेख का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "line",
+        "title": {
+          "en": "Revenue and expenditure of a railway zone (₹ crore), 2019–2024",
+          "hi": "एक रेलवे ज़ोन का राजस्व और व्यय (₹ करोड़), 2019–2024"
+        },
+        "categories": [
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Revenue",
+              "hi": "राजस्व"
+            },
+            "values": [
+              400,
+              360,
+              450,
+              500,
+              560,
+              600
+            ]
+          },
+          {
+            "name": {
+              "en": "Expenditure",
+              "hi": "व्यय"
+            },
+            "values": [
+              320,
+              340,
+              370,
+              400,
+              420,
+              480
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Year",
+          "hi": "वर्ष"
+        },
+        "yLabel": {
+          "en": "₹ crore",
+          "hi": "₹ करोड़"
+        },
+        "unit": "₹ crore",
+        "note": {
+          "en": "Profit = Revenue − Expenditure",
+          "hi": "लाभ = राजस्व − व्यय"
+        }
+      }
+    ],
+    "group": "SM_DI_B2"
+  },
+  {
+    "id": "SM_DI_017",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Pie Charts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the central angle (in degrees) of the sectors for Track maintenance and Signalling taken together?",
+    "questionHi": "ट्रैक रखरखाव और सिग्नलिंग के त्रिज्यखंडों को मिलाकर केंद्रीय कोण (डिग्री में) कितना है?",
+    "options": [
+      "82.8°",
+      "23°",
+      "86.4°",
+      "79.2°"
+    ],
+    "optionsHi": [
+      "82.8°",
+      "23°",
+      "86.4°",
+      "79.2°"
+    ],
+    "correctAnswer": "82.8°",
+    "correctAnswerHi": "82.8°",
+    "explanation": "Combined share = 15% + 8% = 23%. Central angle = 23 × 3.6 = 82.8°.",
+    "explanationHi": "संयुक्त हिस्सा = 15% + 8% = 23%। केंद्रीय कोण = 23 × 3.6 = 82.8°।",
+    "passage": "Study the pie chart below and answer the questions.",
+    "passageHi": "नीचे दिए गए पाई चार्ट का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Expenditure of a railway division by head (total ₹1,500 crore)",
+          "hi": "एक रेलवे मंडल का मदवार व्यय (कुल ₹1,500 करोड़)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Staff",
+              "hi": "कर्मचारी"
+            },
+            "value": 40
+          },
+          {
+            "label": {
+              "en": "Fuel & Energy",
+              "hi": "ईंधन और ऊर्जा"
+            },
+            "value": 20
+          },
+          {
+            "label": {
+              "en": "Track maintenance",
+              "hi": "ट्रैक रखरखाव"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Rolling stock maintenance",
+              "hi": "रोलिंग स्टॉक रखरखाव"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Signalling",
+              "hi": "सिग्नलिंग"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 5
+          }
+        ],
+        "unit": "%",
+        "note": {
+          "en": "Total expenditure = ₹1,500 crore",
+          "hi": "कुल व्यय = ₹1,500 करोड़"
+        }
+      }
+    ],
+    "group": "SM_DI_C1"
+  },
+  {
+    "id": "SM_DI_018",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Pie Charts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "By how much does the expenditure on Fuel & Energy exceed the expenditure on Signalling?",
+    "questionHi": "ईंधन और ऊर्जा पर व्यय, सिग्नलिंग पर व्यय से कितना अधिक है?",
+    "options": [
+      "₹120 crore",
+      "₹240 crore",
+      "₹180 crore",
+      "₹150 crore"
+    ],
+    "optionsHi": [
+      "₹120 करोड़",
+      "₹240 करोड़",
+      "₹180 करोड़",
+      "₹150 करोड़"
+    ],
+    "correctAnswer": "₹180 crore",
+    "correctAnswerHi": "₹180 करोड़",
+    "explanation": "Difference in share = 20% − 8% = 12%. Amount = 12% of 1,500 = ₹180 crore.",
+    "explanationHi": "हिस्से का अंतर = 20% − 8% = 12%। राशि = 1,500 का 12% = ₹180 करोड़।",
+    "passage": "Study the pie chart below and answer the questions.",
+    "passageHi": "नीचे दिए गए पाई चार्ट का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Expenditure of a railway division by head (total ₹1,500 crore)",
+          "hi": "एक रेलवे मंडल का मदवार व्यय (कुल ₹1,500 करोड़)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Staff",
+              "hi": "कर्मचारी"
+            },
+            "value": 40
+          },
+          {
+            "label": {
+              "en": "Fuel & Energy",
+              "hi": "ईंधन और ऊर्जा"
+            },
+            "value": 20
+          },
+          {
+            "label": {
+              "en": "Track maintenance",
+              "hi": "ट्रैक रखरखाव"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Rolling stock maintenance",
+              "hi": "रोलिंग स्टॉक रखरखाव"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Signalling",
+              "hi": "सिग्नलिंग"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 5
+          }
+        ],
+        "unit": "%",
+        "note": {
+          "en": "Total expenditure = ₹1,500 crore",
+          "hi": "कुल व्यय = ₹1,500 करोड़"
+        }
+      }
+    ],
+    "group": "SM_DI_C1"
+  },
+  {
+    "id": "SM_DI_019",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Pie Charts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "If the expenditure on Staff increases by 50% and the expenditure on all other heads remains unchanged, what will be the share of Staff in the new total expenditure?",
+    "questionHi": "यदि कर्मचारी पर व्यय 50% बढ़ जाए और अन्य सभी मदों पर व्यय अपरिवर्तित रहे, तो नए कुल व्यय में कर्मचारी का हिस्सा कितना होगा?",
+    "options": [
+      "60%",
+      "55%",
+      "45%",
+      "50%"
+    ],
+    "optionsHi": [
+      "60%",
+      "55%",
+      "45%",
+      "50%"
+    ],
+    "correctAnswer": "50%",
+    "correctAnswerHi": "50%",
+    "explanation": "Staff = 40% of 1,500 = 600 crore → 600 × 1.5 = 900 crore. New total = 1,500 + 300 = 1,800 crore. Share = 900/1,800 × 100 = 50%. (60% forgets that the total also increases.)",
+    "explanationHi": "कर्मचारी = 1,500 का 40% = 600 करोड़ → 600 × 1.5 = 900 करोड़। नया कुल = 1,500 + 300 = 1,800 करोड़। हिस्सा = 900/1,800 × 100 = 50%। (60% में यह भुला दिया गया कि कुल व्यय भी बढ़ता है।)",
+    "passage": "Study the pie chart below and answer the questions.",
+    "passageHi": "नीचे दिए गए पाई चार्ट का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Expenditure of a railway division by head (total ₹1,500 crore)",
+          "hi": "एक रेलवे मंडल का मदवार व्यय (कुल ₹1,500 करोड़)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Staff",
+              "hi": "कर्मचारी"
+            },
+            "value": 40
+          },
+          {
+            "label": {
+              "en": "Fuel & Energy",
+              "hi": "ईंधन और ऊर्जा"
+            },
+            "value": 20
+          },
+          {
+            "label": {
+              "en": "Track maintenance",
+              "hi": "ट्रैक रखरखाव"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Rolling stock maintenance",
+              "hi": "रोलिंग स्टॉक रखरखाव"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Signalling",
+              "hi": "सिग्नलिंग"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 5
+          }
+        ],
+        "unit": "%",
+        "note": {
+          "en": "Total expenditure = ₹1,500 crore",
+          "hi": "कुल व्यय = ₹1,500 करोड़"
+        }
+      }
+    ],
+    "group": "SM_DI_C1"
+  },
+  {
+    "id": "SM_DI_020",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Pie Charts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The expenditure on Rolling stock maintenance is what percent less than the expenditure on Fuel & Energy?",
+    "questionHi": "रोलिंग स्टॉक रखरखाव पर व्यय, ईंधन और ऊर्जा पर व्यय से कितने प्रतिशत कम है?",
+    "options": [
+      "8%",
+      "40%",
+      "66.7%",
+      "60%"
+    ],
+    "optionsHi": [
+      "8%",
+      "40%",
+      "66.7%",
+      "60%"
+    ],
+    "correctAnswer": "40%",
+    "correctAnswerHi": "40%",
+    "explanation": "Rolling stock = 12%, Fuel & Energy = 20% of the same total. % less = (20 − 12)/20 × 100 = 40%. (8 is the difference in percentage points; 66.7% uses 12 as the base.)",
+    "explanationHi": "रोलिंग स्टॉक = 12%, ईंधन और ऊर्जा = उसी कुल का 20%। प्रतिशत कम = (20 − 12)/20 × 100 = 40%। (8 प्रतिशत अंकों का अंतर है; 66.7% में 12 को आधार लिया गया है।)",
+    "passage": "Study the pie chart below and answer the questions.",
+    "passageHi": "नीचे दिए गए पाई चार्ट का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Expenditure of a railway division by head (total ₹1,500 crore)",
+          "hi": "एक रेलवे मंडल का मदवार व्यय (कुल ₹1,500 करोड़)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Staff",
+              "hi": "कर्मचारी"
+            },
+            "value": 40
+          },
+          {
+            "label": {
+              "en": "Fuel & Energy",
+              "hi": "ईंधन और ऊर्जा"
+            },
+            "value": 20
+          },
+          {
+            "label": {
+              "en": "Track maintenance",
+              "hi": "ट्रैक रखरखाव"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Rolling stock maintenance",
+              "hi": "रोलिंग स्टॉक रखरखाव"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Signalling",
+              "hi": "सिग्नलिंग"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 5
+          }
+        ],
+        "unit": "%",
+        "note": {
+          "en": "Total expenditure = ₹1,500 crore",
+          "hi": "कुल व्यय = ₹1,500 करोड़"
+        }
+      }
+    ],
+    "group": "SM_DI_C1"
+  },
+  {
+    "id": "SM_DI_021",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Pie Charts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What was the percentage change in coal loading from 2023 to 2024 (approximately)?",
+    "questionHi": "2023 से 2024 तक कोयला लदान में लगभग कितने प्रतिशत का परिवर्तन हुआ?",
+    "options": [
+      "Decrease of 6.7%",
+      "Increase of 14.3%",
+      "Increase of 16.7%",
+      "Decrease of 3%"
+    ],
+    "optionsHi": [
+      "6.7% की कमी",
+      "14.3% की वृद्धि",
+      "16.7% की वृद्धि",
+      "3% की कमी"
+    ],
+    "correctAnswer": "Increase of 16.7%",
+    "correctAnswerHi": "16.7% की वृद्धि",
+    "explanation": "Coal 2023 = 45% of 400 = 180 MT; 2024 = 42% of 500 = 210 MT. Change = +30/180 × 100 ≈ +16.7%. (The share fell from 45% to 42%, but the actual tonnage rose because the total grew.)",
+    "explanationHi": "कोयला 2023 = 400 का 45% = 180 मिलियन टन; 2024 = 500 का 42% = 210 मिलियन टन। परिवर्तन = +30/180 × 100 ≈ +16.7%। (हिस्सा 45% से 42% घटा, पर कुल बढ़ने से वास्तविक लदान बढ़ा।)",
+    "passage": "Study the two pie charts below and answer the questions. Note that the totals of the two years are different.",
+    "passageHi": "नीचे दिए गए दो पाई चार्ट का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए। ध्यान दें कि दोनों वर्षों का कुल अलग-अलग है।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Freight loading by commodity, 2023 (total 400 million tonnes)",
+          "hi": "वस्तुवार माल लदान, 2023 (कुल 400 मिलियन टन)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            "value": 45
+          },
+          {
+            "label": {
+              "en": "Iron ore",
+              "hi": "लौह अयस्क"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Cement",
+              "hi": "सीमेंट"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "en": "Foodgrains",
+              "hi": "खाद्यान्न"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "en": "Container",
+              "hi": "कंटेनर"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 8
+          }
+        ],
+        "unit": "%"
+      },
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Freight loading by commodity, 2024 (total 500 million tonnes)",
+          "hi": "वस्तुवार माल लदान, 2024 (कुल 500 मिलियन टन)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            "value": 42
+          },
+          {
+            "label": {
+              "en": "Iron ore",
+              "hi": "लौह अयस्क"
+            },
+            "value": 14
+          },
+          {
+            "label": {
+              "en": "Cement",
+              "hi": "सीमेंट"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Foodgrains",
+              "hi": "खाद्यान्न"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "Container",
+              "hi": "कंटेनर"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 9
+          }
+        ],
+        "unit": "%"
+      }
+    ],
+    "group": "SM_DI_C2"
+  },
+  {
+    "id": "SM_DI_022",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Pie Charts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the ratio of cement loading in 2023 to cement loading in 2024?",
+    "questionHi": "2023 में सीमेंट लदान का 2024 में सीमेंट लदान से अनुपात क्या है?",
+    "options": [
+      "2 : 3",
+      "5 : 6",
+      "3 : 2",
+      "4 : 5"
+    ],
+    "optionsHi": [
+      "2 : 3",
+      "5 : 6",
+      "3 : 2",
+      "4 : 5"
+    ],
+    "correctAnswer": "2 : 3",
+    "correctAnswerHi": "2 : 3",
+    "explanation": "Cement 2023 = 10% of 400 = 40 MT; 2024 = 12% of 500 = 60 MT. Ratio = 40 : 60 = 2 : 3. (5 : 6 compares only the percentages 10 : 12.)",
+    "explanationHi": "सीमेंट 2023 = 400 का 10% = 40 मिलियन टन; 2024 = 500 का 12% = 60 मिलियन टन। अनुपात = 40 : 60 = 2 : 3। (5 : 6 केवल प्रतिशत 10 : 12 की तुलना है।)",
+    "passage": "Study the two pie charts below and answer the questions. Note that the totals of the two years are different.",
+    "passageHi": "नीचे दिए गए दो पाई चार्ट का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए। ध्यान दें कि दोनों वर्षों का कुल अलग-अलग है।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Freight loading by commodity, 2023 (total 400 million tonnes)",
+          "hi": "वस्तुवार माल लदान, 2023 (कुल 400 मिलियन टन)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            "value": 45
+          },
+          {
+            "label": {
+              "en": "Iron ore",
+              "hi": "लौह अयस्क"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Cement",
+              "hi": "सीमेंट"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "en": "Foodgrains",
+              "hi": "खाद्यान्न"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "en": "Container",
+              "hi": "कंटेनर"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 8
+          }
+        ],
+        "unit": "%"
+      },
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Freight loading by commodity, 2024 (total 500 million tonnes)",
+          "hi": "वस्तुवार माल लदान, 2024 (कुल 500 मिलियन टन)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            "value": 42
+          },
+          {
+            "label": {
+              "en": "Iron ore",
+              "hi": "लौह अयस्क"
+            },
+            "value": 14
+          },
+          {
+            "label": {
+              "en": "Cement",
+              "hi": "सीमेंट"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Foodgrains",
+              "hi": "खाद्यान्न"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "Container",
+              "hi": "कंटेनर"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 9
+          }
+        ],
+        "unit": "%"
+      }
+    ],
+    "group": "SM_DI_C2"
+  },
+  {
+    "id": "SM_DI_023",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Pie Charts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "How did foodgrains loading in 2024 compare with foodgrains loading in 2023?",
+    "questionHi": "2024 में खाद्यान्न लदान की तुलना 2023 के खाद्यान्न लदान से कैसी रही?",
+    "options": [
+      "It decreased by 20%",
+      "It remained the same",
+      "It decreased by 2%",
+      "It increased by 25%"
+    ],
+    "optionsHi": [
+      "इसमें 20% की कमी हुई",
+      "यह समान रहा",
+      "इसमें 2% की कमी हुई",
+      "इसमें 25% की वृद्धि हुई"
+    ],
+    "correctAnswer": "It remained the same",
+    "correctAnswerHi": "यह समान रहा",
+    "explanation": "Foodgrains 2023 = 10% of 400 = 40 MT; 2024 = 8% of 500 = 40 MT. The loading remained the same, although the share dropped from 10% to 8%.",
+    "explanationHi": "खाद्यान्न 2023 = 400 का 10% = 40 मिलियन टन; 2024 = 500 का 8% = 40 मिलियन टन। लदान समान रहा, यद्यपि हिस्सा 10% से घटकर 8% हो गया।",
+    "passage": "Study the two pie charts below and answer the questions. Note that the totals of the two years are different.",
+    "passageHi": "नीचे दिए गए दो पाई चार्ट का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए। ध्यान दें कि दोनों वर्षों का कुल अलग-अलग है।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Freight loading by commodity, 2023 (total 400 million tonnes)",
+          "hi": "वस्तुवार माल लदान, 2023 (कुल 400 मिलियन टन)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            "value": 45
+          },
+          {
+            "label": {
+              "en": "Iron ore",
+              "hi": "लौह अयस्क"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Cement",
+              "hi": "सीमेंट"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "en": "Foodgrains",
+              "hi": "खाद्यान्न"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "en": "Container",
+              "hi": "कंटेनर"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 8
+          }
+        ],
+        "unit": "%"
+      },
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Freight loading by commodity, 2024 (total 500 million tonnes)",
+          "hi": "वस्तुवार माल लदान, 2024 (कुल 500 मिलियन टन)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            "value": 42
+          },
+          {
+            "label": {
+              "en": "Iron ore",
+              "hi": "लौह अयस्क"
+            },
+            "value": 14
+          },
+          {
+            "label": {
+              "en": "Cement",
+              "hi": "सीमेंट"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Foodgrains",
+              "hi": "खाद्यान्न"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "Container",
+              "hi": "कंटेनर"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 9
+          }
+        ],
+        "unit": "%"
+      }
+    ],
+    "group": "SM_DI_C2"
+  },
+  {
+    "id": "SM_DI_024",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Pie Charts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What was the total loading of Container and Others taken together in the two years combined (in million tonnes)?",
+    "questionHi": "दोनों वर्षों को मिलाकर कंटेनर और अन्य का कुल लदान (मिलियन टन में) कितना था?",
+    "options": [
+      "176",
+      "220",
+      "180",
+      "200"
+    ],
+    "optionsHi": [
+      "176",
+      "220",
+      "180",
+      "200"
+    ],
+    "correctAnswer": "200",
+    "correctAnswerHi": "200",
+    "explanation": "2023: (12% + 8%) of 400 = 80 MT; 2024: (15% + 9%) of 500 = 120 MT. Total = 80 + 120 = 200 MT. (176 and 220 wrongly apply the combined 44% to a single year's total.)",
+    "explanationHi": "2023: 400 का (12% + 8%) = 80 मिलियन टन; 2024: 500 का (15% + 9%) = 120 मिलियन टन। कुल = 80 + 120 = 200 मिलियन टन। (176 और 220 में संयुक्त 44% को केवल एक वर्ष के कुल पर लगाया गया है।)",
+    "passage": "Study the two pie charts below and answer the questions. Note that the totals of the two years are different.",
+    "passageHi": "नीचे दिए गए दो पाई चार्ट का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए। ध्यान दें कि दोनों वर्षों का कुल अलग-अलग है।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Freight loading by commodity, 2023 (total 400 million tonnes)",
+          "hi": "वस्तुवार माल लदान, 2023 (कुल 400 मिलियन टन)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            "value": 45
+          },
+          {
+            "label": {
+              "en": "Iron ore",
+              "hi": "लौह अयस्क"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Cement",
+              "hi": "सीमेंट"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "en": "Foodgrains",
+              "hi": "खाद्यान्न"
+            },
+            "value": 10
+          },
+          {
+            "label": {
+              "en": "Container",
+              "hi": "कंटेनर"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 8
+          }
+        ],
+        "unit": "%"
+      },
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Freight loading by commodity, 2024 (total 500 million tonnes)",
+          "hi": "वस्तुवार माल लदान, 2024 (कुल 500 मिलियन टन)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            "value": 42
+          },
+          {
+            "label": {
+              "en": "Iron ore",
+              "hi": "लौह अयस्क"
+            },
+            "value": 14
+          },
+          {
+            "label": {
+              "en": "Cement",
+              "hi": "सीमेंट"
+            },
+            "value": 12
+          },
+          {
+            "label": {
+              "en": "Foodgrains",
+              "hi": "खाद्यान्न"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "Container",
+              "hi": "कंटेनर"
+            },
+            "value": 15
+          },
+          {
+            "label": {
+              "en": "Others",
+              "hi": "अन्य"
+            },
+            "value": 9
+          }
+        ],
+        "unit": "%"
+      }
+    ],
+    "group": "SM_DI_C2"
+  },
+  {
+    "id": "SM_DI_025",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Multi-source Data Analysis",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which class earned the highest fare revenue on the route in the month?",
+    "questionHi": "माह में मार्ग पर किस श्रेणी से सबसे अधिक किराया राजस्व प्राप्त हुआ?",
+    "options": [
+      "Sleeper",
+      "AC 3-tier",
+      "AC First",
+      "AC 2-tier"
+    ],
+    "optionsHi": [
+      "स्लीपर",
+      "एसी 3-टियर",
+      "एसी प्रथम",
+      "एसी 2-टियर"
+    ],
+    "correctAnswer": "AC 3-tier",
+    "correctAnswerHi": "एसी 3-टियर",
+    "explanation": "Passengers × fare: Sleeper 20,000 × 400 = ₹80 lakh; General 15,000 × 150 = ₹22.5 lakh; AC 3-tier 9,000 × 1,000 = ₹90 lakh; AC 2-tier 4,000 × 1,500 = ₹60 lakh; AC First 2,000 × 2,500 = ₹50 lakh. AC 3-tier is highest. (Sleeper has the most passengers, not the most revenue.)",
+    "explanationHi": "यात्री × किराया: स्लीपर 20,000 × 400 = ₹80 लाख; सामान्य 15,000 × 150 = ₹22.5 लाख; एसी 3-टियर 9,000 × 1,000 = ₹90 लाख; एसी 2-टियर 4,000 × 1,500 = ₹60 लाख; एसी प्रथम 2,000 × 2,500 = ₹50 लाख। एसी 3-टियर सबसे अधिक। (स्लीपर में यात्री सबसे अधिक हैं, राजस्व नहीं।)",
+    "passage": "Study the pie chart and the table below and answer the questions.",
+    "passageHi": "नीचे दिए गए पाई चार्ट और तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Passengers on a route by class in a month (total 50,000)",
+          "hi": "एक माह में एक मार्ग पर श्रेणीवार यात्री (कुल 50,000)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Sleeper",
+              "hi": "स्लीपर"
+            },
+            "value": 40
+          },
+          {
+            "label": {
+              "en": "General",
+              "hi": "सामान्य"
+            },
+            "value": 30
+          },
+          {
+            "label": {
+              "en": "AC 3-tier",
+              "hi": "एसी 3-टियर"
+            },
+            "value": 18
+          },
+          {
+            "label": {
+              "en": "AC 2-tier",
+              "hi": "एसी 2-टियर"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "AC First",
+              "hi": "एसी प्रथम"
+            },
+            "value": 4
+          }
+        ],
+        "unit": "%"
+      },
+      {
+        "kind": "table",
+        "title": {
+          "en": "Average fare per passenger by class",
+          "hi": "श्रेणीवार प्रति यात्री औसत किराया"
+        },
+        "columns": [
+          {
+            "en": "Class",
+            "hi": "श्रेणी"
+          },
+          {
+            "en": "Average fare (₹)",
+            "hi": "औसत किराया (₹)"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Sleeper",
+              "hi": "स्लीपर"
+            },
+            "400"
+          ],
+          [
+            {
+              "en": "General",
+              "hi": "सामान्य"
+            },
+            "150"
+          ],
+          [
+            {
+              "en": "AC 3-tier",
+              "hi": "एसी 3-टियर"
+            },
+            "1000"
+          ],
+          [
+            {
+              "en": "AC 2-tier",
+              "hi": "एसी 2-टियर"
+            },
+            "1500"
+          ],
+          [
+            {
+              "en": "AC First",
+              "hi": "एसी प्रथम"
+            },
+            "2500"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_D1"
+  },
+  {
+    "id": "SM_DI_026",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Multi-source Data Analysis",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The revenue from AC 2-tier is what percent of the revenue from Sleeper class?",
+    "questionHi": "एसी 2-टियर से प्राप्त राजस्व, स्लीपर श्रेणी से प्राप्त राजस्व का कितना प्रतिशत है?",
+    "options": [
+      "20%",
+      "133.3%",
+      "60%",
+      "75%"
+    ],
+    "optionsHi": [
+      "20%",
+      "133.3%",
+      "60%",
+      "75%"
+    ],
+    "correctAnswer": "75%",
+    "correctAnswerHi": "75%",
+    "explanation": "AC 2-tier = 4,000 × 1,500 = ₹60 lakh; Sleeper = 20,000 × 400 = ₹80 lakh. Required % = 60/80 × 100 = 75%. (20% compares only passenger shares, 8/40.)",
+    "explanationHi": "एसी 2-टियर = 4,000 × 1,500 = ₹60 लाख; स्लीपर = 20,000 × 400 = ₹80 लाख। अभीष्ट प्रतिशत = 60/80 × 100 = 75%। (20% केवल यात्री हिस्सों, 8/40, की तुलना है।)",
+    "passage": "Study the pie chart and the table below and answer the questions.",
+    "passageHi": "नीचे दिए गए पाई चार्ट और तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Passengers on a route by class in a month (total 50,000)",
+          "hi": "एक माह में एक मार्ग पर श्रेणीवार यात्री (कुल 50,000)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Sleeper",
+              "hi": "स्लीपर"
+            },
+            "value": 40
+          },
+          {
+            "label": {
+              "en": "General",
+              "hi": "सामान्य"
+            },
+            "value": 30
+          },
+          {
+            "label": {
+              "en": "AC 3-tier",
+              "hi": "एसी 3-टियर"
+            },
+            "value": 18
+          },
+          {
+            "label": {
+              "en": "AC 2-tier",
+              "hi": "एसी 2-टियर"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "AC First",
+              "hi": "एसी प्रथम"
+            },
+            "value": 4
+          }
+        ],
+        "unit": "%"
+      },
+      {
+        "kind": "table",
+        "title": {
+          "en": "Average fare per passenger by class",
+          "hi": "श्रेणीवार प्रति यात्री औसत किराया"
+        },
+        "columns": [
+          {
+            "en": "Class",
+            "hi": "श्रेणी"
+          },
+          {
+            "en": "Average fare (₹)",
+            "hi": "औसत किराया (₹)"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Sleeper",
+              "hi": "स्लीपर"
+            },
+            "400"
+          ],
+          [
+            {
+              "en": "General",
+              "hi": "सामान्य"
+            },
+            "150"
+          ],
+          [
+            {
+              "en": "AC 3-tier",
+              "hi": "एसी 3-टियर"
+            },
+            "1000"
+          ],
+          [
+            {
+              "en": "AC 2-tier",
+              "hi": "एसी 2-टियर"
+            },
+            "1500"
+          ],
+          [
+            {
+              "en": "AC First",
+              "hi": "एसी प्रथम"
+            },
+            "2500"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_D1"
+  },
+  {
+    "id": "SM_DI_027",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Multi-source Data Analysis",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the average fare per passenger for all passengers on the route taken together?",
+    "questionHi": "मार्ग के सभी यात्रियों को एक साथ लेने पर प्रति यात्री औसत किराया कितना है?",
+    "options": [
+      "₹605",
+      "₹1,110",
+      "₹550",
+      "₹650"
+    ],
+    "optionsHi": [
+      "₹605",
+      "₹1,110",
+      "₹550",
+      "₹650"
+    ],
+    "correctAnswer": "₹605",
+    "correctAnswerHi": "₹605",
+    "explanation": "Total revenue = 80 + 22.5 + 90 + 60 + 50 = ₹302.5 lakh = ₹3,02,50,000. Average = 3,02,50,000 ÷ 50,000 = ₹605. (₹1,110 is the simple average of the five fares, which ignores how many passengers travel in each class.)",
+    "explanationHi": "कुल राजस्व = 80 + 22.5 + 90 + 60 + 50 = ₹302.5 लाख = ₹3,02,50,000। औसत = 3,02,50,000 ÷ 50,000 = ₹605। (₹1,110 पाँच किरायों का साधारण औसत है, जो प्रत्येक श्रेणी के यात्रियों की संख्या को नज़रअंदाज़ करता है।)",
+    "passage": "Study the pie chart and the table below and answer the questions.",
+    "passageHi": "नीचे दिए गए पाई चार्ट और तालिका का अध्ययन कीजिए और प्रश्नों के उत्तर दीजिए।",
+    "figures": [
+      {
+        "kind": "pie",
+        "title": {
+          "en": "Passengers on a route by class in a month (total 50,000)",
+          "hi": "एक माह में एक मार्ग पर श्रेणीवार यात्री (कुल 50,000)"
+        },
+        "slices": [
+          {
+            "label": {
+              "en": "Sleeper",
+              "hi": "स्लीपर"
+            },
+            "value": 40
+          },
+          {
+            "label": {
+              "en": "General",
+              "hi": "सामान्य"
+            },
+            "value": 30
+          },
+          {
+            "label": {
+              "en": "AC 3-tier",
+              "hi": "एसी 3-टियर"
+            },
+            "value": 18
+          },
+          {
+            "label": {
+              "en": "AC 2-tier",
+              "hi": "एसी 2-टियर"
+            },
+            "value": 8
+          },
+          {
+            "label": {
+              "en": "AC First",
+              "hi": "एसी प्रथम"
+            },
+            "value": 4
+          }
+        ],
+        "unit": "%"
+      },
+      {
+        "kind": "table",
+        "title": {
+          "en": "Average fare per passenger by class",
+          "hi": "श्रेणीवार प्रति यात्री औसत किराया"
+        },
+        "columns": [
+          {
+            "en": "Class",
+            "hi": "श्रेणी"
+          },
+          {
+            "en": "Average fare (₹)",
+            "hi": "औसत किराया (₹)"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Sleeper",
+              "hi": "स्लीपर"
+            },
+            "400"
+          ],
+          [
+            {
+              "en": "General",
+              "hi": "सामान्य"
+            },
+            "150"
+          ],
+          [
+            {
+              "en": "AC 3-tier",
+              "hi": "एसी 3-टियर"
+            },
+            "1000"
+          ],
+          [
+            {
+              "en": "AC 2-tier",
+              "hi": "एसी 2-टियर"
+            },
+            "1500"
+          ],
+          [
+            {
+              "en": "AC First",
+              "hi": "एसी प्रथम"
+            },
+            "2500"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_D1"
+  },
+  {
+    "id": "SM_DI_028",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Multi-source Data Analysis",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What was the occupancy of the Kota–Jaipur Special in March (approximately)?",
+    "questionHi": "मार्च में कोटा–जयपुर स्पेशल की यात्री भराव दर लगभग कितनी थी?",
+    "options": [
+      "71.1%",
+      "85%",
+      "80%",
+      "75%"
+    ],
+    "optionsHi": [
+      "71.1%",
+      "85%",
+      "80%",
+      "75%"
+    ],
+    "correctAnswer": "80%",
+    "correctAnswerHi": "80%",
+    "explanation": "Seats per trip = (18 − 2) × 80 = 1,280. Seats offered = 1,280 × 25 = 32,000. Occupancy = 25,600/32,000 × 100 = 80%. (71.1% wrongly counts all 18 coaches as passenger coaches.)",
+    "explanationHi": "प्रति फेरा सीटें = (18 − 2) × 80 = 1,280। उपलब्ध सीटें = 1,280 × 25 = 32,000। भराव दर = 25,600/32,000 × 100 = 80%। (71.1% में गलती से सभी 18 डिब्बों को यात्री डिब्बे माना गया है।)",
+    "passage": "Read the information and study the table below to answer the questions. Each special train has 18 coaches, of which 2 are luggage-cum-guard vans that carry no passengers; each of the other coaches has 80 seats. Occupancy (%) of a train = passengers carried ÷ seats offered × 100, where seats offered = seats per trip × number of trips.",
+    "passageHi": "नीचे दी गई जानकारी पढ़िए और तालिका का अध्ययन करके प्रश्नों के उत्तर दीजिए। प्रत्येक विशेष गाड़ी में 18 डिब्बे हैं, जिनमें से 2 सामान-सह-गार्ड यान हैं जिनमें यात्री नहीं होते; शेष प्रत्येक डिब्बे में 80 सीटें हैं। किसी गाड़ी की यात्री भराव दर (%) = ले जाए गए यात्री ÷ उपलब्ध सीटें × 100, जहाँ उपलब्ध सीटें = प्रति फेरा सीटें × फेरों की संख्या।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Special trains run by Kota division in March",
+          "hi": "मार्च में कोटा मंडल द्वारा चलाई गई विशेष गाड़ियाँ"
+        },
+        "columns": [
+          {
+            "en": "Train",
+            "hi": "गाड़ी"
+          },
+          {
+            "en": "Trips in March",
+            "hi": "मार्च में फेरे"
+          },
+          {
+            "en": "Passengers carried in March",
+            "hi": "मार्च में ले जाए गए यात्री"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Kota–Delhi Special",
+              "hi": "कोटा–दिल्ली स्पेशल"
+            },
+            "20",
+            "23040"
+          ],
+          [
+            {
+              "en": "Kota–Mumbai Special",
+              "hi": "कोटा–मुंबई स्पेशल"
+            },
+            "16",
+            "15360"
+          ],
+          [
+            {
+              "en": "Kota–Jaipur Special",
+              "hi": "कोटा–जयपुर स्पेशल"
+            },
+            "25",
+            "25600"
+          ],
+          [
+            {
+              "en": "Kota–Indore Special",
+              "hi": "कोटा–इंदौर स्पेशल"
+            },
+            "10",
+            "12160"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_D2"
+  },
+  {
+    "id": "SM_DI_029",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Multi-source Data Analysis",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which special train had the highest occupancy in March?",
+    "questionHi": "मार्च में किस विशेष गाड़ी की यात्री भराव दर सबसे अधिक थी?",
+    "options": [
+      "Kota–Indore Special",
+      "Kota–Jaipur Special",
+      "Kota–Delhi Special",
+      "Kota–Mumbai Special"
+    ],
+    "optionsHi": [
+      "कोटा–इंदौर स्पेशल",
+      "कोटा–जयपुर स्पेशल",
+      "कोटा–दिल्ली स्पेशल",
+      "कोटा–मुंबई स्पेशल"
+    ],
+    "correctAnswer": "Kota–Indore Special",
+    "correctAnswerHi": "कोटा–इंदौर स्पेशल",
+    "explanation": "Passengers per trip ÷ 1,280: Delhi 1,152 → 90%; Mumbai 960 → 75%; Jaipur 1,024 → 80%; Indore 1,216 → 95%. Kota–Indore Special is highest. (Kota–Jaipur carried the most passengers in total, but over more trips.)",
+    "explanationHi": "प्रति फेरा यात्री ÷ 1,280: दिल्ली 1,152 → 90%; मुंबई 960 → 75%; जयपुर 1,024 → 80%; इंदौर 1,216 → 95%। कोटा–इंदौर स्पेशल सबसे अधिक। (कोटा–जयपुर ने कुल यात्री सबसे अधिक ले जाए, पर अधिक फेरों में।)",
+    "passage": "Read the information and study the table below to answer the questions. Each special train has 18 coaches, of which 2 are luggage-cum-guard vans that carry no passengers; each of the other coaches has 80 seats. Occupancy (%) of a train = passengers carried ÷ seats offered × 100, where seats offered = seats per trip × number of trips.",
+    "passageHi": "नीचे दी गई जानकारी पढ़िए और तालिका का अध्ययन करके प्रश्नों के उत्तर दीजिए। प्रत्येक विशेष गाड़ी में 18 डिब्बे हैं, जिनमें से 2 सामान-सह-गार्ड यान हैं जिनमें यात्री नहीं होते; शेष प्रत्येक डिब्बे में 80 सीटें हैं। किसी गाड़ी की यात्री भराव दर (%) = ले जाए गए यात्री ÷ उपलब्ध सीटें × 100, जहाँ उपलब्ध सीटें = प्रति फेरा सीटें × फेरों की संख्या।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Special trains run by Kota division in March",
+          "hi": "मार्च में कोटा मंडल द्वारा चलाई गई विशेष गाड़ियाँ"
+        },
+        "columns": [
+          {
+            "en": "Train",
+            "hi": "गाड़ी"
+          },
+          {
+            "en": "Trips in March",
+            "hi": "मार्च में फेरे"
+          },
+          {
+            "en": "Passengers carried in March",
+            "hi": "मार्च में ले जाए गए यात्री"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Kota–Delhi Special",
+              "hi": "कोटा–दिल्ली स्पेशल"
+            },
+            "20",
+            "23040"
+          ],
+          [
+            {
+              "en": "Kota–Mumbai Special",
+              "hi": "कोटा–मुंबई स्पेशल"
+            },
+            "16",
+            "15360"
+          ],
+          [
+            {
+              "en": "Kota–Jaipur Special",
+              "hi": "कोटा–जयपुर स्पेशल"
+            },
+            "25",
+            "25600"
+          ],
+          [
+            {
+              "en": "Kota–Indore Special",
+              "hi": "कोटा–इंदौर स्पेशल"
+            },
+            "10",
+            "12160"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_D2"
+  },
+  {
+    "id": "SM_DI_030",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Multi-source Data Analysis",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What was the combined occupancy of all four special trains in March (correct to one decimal place)?",
+    "questionHi": "मार्च में चारों विशेष गाड़ियों की संयुक्त यात्री भराव दर क्या थी (एक दशमलव स्थान तक)?",
+    "options": [
+      "85%",
+      "82.5%",
+      "86.2%",
+      "83.8%"
+    ],
+    "optionsHi": [
+      "85%",
+      "82.5%",
+      "86.2%",
+      "83.8%"
+    ],
+    "correctAnswer": "83.8%",
+    "correctAnswerHi": "83.8%",
+    "explanation": "Total passengers = 23,040 + 15,360 + 25,600 + 12,160 = 76,160. Total trips = 71, so seats offered = 71 × 1,280 = 90,880. Occupancy = 76,160/90,880 × 100 ≈ 83.8%. (85% is the simple average of 90, 75, 80 and 95, which ignores the different number of trips.)",
+    "explanationHi": "कुल यात्री = 23,040 + 15,360 + 25,600 + 12,160 = 76,160। कुल फेरे = 71, अतः उपलब्ध सीटें = 71 × 1,280 = 90,880। भराव दर = 76,160/90,880 × 100 ≈ 83.8%। (85% तो 90, 75, 80 और 95 का साधारण औसत है, जो फेरों की अलग-अलग संख्या को नज़रअंदाज़ करता है।)",
+    "passage": "Read the information and study the table below to answer the questions. Each special train has 18 coaches, of which 2 are luggage-cum-guard vans that carry no passengers; each of the other coaches has 80 seats. Occupancy (%) of a train = passengers carried ÷ seats offered × 100, where seats offered = seats per trip × number of trips.",
+    "passageHi": "नीचे दी गई जानकारी पढ़िए और तालिका का अध्ययन करके प्रश्नों के उत्तर दीजिए। प्रत्येक विशेष गाड़ी में 18 डिब्बे हैं, जिनमें से 2 सामान-सह-गार्ड यान हैं जिनमें यात्री नहीं होते; शेष प्रत्येक डिब्बे में 80 सीटें हैं। किसी गाड़ी की यात्री भराव दर (%) = ले जाए गए यात्री ÷ उपलब्ध सीटें × 100, जहाँ उपलब्ध सीटें = प्रति फेरा सीटें × फेरों की संख्या।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Special trains run by Kota division in March",
+          "hi": "मार्च में कोटा मंडल द्वारा चलाई गई विशेष गाड़ियाँ"
+        },
+        "columns": [
+          {
+            "en": "Train",
+            "hi": "गाड़ी"
+          },
+          {
+            "en": "Trips in March",
+            "hi": "मार्च में फेरे"
+          },
+          {
+            "en": "Passengers carried in March",
+            "hi": "मार्च में ले जाए गए यात्री"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Kota–Delhi Special",
+              "hi": "कोटा–दिल्ली स्पेशल"
+            },
+            "20",
+            "23040"
+          ],
+          [
+            {
+              "en": "Kota–Mumbai Special",
+              "hi": "कोटा–मुंबई स्पेशल"
+            },
+            "16",
+            "15360"
+          ],
+          [
+            {
+              "en": "Kota–Jaipur Special",
+              "hi": "कोटा–जयपुर स्पेशल"
+            },
+            "25",
+            "25600"
+          ],
+          [
+            {
+              "en": "Kota–Indore Special",
+              "hi": "कोटा–इंदौर स्पेशल"
+            },
+            "10",
+            "12160"
+          ]
+        ]
+      }
+    ],
+    "group": "SM_DI_D2"
+  }
+]

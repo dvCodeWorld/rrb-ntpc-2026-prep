@@ -4,15 +4,14 @@ import {
   CURRENT_PATTERN_FROM,
   isOutdated,
   ordered,
-  pickSm2026Ids,
   PYQ_CATEGORIES,
   recentYears,
   shuffle,
-  SM2026_DURATION_SECONDS,
   startMinutes,
   type PyqIndex,
   type PyqMeta,
 } from './pyq';
+import { pickSm2026, pyqSmCandidates, SM2026_DURATION_SECONDS } from './sm2026Mock';
 
 /**
  * One filter model for the whole PYQ bank, used by the All Questions page and the Custom Test
@@ -655,6 +654,8 @@ export interface SectionReport {
 }
 
 export interface ComposedTest {
+  /** Station Master mix: the filtered PYQ pool, handed to the app's Station Master mock builder. */
+  pool?: PyqMeta[];
   ids: string[];
   sections: SectionReport[];
   poolSize: number;
@@ -701,8 +702,9 @@ export function composeTest(index: PyqIndex, plan: TestPlan, ctx: UserCtx): Comp
   const seenArr = Array.from(seen);
 
   if (plan.mix === 'sm2026') {
-    const { ids, sections } = pickSm2026Ids(pool, seenArr, plan.unseenFirst);
-    return { ids, sections, poolSize: pool.length, hiddenRecent };
+    // PYQ part only; the app adds the hand-checked Station Master questions (onStartSm2026).
+    const { ids, sections } = pickSm2026(pyqSmCandidates(pool), seenArr, plan.unseenFirst);
+    return { ids, sections, poolSize: pool.length, hiddenRecent, pool };
   }
 
   let picked: PyqMeta[] = [];
@@ -840,7 +842,7 @@ export function presetGroups(index: PyqIndex): PresetGroup[] {
         {
           id: 'sm2026',
           label: 'Station Master 2026 (CEN 08/2026)',
-          sub: '100 Qs · 120 min · Science & Maths 30 · DI 30 · Logical 20 · Mental 20',
+          sub: '100 Qs · 120 min · Science & Maths 30 · DI 30 · Logical + English RC 20 · Mental 20 · no GA',
           plan: plan({
             name: 'Station Master 2026 (CEN 08) Mock',
             filter: f({ currentAffairs: 'hideOutdated' }),

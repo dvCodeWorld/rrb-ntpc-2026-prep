@@ -59,6 +59,9 @@ interface PyqTagsRaw {
   topics: string[];
   t: number[]; // topic index per question, -1 = untagged
   ts: number[]; // row indexes of time-sensitive GA questions
+  /** version 2: Station Master CEN 08/2026 topic per question (-1 = not in that syllabus) */
+  smTopics?: string[];
+  sm?: number[];
 }
 
 interface PyqBody {
@@ -99,6 +102,8 @@ export interface PyqMeta {
   hasExplanation: boolean;
   /** 2026 syllabus sub-topic (keyword-based, approximate); null when no keyword matched. */
   topic: string | null;
+  /** Station Master CEN 08/2026 topic (strict); null = not used in Station Master mocks. */
+  smTopic: string | null;
   /** GA question whose answer depends on when it was asked. */
   timeSensitive: boolean;
   sittings: number[];
@@ -214,6 +219,7 @@ function buildIndex(rawIn: PyqIndexRaw, tags: PyqTagsRaw | null): PyqIndex {
   const yearSet = new Set<number>();
   const tagsOk = tags !== null && tags.t.length === raw.questions.length;
   const timeSensitive = new Set(tagsOk ? tags.ts : []);
+  const smOk = tagsOk && Array.isArray(tags.sm) && tags.sm.length === raw.questions.length;
   const metas: PyqMeta[] = raw.questions.map((row, i) => {
     const [id, chunk, cat, lang, repeat, flags, paperIdx] = row;
     const sittings = Array.from(new Set(paperIdx.map((p) => raw.papers[p].si)));
@@ -232,6 +238,7 @@ function buildIndex(rawIn: PyqIndexRaw, tags: PyqTagsRaw | null): PyqIndex {
       sectionInferred: Boolean(flags & 4),
       hasExplanation: Boolean(flags & 8),
       topic: tagsOk && tags.t[i] >= 0 ? (tags.topics[tags.t[i]] ?? null) : null,
+      smTopic: smOk && tags.sm![i] >= 0 ? (tags.smTopics?.[tags.sm![i]] ?? null) : null,
       timeSensitive: timeSensitive.has(i),
       sittings,
       years,
@@ -373,6 +380,7 @@ function toQuestion(body: PyqBody, meta: PyqMeta, index: PyqIndex, tr?: PyqTrans
       ...(body.n ? { note: body.n } : {}),
       ...(meta.topic ? { topic2026: meta.topic } : {}),
       ...(meta.timeSensitive ? { timeSensitive: true } : {}),
+      ...(meta.smTopic ? { smTopic2026: meta.smTopic } : {}),
     },
   };
 }
@@ -561,87 +569,4 @@ export function sittingVersions(
     if (!cur || paper.q.length > cur.count) best.set(lang, { paper: p, lang, count: paper.q.length });
   }
   return Array.from(best.values()).sort((a, b) => a.lang.localeCompare(b.lang));
-}
-
-// ------------------------------------------------------------------ Station Master CEN 08/2026
-/**
- * CEN 08/2026 Station Master single-stage CBT: 100 Qs, 120 min, −1/3.
- * Each section draws from PYQ sub-topics (2026 tags) in priority order; later sources fill gaps.
- * English Reading Comprehension is part of "Logical Capability" but the PYQ bank has none.
- */
-export const SM2026_DURATION_SECONDS = 120 * 60;
-
-export const SM2026_SECTIONS: Array<{ name: string; count: number; sources: string[][] }> = [
-  {
-    name: 'Basic Science & Mathematics',
-    count: 30,
-    sources: [
-      // ~12 science + ~18 arithmetic/algebra/geometry
-      ['General Science (Physics, Chemistry, Biology - up to 10th CBSE)'],
-      [
-        'Number System', 'Simplification & BODMAS', 'Decimals & Fractions', 'LCM & HCF', 'Ratio & Proportion',
-        'Mensuration (2D & 3D)', 'Time & Work', 'Time, Speed & Distance', 'Simple & Compound Interest',
-        'Profit & Loss', 'Elementary Algebra', 'Geometry & Trigonometry',
-      ],
-    ],
-  },
-  {
-    name: 'Data Analysis & Interpretation',
-    count: 30,
-    sources: [
-      ['Data Interpretation'],
-      ['Data Sufficiency', 'Venn Diagrams'],
-      ['Elementary Statistics', 'Percentage'],
-    ],
-  },
-  {
-    name: 'Logical Capability',
-    count: 20,
-    sources: [
-      [
-        'Syllogism', 'Statement-Conclusion & Courses of Action', 'Blood Relations', 'Puzzles',
-        'Decision Making', 'Analytical Reasoning',
-      ],
-    ],
-  },
-  {
-    name: 'Mental Reasoning',
-    count: 20,
-    sources: [
-      [
-        'Analogies', 'Number & Alphabet Series', 'Coding-Decoding', 'Ranking', 'Similarities & Differences',
-        'Mathematical Operations', 'Direction & Distance', 'Jumbling',
-      ],
-    ],
-  },
-];
-
-/** Science share of the first section (the rest is maths). */
-const SM2026_SCIENCE_COUNT = 12;
-
-export function pickSm2026Ids(
-  pool: PyqMeta[],
-  seenIds: string[],
-  unseenFirst: boolean,
-): { ids: string[]; sections: Array<{ name: string; want: number; got: number }> } {
-  const seen = new Set(seenIds);
-  const used = new Set<string>();
-  const ids: string[] = [];
-  const sections = SM2026_SECTIONS.map((sec, si) => {
-    let got = 0;
-    sec.sources.forEach((topics, k) => {
-      const topicSet = new Set(topics);
-      // Section 1: cap science so maths keeps its share; every other source fills what is left.
-      const limit = si === 0 && k === 0 ? Math.min(SM2026_SCIENCE_COUNT, sec.count) : sec.count;
-      const candidates = pool.filter((x) => x.topic !== null && topicSet.has(x.topic) && !used.has(x.id));
-      for (const m of ordered(candidates, seen, unseenFirst)) {
-        if (got >= limit) break;
-        used.add(m.id);
-        ids.push(m.id);
-        got += 1;
-      }
-    });
-    return { name: sec.name, want: sec.count, got };
-  });
-  return { ids, sections };
 }

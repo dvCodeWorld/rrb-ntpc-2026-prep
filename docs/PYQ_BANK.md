@@ -17,7 +17,7 @@ year-wise mocks, original-paper replays and "asked again and again" revision lis
 | `index.json` (~2.8 MB, ~0.8 MB gzipped) | When the **Previous Papers** tab opens | `sittings`, `papers` (original question order) and one compact row per question |
 | `c/<year>_<ga\|math\|reas>_<n>.json` (55 chunks, ~20 MB total) | Only the chunks a test / page / search needs | Question bodies |
 | `img/<paper>/<file>` (~37 MB) | Lazily, by `<img loading="lazy">` | Only images a question needs: diagrams, formula/fraction options, scan crops |
-| `tags.json` (~150 KB) | With `index.json` (optional — the bank works without it) | 2026 sub-topic per question + time-sensitive GA rows (built by `scripts/tag_pyq_2026.mjs`) |
+| `tags.json` (~300 KB) | With `index.json` (optional — the bank works without it) | v2: 2026 NTPC sub-topic per question (`topics`/`t`), time-sensitive GA rows (`ts`), and the strict Station Master CEN 08/2026 topic (`smTopics`/`sm`, -1 = not in the SM syllabus) — built by `scripts/tag_pyq_2026.mjs` |
 | `t/<chunk>.json` | With its chunk (missing file = original language only) | The same questions in the other language (see §4) |
 | `build_report.json` | Never (docs/checks) | Numbers from the last build |
 
@@ -177,6 +177,7 @@ that text is stored in `public/pyq/t/<chunk>.json`:
 ```powershell
 node scripts/check_pyq.mjs
 node scripts/tag_pyq_2026.mjs   # re-run after rebuilding the bank; --report prints coverage + untagged samples
+                                # also prints Station Master topic counts; --sm-science shows the (disabled) science rules
 ```
 `tag_pyq_2026.mjs` (2026-11-26, 49,385-question bank): GA 16580/19917 tagged (83.2%, 4604 time-sensitive),
 Maths 13803/15853 (87.1%), Reasoning 13179/13615 (96.8%); 1,026 time-sensitive GA questions were last asked

@@ -11,7 +11,8 @@ import {
 import type { ExamLanguage, Question, TestAttempt } from '../types/exam';
 import { downloadAttemptPdf } from '../utils/pdfLazy';
 import { formatDuration } from '../utils/scoring';
-import { AskedInChips, ImageList } from './QuestionExtras';
+import { AskedInChips, ImageList, PassageBlock } from './QuestionExtras';
+import { QuestionFigures } from './DataFigure';
 import { hiOption, langString } from '../utils/language';
 
 interface TestResultViewProps {
@@ -285,6 +286,15 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
                 </div>
 
                 <div className="mt-3 space-y-1">
+                  {(fullQ?.figures || fullQ?.passage) && (
+                    <details className="mb-2 rounded-lg bg-slate-50 p-2 text-xs">
+                      <summary className="cursor-pointer font-semibold text-slate-600">Show passage / data</summary>
+                      <div className="mt-2">
+                        <PassageBlock passage={fullQ?.passage} passageHi={fullQ?.passageHi} />
+                        <QuestionFigures figures={fullQ?.figures} />
+                      </div>
+                    </details>
+                  )}
                   {(language === 'hi' || language === 'both') && questionHi && (
                     <p className="text-sm font-semibold text-slate-900">{questionHi}</p>
                   )}

@@ -72,6 +72,98 @@ const RULES = {
   ],
 };
 
+// ------------------------------------------------------------------ Station Master CEN 08/2026
+// A second, STRICT tag: the CEN 08/2026 syllabus topic, or none. Topic names must match
+// src/data/sm2026Syllabus.ts. A PYQ without an SM topic never goes into a Station Master mock, so these rules
+// prefer leaving a question out over letting an off-syllabus one in (no Chemistry/Biology, no SI/CI,
+// no directions, no mathematical operations, no classification, no figure reasoning).
+const SM_SCIENCE_EXCLUDE =
+  /\b(acids?|bases?|salts?|ph value|elements?|compounds?|atoms?|atomic|molecules?|molecular|molar|electrons?|protons?|neutrons?|isotopes?|valency|periodic|chemicals?|chemistry|reactions?|oxides?|alloys?|metals?|cells?|tissues?|genes?|dna|chromosomes?|blood|heart|kidney|liver|vitamins?|proteins?|diseases?|virus|bacteria|plants?|animals?|photosynthesis|hormones?|enzymes?|sound|light|lens|mirror|reflection|refraction|magnet\w*|nuclear|radioactiv\w*|planets?|satellites?|invent\w*|discover\w*|scientist)\b|अम्ल|क्षार|लवण|तत्व|यौगिक|परमाणु|अणु|इलेक्ट्रॉन|प्रोटॉन|न्यूट्रॉन|समस्थानिक|संयोजकता|आवर्त|रासायनिक|अभिक्रिया|ऑक्साइड|मिश्रधातु|धातु|कोशिका|ऊतक|गुणसूत्र|रक्त|हृदय|विटामिन|प्रोटीन|रोग|वायरस|जीवाणु|पौध|प्रकाश|हार्मोन|एंजाइम|ध्वनि|लेंस|दर्पण|परावर्तन|अपवर्तन|चुंबक|नाभिकीय|रेडियोधर्मी|ग्रह|उपग्रह|आविष्कार|खोज|वैज्ञानिक/i;
+const SM_SCIENCE_OFFTOPIC =
+  /\b(population|census|disasters?|cyclones?|production|industr\w*|emissions?|statistics|renewable|index|iit|ministry|government|schemes?|soils?|rainfall|mountains?|rivers?|petroleum|refining|crude|fuels?|economy|economic|full form|abbreviation|awards?|sports?|taps?|road|freedom|movement|national|optical|tourist|weathering|ocean|sea|climate|meteorolog\w*|power station|company|limited)\b|जनसंख्या|जनगणना|आपदा|चक्रवात|उत्पादन|उद्योग|उत्सर्जन|नवीकरणीय|सूचकांक|मंत्रालय|सरकार|योजना|मृदा|वर्षा|पर्वत|नदी|पेट्रोलियम|ईंधन|अर्थव्यवस्था|पूर्ण रूप|आंदोलन|राष्ट्रीय|महासागर|समुद्र|जलवायु|सड़क|कंपनी/i;
+const SM_SCIENCE = [
+  ['Levers & Simple Machines', /\b(levers?|fulcrum|pulleys?|inclined plane|wedge|screw jack|mechanical advantage|simple machines?|effort arm|load arm)\b|उत्तोलक|आलंब|घिरनी|नत समतल|यांत्रिक लाभ|सरल मशीन/i],
+  ['Friction', /\bfriction\w*|घर्षण/i],
+  ['Basic Electricity', /\b(ohms?|resist\w*|volts?|voltage|amperes?|electric\w*|circuits?|fuses?|kwh|kilowatt[- ]hours?|conductors?|insulators?|potential difference)\b|विद्युत|प्रतिरोध|वोल्टता|एम्पियर|परिपथ|फ्यूज/i],
+  ['Kinetic Energy', /kinetic energy|गतिज ऊर्जा/i],
+  ['Heat & Temperature', /\b(heat|temperature|celsius|fahrenheit|kelvin|thermometers?|specific heat|latent heat|boiling point|melting point|thermal|conduction|convection)\b|ऊष्मा|तापमान|सेल्सियस|केल्विन|फारेनहाइट|थर्मामीटर|क्वथनांक|गलनांक|संवहन/i],
+  ['Work, Power & Energy', /\b(work done|joules?|watts?|horse ?power|potential energy|mechanical energy|conservation of energy|rate of doing work|si unit of (work|power|energy))\b|किया गया कार्य|जूल|वाट|अश्वशक्ति|स्थितिज ऊर्जा|यांत्रिक ऊर्जा|ऊर्जा संरक्षण|कार्य करने की दर/i],
+  ['Speed, Velocity & Relative Velocity', /\b(velocity|accelerat\w*|displacement|retardation|uniform motion|relative (speed|velocity))\b|वेग|त्वरण|विस्थापन|मंदन/i],
+  ['Mass, Weight & Density', /\b(mass|weight|density|relative density|buoyan\w*|archimedes|gravity|gravitational)\b|द्रव्यमान|भार|घनत्व|उत्प्लावन|गुरुत्व/i],
+  ['Units & Measurements', /\b(si units?|s\.i\. units?|units? of|measured in|measuring|measurement|dimensions? of|vernier|screw gauge)\b|मात्रक|मापन|मापा जाता|एसआई/i],
+];
+const SM_PROBABILITY = /\b(probability|probable|chances? of|at random)\b|प्रायिकता|संभावना/i;
+const SM_AP = /\b(arithmetic progression|a\.p\.|nth term|n-th term|common difference)\b|समांतर श्रेढ़ी|समान्तर श्रेढ़ी|सार्वअंतर|सार्व अंतर/i;
+const SM_AVERAGE = /\b(average|averages)\b|औसत/i;
+const SM_CLOCK_CAL = /\b(clocks?|calendars?|day of the week|leap year|o'?clock|hour hand|minute hand|angle between the hands|odd days)\b|घड़ी|कैलेंडर|सप्ताह का (कौन सा )?दिन|लीप वर्ष|सुई|विषम दिन/i;
+const SM_ASSUMPTION = /\b(assumptions?|implicit)\b|पूर्वधारणा|निहित/i;
+const SM_MATH_MAP = {
+  'Data Interpretation': null, // handled below (DI section)
+  'Simple & Compound Interest': null, // not in CEN 08/2026
+  'Profit & Loss': 'Profit, Loss & Discounts',
+  'Time, Speed & Distance': 'Time, Speed & Distance',
+  'Time & Work': 'Time & Work (Power & Work)',
+  'Mensuration (2D & 3D)': 'Area & Volumes',
+  'Geometry & Trigonometry': 'Geometry & Trigonometry',
+  'Elementary Statistics': 'Probability & Statistics',
+  Percentage: 'Percentages',
+  'Ratio & Proportion': 'Ratio & Proportions',
+  'LCM & HCF': 'LCM & HCF',
+  'Decimals & Fractions': 'Number System',
+  'Number System': 'Number System',
+  'Simplification & BODMAS': 'Number System',
+  'Elementary Algebra': 'Algebra & Linear Equations',
+};
+const SM_REASONING_MAP = {
+  Syllogism: 'Syllogism',
+  'Data Sufficiency': 'Data Sufficiency',
+  'Blood Relations': 'Blood Relations & Family Tree',
+  Puzzles: 'Logic Puzzles',
+  'Number & Alphabet Series': 'Series Completion', // only when the text says series (below)
+  Ranking: 'Ranking & Arrangements',
+  'Venn Diagrams': 'Venn Diagrams',
+  'Coding-Decoding': 'Coding-Decoding',
+  Analogies: 'Analogy',
+  // not in CEN 08/2026: Statement-Conclusion (only Assumptions, below), Decision Making, Direction &
+  // Distance, Mathematical Operations, Jumbling, Similarities & Differences, Analytical (figure) Reasoning
+};
+
+function smTopicOf(category, ntpcTopic, text, withOptions) {
+  const any = (re) => re.test(text) || re.test(withOptions);
+  if (category === 'General Awareness') {
+    // Basic Science PYQs are NOT used: a Dec 2026 sample showed ~1 in 4 keyword hits off-syllabus
+    // (pH scale, nervous system, "mass protest", "population density"). Station Master science comes
+    // only from the hand-checked questions in src/data/sm2026/. Pass --sm-science to inspect the rules.
+    if (!process.argv.includes('--sm-science')) return null;
+    // Only questions the NTPC tagger already put under General Science, minus chemistry/biology/optics
+    // and anything that merely mentions "density", "resistance", "energy" in a geography/economy sense.
+    if (ntpcTopic !== 'General Science (Physics, Chemistry, Biology - up to 10th CBSE)') return null;
+    if (SM_SCIENCE_EXCLUDE.test(withOptions) || SM_SCIENCE_OFFTOPIC.test(withOptions)) return null;
+    const hit = SM_SCIENCE.find(([, re]) => re.test(text)) ?? SM_SCIENCE.find(([, re]) => re.test(withOptions));
+    return hit ? hit[0] : null;
+  }
+  if (category === 'Mathematics') {
+    if (ntpcTopic === 'Data Interpretation') {
+      if (/\b(pie|pie-chart)\b|पाई|वृत्त आरेख/i.test(text)) return 'Pie Charts';
+      if (/\btable\b|तालिका/i.test(text)) return 'Tabular Data';
+      return 'Charts & Graphs';
+    }
+    if (!ntpcTopic || ntpcTopic === 'Simple & Compound Interest') return null;
+    if (SM_PROBABILITY.test(text)) return 'Probability & Statistics';
+    if (SM_AP.test(text)) return 'Arithmetic Progression';
+    if (ntpcTopic === 'Elementary Statistics' && SM_AVERAGE.test(text)) return 'Averages';
+    return SM_MATH_MAP[ntpcTopic] ?? null;
+  }
+  if (category === 'General Intelligence & Reasoning') {
+    if (any(SM_CLOCK_CAL)) return 'Clocks & Calendars';
+    if (ntpcTopic === 'Statement-Conclusion & Courses of Action') return SM_ASSUMPTION.test(text) ? 'Assumptions' : null;
+    if (ntpcTopic === 'Venn Diagrams' && !/venn|वेन/i.test(text)) return null;
+    if (ntpcTopic === 'Number & Alphabet Series' && !/\b(series|sequence)\b|श्रृंखला|शृंखला|श्रेणी|अनुक्रम/i.test(text)) return null;
+    return ntpcTopic ? (SM_REASONING_MAP[ntpcTopic] ?? null) : null;
+  }
+  return null;
+}
+
 // Time-sensitive GA: answers that depend on when the question was asked (office holders, "latest",
 // recent events, rankings, editions of recurring events). Applied to General Awareness only.
 const TIME_SENSITIVE =
@@ -118,6 +210,7 @@ function hindiBoundaries(re) {
 for (const rules of Object.values(RULES)) {
   for (const rule of rules) for (let k = 1; k < rule.length; k++) rule[k] = hindiBoundaries(rule[k]);
 }
+for (const rule of SM_SCIENCE) rule[1] = hindiBoundaries(rule[1]);
 const TIME_SENSITIVE_RE = hindiBoundaries(TIME_SENSITIVE);
 
 const index = JSON.parse(fs.readFileSync(path.join(pyqDir, 'index.json'), 'utf8'));
@@ -131,6 +224,10 @@ for (const chunk of index.chunks) {
   }
 }
 
+const smTopicList = [];
+const smTopicIdx = new Map();
+const sm = [];
+const smStats = {};
 const t = [];
 const ts = [];
 const stats = {};
@@ -146,6 +243,13 @@ index.questions.forEach((row, i) => {
   const matches = (res, s) => res.some((re) => re.test(s));
   let hit = rules.find(([, ...res]) => matches(res, text)) ?? rules.find(([, ...res]) => matches(res, withOptions));
   t.push(hit ? topicIdx.get(hit[0]) : -1);
+  const smTopic = body ? smTopicOf(category, hit ? hit[0] : null, text, withOptions) : null;
+  if (smTopic && !smTopicIdx.has(smTopic)) {
+    smTopicIdx.set(smTopic, smTopicList.length);
+    smTopicList.push(smTopic);
+  }
+  sm.push(smTopic ? smTopicIdx.get(smTopic) : -1);
+  if (smTopic) smStats[smTopic] = (smStats[smTopic] ?? 0) + 1;
   if (category === 'General Awareness' && TIME_SENSITIVE_RE.test(text)) ts.push(i);
 
   const s = (stats[category] ??= { total: 0, tagged: 0, timeSensitive: 0, byTopic: {} });
@@ -159,7 +263,7 @@ index.questions.forEach((row, i) => {
   if (category === 'General Awareness' && ts[ts.length - 1] === i) s.timeSensitive += 1;
 });
 
-fs.writeFileSync(path.join(pyqDir, 'tags.json'), JSON.stringify({ version: 1, topics, t, ts }));
+fs.writeFileSync(path.join(pyqDir, 'tags.json'), JSON.stringify({ version: 2, topics, t, ts, smTopics: smTopicList, sm }));
 for (const [cat, s] of Object.entries(stats)) {
   console.log(
     `${cat}: ${s.tagged}/${s.total} tagged (${((100 * s.tagged) / s.total).toFixed(1)}%)` +
@@ -170,4 +274,6 @@ for (const [cat, s] of Object.entries(stats)) {
     for (const q of untaggedSamples[cat] ?? []) console.log(`   ? ${q}`);
   }
 }
+console.log(`Station Master CEN 08/2026 topics: ${sm.filter((x) => x >= 0).length} questions`);
+for (const [k, n] of Object.entries(smStats).sort((a, b) => b[1] - a[1])) console.log(`   ${n}  ${k}`);
 console.log(`wrote public/pyq/tags.json (${topics.length} topics, ${t.length} questions)`);

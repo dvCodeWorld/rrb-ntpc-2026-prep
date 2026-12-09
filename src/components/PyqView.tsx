@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Sparkles,
   Timer,
-  TriangleAlert,
+
 } from 'lucide-react';
 import type { ExamCategory, Question, TestConfig } from '../types/exam';
 import { attemptSummary, REPEAT_BLOCK_DAYS } from '../utils/attempts';
@@ -25,11 +25,8 @@ import {
   levelShort,
   loadPyqQuestions,
   pickPyqIds,
-  pickSm2026Ids,
   PYQ_CATEGORIES,
   recentYears,
-  SM2026_DURATION_SECONDS,
-  SM2026_SECTIONS,
   type PyqFilter,
   type PyqIndex,
   type PyqMeta,
@@ -38,6 +35,7 @@ import {
   startMinutes,
 } from '../utils/pyq';
 import { SHORT_CAT, type UserCtx } from '../utils/questionFilter';
+import { SM2026_SECTIONS } from '../data/sm2026Syllabus';
 import { usePyqQuestions } from '../utils/pyqHooks';
 import { Chip, FieldLabel, Pager, PyqIndexGate, QuestionList } from './pyqUi';
 
@@ -52,6 +50,8 @@ interface PyqViewProps {
   syllabus2026Mode: boolean;
   onToggleSyllabus2026Mode: (on: boolean) => void;
   onStartTest: (config: TestConfig, questions: Question[]) => void;
+  /** Station Master CEN 08/2026 mock (built by the app: hand-checked + strictly tagged PYQs) */
+  onStartSm2026: () => void;
   onToggleBookmark: (id: string) => void;
 }
 
@@ -80,6 +80,7 @@ const PyqLoaded: React.FC<PyqViewProps & { index: PyqIndex }> = ({
   syllabus2026Mode,
   onToggleSyllabus2026Mode,
   onStartTest,
+  onStartSm2026,
   onToggleBookmark,
 }) => {
   const [tab, setTab] = useState<SubTab>('mock');
@@ -249,6 +250,7 @@ const PyqLoaded: React.FC<PyqViewProps & { index: PyqIndex }> = ({
           prioritizeUnseen={prioritizeUnseen}
           busy={Boolean(busy)}
           onStart={start}
+          onStartSm2026={onStartSm2026}
         />
       )}
       {tab === 'papers' && <PapersPanel index={index} busy={Boolean(busy)} onStart={start} />}
@@ -290,35 +292,15 @@ const MockPanel: React.FC<{
   syllabus2026Mode: boolean;
   busy: boolean;
   onStart: StartFn;
+  onStartSm2026: () => void;
   onNavigate: (tab: 'custom' | 'questions') => void;
-}> = ({ index, ctx, seenIds, prioritizeUnseen, syllabus2026Mode, busy, onStart, onNavigate }) => {
-  const [smNote, setSmNote] = useState<string | null>(null);
+}> = ({ index, ctx, seenIds, prioritizeUnseen, syllabus2026Mode, busy, onStart, onStartSm2026, onNavigate }) => {
   const latest = index.years[index.years.length - 1];
   const recent = recentYears(index);
   // Quick-start pool: in 2026 mode the latest papers with outdated current affairs hidden.
   // every question can be read in Hindi and English, so the display language never narrows the pool
   const quick: PyqFilter = startFilter(index, syllabus2026Mode, 'any');
   const quickYears = syllabus2026Mode && recent.length ? ` · ${recent.join('–')} papers` : '';
-
-  const runSm2026 = () => {
-    // Station Master 2026 is topic based, so it draws from all years (minus outdated current affairs in 2026 mode).
-    const pool = fresh(filterPyq(index, { ...quick, years: [] }), ctx);
-    const { ids, sections } = pickSm2026Ids(pool, seenIds, prioritizeUnseen);
-    const short = sections.filter((s) => s.got < s.want);
-    setSmNote(
-      'English Reading Comprehension is not in the PYQ bank yet, so Logical Capability uses reasoning questions only.' +
-        (short.length
-          ? ` Not enough questions for: ${short.map((s) => `${s.name} (${s.got}/${s.want})`).join(', ')}.`
-          : ''),
-    );
-    onStart(`Station Master 2026 (CEN 08) Mock (${ids.length} Qs)`, ids, {
-      stage: 'any',
-      timed: true,
-      negative: true,
-      practice: false,
-      durationSeconds: SM2026_DURATION_SECONDS,
-    });
-  };
 
   const run = (f: PyqFilter, n: number, title: string) => {
     const p = fresh(filterPyq(index, f), ctx);
@@ -370,7 +352,7 @@ const MockPanel: React.FC<{
         <button
           type="button"
           disabled={busy}
-          onClick={runSm2026}
+          onClick={onStartSm2026}
           className="mb-2 flex w-full items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3 text-left shadow-xs transition hover:border-emerald-400 disabled:opacity-50"
         >
           <PlayCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
@@ -380,16 +362,11 @@ const MockPanel: React.FC<{
             </span>
             <span className="block text-[11px] leading-snug text-slate-600">
               100 Qs · 120 min · −1/3 ·{' '}
-              {SM2026_SECTIONS.map((s) => `${s.name} ${s.count}`).join(' · ')} · no GA section
+              {SM2026_SECTIONS.map((s) => `${s.category} ${s.questions}`).join(' · ')} · no GA · only
+              CEN 08/2026 syllabus questions
             </span>
           </span>
         </button>
-        {smNote && (
-          <p className="mb-2 flex items-start gap-1.5 text-[11px] leading-snug text-amber-700">
-            <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            {smNote}
-          </p>
-        )}
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {presets.map((p) => (
             <button

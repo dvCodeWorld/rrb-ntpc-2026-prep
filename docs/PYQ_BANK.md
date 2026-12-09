@@ -18,6 +18,7 @@ year-wise mocks, original-paper replays and "asked again and again" revision lis
 | `c/<year>_<ga\|math\|reas>_<n>.json` (55 chunks, ~20 MB total) | Only the chunks a test / page / search needs | Question bodies |
 | `img/<paper>/<file>` (~37 MB) | Lazily, by `<img loading="lazy">` | Only images a question needs: diagrams, formula/fraction options, scan crops |
 | `tags.json` (~150 KB) | With `index.json` (optional — the bank works without it) | 2026 sub-topic per question + time-sensitive GA rows (built by `scripts/tag_pyq_2026.mjs`) |
+| `t/<chunk>.json` | With its chunk (missing file = original language only) | The same questions in the other language (see §4) |
 | `build_report.json` | Never (docs/checks) | Numbers from the last build |
 
 ### `index.json` shape (version 2)
@@ -153,7 +154,25 @@ log. Fully scanned Hindi pages are always skipped.
 
 ---
 
-## 4. Verification
+## 4. Hindi + English (`t/<chunk>.json`)
+
+Each source paper is in one language, and English and Hindi papers of the same shift are different candidates'
+sheets, so almost no question exists in both. Where a question has a certain official twin in the other language,
+that text is stored in `public/pyq/t/<chunk>.json`:
+
+```jsonc
+{ "PYQ_…": { "q": "question", "o": ["4 options, same order"], "p": "passage", "e": "explanation", "s": "paper" } }
+```
+- Built by `python3 scripts/pair_pyq_twins.py --write`: same section + answer, identical numbers in question and
+  options, no OCR, and no other question with the same signature (296 pairs = 592 questions as of 2026-12-09).
+- **App** (`toQuestion` in `pyq.ts`): English always goes to `question` / `options`, Hindi to `questionHi` / `optionsHi`
+  (+ `passageHi`, `explanationHi`), so the Navbar switch **हिं + EN / हिंदी / EN** (`settings.language`, shared through
+  `LanguageContext` in `src/utils/language.ts`) works the same everywhere. A question without a twin shows the
+  language it was asked in, in every mode, so no question is ever hidden by the language setting. The filter
+  **Asked in (paper language)** (`QFilter.paperLang`) picks by paper language, default *Any*.
+- After rebuilding the bank (new ids), re-run `pair_pyq_twins.py --write`.
+
+## 5. Verification
 
 ```powershell
 node scripts/check_pyq.mjs

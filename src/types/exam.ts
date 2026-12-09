@@ -49,6 +49,7 @@ export interface Question {
   optionImages?: string[][];
   /** Shared passage / table text shown above the question (comprehension sets). */
   passage?: string;
+  passageHi?: string;
   passageImages?: string[];
   /** Present for previous-year questions. */
   source?: QuestionSource;
@@ -106,7 +107,9 @@ export interface QuestionAttemptDetail {
   subCategory: string;
   type: QuestionType;
   question: string;
+  questionHi?: string;
   options: string[];
+  optionsHi?: string[];
   userAnswer: string;
   correctAnswer: string;
   isCorrect: boolean;

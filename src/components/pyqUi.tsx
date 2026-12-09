@@ -17,6 +17,8 @@ import type { Question } from '../types/exam';
 import { availableAgainLabel, daysAgoLabel, type AttemptSummary } from '../utils/attempts';
 import { loadPyqIndex, type PyqIndex } from '../utils/pyq';
 import { AskedInChips, ImageList, PassageBlock, SourceNotes } from './QuestionExtras';
+import { BiText } from './LangText';
+import { langString, useLanguage } from '../utils/language';
 
 // ------------------------------------------------------------------ small controls
 export const Chip: React.FC<{
@@ -201,6 +203,7 @@ export const PyqQuestionCard: React.FC<{
   /** pass to show "you attempted…" tags */
   attempt?: { summary: AttemptSummary | null; now: number; blockedUntil?: number };
 }> = ({ q, number, bookmarked, onToggleBookmark, attempt }) => {
+  const language = useLanguage();
   const [show, setShow] = useState(false);
   // option the reader tapped to check themselves (not saved, does not count as a test attempt)
   const [picked, setPicked] = useState<number | null>(null);
@@ -242,8 +245,13 @@ export const PyqQuestionCard: React.FC<{
       <AskedInChips source={q.source} />
 
       <div className="mt-3">
-        <PassageBlock passage={q.passage} images={q.passageImages} />
-        <p className="text-sm font-semibold leading-relaxed text-slate-900 sm:text-base">{q.question}</p>
+        <PassageBlock passage={q.passage} passageHi={q.passageHi} images={q.passageImages} />
+        <BiText
+          en={q.question}
+          hi={q.questionHi}
+          className="text-sm font-semibold leading-relaxed text-slate-900 sm:text-base"
+          subClassName="mt-1 border-l-2 border-indigo-200 pl-3 text-sm font-medium leading-relaxed text-slate-600"
+        />
         <ImageList srcs={q.images} alt="Question figure" />
       </div>
 
@@ -279,7 +287,7 @@ export const PyqQuestionCard: React.FC<{
                   {String.fromCharCode(65 + i)}
                 </span>
                 <span className="min-w-0 flex-1 pt-0.5 leading-snug">
-                  {opt}
+                  <BiText inline en={opt} hi={q.optionsHi?.[i]} subClassName="font-normal text-slate-500" />
                   <ImageList srcs={q.optionImages?.[i]} alt={`Option ${i + 1}`} link={false} />
                 </span>
                 {isCorrect && picked === i && (
@@ -304,9 +312,10 @@ export const PyqQuestionCard: React.FC<{
       </div>
       {show && (
         <p className="mt-2 rounded-lg bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">
-          <strong>Answer:</strong> {q.correctAnswer}
+          <strong>Answer:</strong> {langString(language, q.correctAnswer, q.correctAnswerHi)}
           <br />
-          <strong>Explanation:</strong> {q.explanation}
+          <strong>Explanation:</strong>
+          <BiText inline en={q.explanation} hi={q.explanationHi} />
         </p>
       )}
       <SourceNotes source={q.source} hasImage={Boolean(q.images?.length)} />

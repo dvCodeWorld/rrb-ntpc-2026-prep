@@ -14,7 +14,7 @@ import {
   Timer,
   TriangleAlert,
 } from 'lucide-react';
-import type { ExamCategory, ExamLanguage, Question, TestConfig } from '../types/exam';
+import type { ExamCategory, Question, TestConfig } from '../types/exam';
 import { attemptSummary, REPEAT_BLOCK_DAYS } from '../utils/attempts';
 import {
   buildPyqTestConfig,
@@ -48,7 +48,6 @@ interface PyqViewProps {
   onNavigate: (tab: 'custom' | 'questions') => void;
   seenIds: string[];
   bookmarkedIds: string[];
-  language: ExamLanguage;
   prioritizeUnseen: boolean;
   syllabus2026Mode: boolean;
   onToggleSyllabus2026Mode: (on: boolean) => void;
@@ -77,7 +76,6 @@ const PyqLoaded: React.FC<PyqViewProps & { index: PyqIndex }> = ({
   onNavigate,
   seenIds,
   bookmarkedIds,
-  language,
   prioritizeUnseen,
   syllabus2026Mode,
   onToggleSyllabus2026Mode,
@@ -249,7 +247,6 @@ const PyqLoaded: React.FC<PyqViewProps & { index: PyqIndex }> = ({
           onNavigate={onNavigate}
           seenIds={seenIds}
           prioritizeUnseen={prioritizeUnseen}
-          language={language}
           busy={Boolean(busy)}
           onStart={start}
         />
@@ -285,26 +282,22 @@ type StartFn = (title: string, ids: string[], opts: StartOpts) => void;
 
 /** 2026 sub-topics grouped by section, limited to topics that have tagged questions. */
 // ------------------------------------------------------------------ Mock tests
-function langFilter(language: ExamLanguage): PyqFilter['lang'] {
-  return language === 'hi' ? 'hi' : language === 'en' ? 'en' : 'any';
-}
-
 const MockPanel: React.FC<{
   index: PyqIndex;
   ctx: UserCtx;
   seenIds: string[];
   prioritizeUnseen: boolean;
-  language: ExamLanguage;
   syllabus2026Mode: boolean;
   busy: boolean;
   onStart: StartFn;
   onNavigate: (tab: 'custom' | 'questions') => void;
-}> = ({ index, ctx, seenIds, prioritizeUnseen, language, syllabus2026Mode, busy, onStart, onNavigate }) => {
+}> = ({ index, ctx, seenIds, prioritizeUnseen, syllabus2026Mode, busy, onStart, onNavigate }) => {
   const [smNote, setSmNote] = useState<string | null>(null);
   const latest = index.years[index.years.length - 1];
   const recent = recentYears(index);
   // Quick-start pool: in 2026 mode the latest papers with outdated current affairs hidden.
-  const quick: PyqFilter = startFilter(index, syllabus2026Mode, langFilter(language));
+  // every question can be read in Hindi and English, so the display language never narrows the pool
+  const quick: PyqFilter = startFilter(index, syllabus2026Mode, 'any');
   const quickYears = syllabus2026Mode && recent.length ? ` · ${recent.join('–')} papers` : '';
 
   const runSm2026 = () => {

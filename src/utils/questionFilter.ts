@@ -36,7 +36,8 @@ export interface QFilter {
   cens: string[]; // recruitment notices; empty = all
   categories: ExamCategory[];
   topics: string[]; // 2026 syllabus sub-topics (UNTAGGED = no topic matched)
-  lang: 'any' | 'en' | 'hi';
+  /** Language the question was printed in (the display language is a separate setting). */
+  paperLang: 'any' | 'en' | 'hi';
   /** 0 = all, -1 = asked only once, n >= 2 = asked in n or more shifts */
   repeat: number;
   currentAffairs: CurrentAffairs;
@@ -58,7 +59,7 @@ export const DEFAULT_QFILTER: QFilter = {
   cens: [],
   categories: [],
   topics: [],
-  lang: 'any',
+  paperLang: 'any',
   repeat: 0,
   currentAffairs: 'any',
   images: 'any',
@@ -109,7 +110,8 @@ export function sanitizeFilter(raw: unknown): QFilter {
       (PYQ_CATEGORIES as string[]).includes(c),
     ),
     topics: strList(r.topics),
-    lang: oneOf(r.lang, ['any', 'en', 'hi'] as const, 'any'),
+    // (the old `lang` key is ignored on purpose: it used to follow the display language and hid half the bank)
+    paperLang: oneOf(r.paperLang, ['any', 'en', 'hi'] as const, 'any'),
     repeat: typeof r.repeat === 'number' && [0, -1, 2, 3, 4].includes(r.repeat) ? r.repeat : 0,
     currentAffairs: oneOf(r.currentAffairs, ['any', 'only', 'hideOutdated', 'hideAll'] as const, 'any'),
     images: oneOf(r.images, ['any', 'with', 'without'] as const, 'any'),
@@ -276,7 +278,7 @@ export function runFilter(index: PyqIndex, f: QFilter, ctx: UserCtx, withFacets 
   for (const m of index.metas) {
     let q = 0;
     if (cats.size && !cats.has(m.category)) q |= B_CAT;
-    if (f.lang !== 'any' && m.lang !== f.lang) q |= B_LANG;
+    if (f.paperLang !== 'any' && m.lang !== f.paperLang) q |= B_LANG;
     if (topics.size && !topics.has(m.topic ?? UNTAGGED)) q |= B_TOPIC;
     if (!repeatOk(m.repeat, f.repeat)) q |= B_REPEAT;
     if (!caOk(m, f.currentAffairs)) q |= B_CA;
@@ -469,7 +471,12 @@ export function activeFilters(f: QFilter, index: PyqIndex): ActiveFilter[] {
       label: f.topics.length === 1 ? topicLabel(f.topics[0]) : `${f.topics.length} topics`,
       clear: (x) => ({ ...x, topics: [] }),
     });
-  if (f.lang !== 'any') out.push({ key: 'lang', label: f.lang === 'hi' ? 'हिंदी' : 'English', clear: (x) => ({ ...x, lang: 'any' }) });
+  if (f.paperLang !== 'any')
+    out.push({
+      key: 'lang',
+      label: f.paperLang === 'hi' ? 'Asked in हिंदी' : 'Asked in English',
+      clear: (x) => ({ ...x, paperLang: 'any' }),
+    });
   if (f.repeat !== 0) out.push({ key: 'repeat', label: repeatLabel(f.repeat), clear: (x) => ({ ...x, repeat: 0 }) });
   if (f.currentAffairs !== 'any')
     out.push({ key: 'ca', label: CA_LABEL[f.currentAffairs], clear: (x) => ({ ...x, currentAffairs: 'any' }) });
@@ -760,11 +767,11 @@ export interface Preset {
   plan: TestPlan;
 }
 
-export function presetGroups(index: PyqIndex, lang: QFilter['lang']): PresetGroup[] {
+export function presetGroups(index: PyqIndex): PresetGroup[] {
   const latest = index.years[index.years.length - 1] ?? 2026;
   const recent = recentYears(index);
   const recentLabel = recent.length > 1 ? `${recent[0]}–${recent[recent.length - 1]}` : String(latest);
-  const base: TestPlan = { ...DEFAULT_PLAN, filter: { ...DEFAULT_PLAN.filter, lang } };
+  const base: TestPlan = { ...DEFAULT_PLAN, filter: { ...DEFAULT_PLAN.filter } };
   const f = (patch: Partial<QFilter>): QFilter => ({ ...base.filter, ...patch });
   const plan = (patch: Partial<TestPlan>): TestPlan => ({ ...base, ...patch });
   const GA: ExamCategory = 'General Awareness';

@@ -12,6 +12,7 @@ import type { ExamLanguage, Question, TestAttempt } from '../types/exam';
 import { downloadAttemptPdf } from '../utils/pdfLazy';
 import { formatDuration } from '../utils/scoring';
 import { AskedInChips, ImageList } from './QuestionExtras';
+import { hiOption, langString } from '../utils/language';
 
 interface TestResultViewProps {
   attempt: TestAttempt;
@@ -244,6 +245,9 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
               (item.askedIn
                 ? { repeatCount: item.askedIn.length, askedIn: item.askedIn, years: [] }
                 : undefined);
+            const optionsHi = fullQ?.optionsHi ?? item.optionsHi;
+            const questionHi = fullQ?.questionHi ?? item.questionHi;
+            const correctHi = fullQ?.correctAnswerHi ?? hiOption(item.options, optionsHi, item.correctAnswer);
             const optionImage = (answer: string) => {
               const i = item.options.indexOf(answer);
               return i >= 0 ? fullQ?.optionImages?.[i] : undefined;
@@ -281,13 +285,13 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
                 </div>
 
                 <div className="mt-3 space-y-1">
-                  {(language === 'hi' || language === 'both') && fullQ?.questionHi && (
-                    <p className="text-sm font-semibold text-slate-900">{fullQ.questionHi}</p>
+                  {(language === 'hi' || language === 'both') && questionHi && (
+                    <p className="text-sm font-semibold text-slate-900">{questionHi}</p>
                   )}
-                  {(language === 'en' || language === 'both' || !fullQ?.questionHi) && (
+                  {(language === 'en' || language === 'both' || !questionHi) && (
                     <p
                       className={
-                        language === 'both' && fullQ?.questionHi
+                        language === 'both' && questionHi
                           ? 'text-xs font-medium text-slate-600'
                           : 'text-sm font-semibold text-slate-900'
                       }
@@ -315,7 +319,9 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
                             : 'text-rose-600'
                       }`}
                     >
-                      {item.isAttempted ? item.userAnswer : 'Not Attempted'}
+                      {item.isAttempted
+                        ? langString(language, item.userAnswer, hiOption(item.options, optionsHi, item.userAnswer))
+                        : 'Not Attempted'}
                     </span>
                     {item.isAttempted && (
                       <ImageList srcs={optionImage(item.userAnswer)} alt="Your answer" small />
@@ -324,13 +330,7 @@ export const TestResultView: React.FC<TestResultViewProps> = ({
                   <div className="rounded-lg bg-emerald-50/60 px-3 py-2">
                     <span className="font-semibold text-emerald-800">Correct Answer: </span>
                     <span className="font-bold text-emerald-900">
-                      {(language === 'hi' || language === 'both') && fullQ?.correctAnswerHi
-                        ? fullQ.correctAnswerHi
-                        : item.correctAnswer}
-                      {language === 'both' &&
-                        fullQ?.correctAnswerHi &&
-                        fullQ.correctAnswerHi !== item.correctAnswer &&
-                        ` (${item.correctAnswer})`}
+                      {langString(language, item.correctAnswer, correctHi)}
                     </span>
                     <ImageList srcs={optionImage(item.correctAnswer)} alt="Correct answer" small />
                   </div>

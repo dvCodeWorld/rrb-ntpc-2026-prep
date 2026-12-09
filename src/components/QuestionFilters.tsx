@@ -107,7 +107,7 @@ export const QuestionFilters: React.FC<{
     (f.years.length ? 1 : 0) + (f.stage !== 'any' ? 1 : 0) + (f.level !== 'any' ? 1 : 0) + (f.cens.length ? 1 : 0);
   const subjectActive = (f.categories.length ? 1 : 0) + (f.topics.length ? 1 : 0);
   const typeActive =
-    (f.lang !== 'any' ? 1 : 0) +
+    (f.paperLang !== 'any' ? 1 : 0) +
     (f.repeat !== 0 ? 1 : 0) +
     (f.currentAffairs !== 'any' ? 1 : 0) +
     (f.images !== 'any' ? 1 : 0) +
@@ -370,7 +370,7 @@ export const QuestionFilters: React.FC<{
       <Group title="Question type" active={typeActive}>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <FieldLabel>Language</FieldLabel>
+            <FieldLabel>Asked in (paper language)</FieldLabel>
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
@@ -381,9 +381,9 @@ export const QuestionFilters: React.FC<{
               ).map(([v, label]) => (
                 <Chip
                   key={v}
-                  active={f.lang === v}
+                  active={f.paperLang === v}
                   count={v === 'any' ? facets?.base.lang : c(facets?.lang, v)}
-                  onClick={() => set({ lang: v })}
+                  onClick={() => set({ paperLang: v })}
                 >
                   {label}
                 </Chip>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { History, Repeat, ScanText, TriangleAlert } from 'lucide-react';
 import type { QuestionSource } from '../types/exam';
 import { CURRENT_PATTERN_FROM as OUTDATED_BEFORE } from '../utils/pyq';
+import { BiText } from './LangText';
 
 /** Images that belong to a question / option / passage (diagrams, formulas, scans). Tap to open full size. */
 export const ImageList: React.FC<{
@@ -37,8 +38,9 @@ export const ImageList: React.FC<{
   );
 };
 
-export const PassageBlock: React.FC<{ passage?: string; images?: string[] }> = ({
+export const PassageBlock: React.FC<{ passage?: string; passageHi?: string; images?: string[] }> = ({
   passage,
+  passageHi,
   images,
 }) => {
   if (!passage && (!images || images.length === 0)) return null;
@@ -47,7 +49,9 @@ export const PassageBlock: React.FC<{ passage?: string; images?: string[] }> = (
       <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-amber-700">
         Passage / Directions
       </div>
-      {passage && <p className="whitespace-pre-line">{passage}</p>}
+      {passage && (
+        <BiText en={passage} hi={passageHi} className="whitespace-pre-line" subClassName="mt-2 whitespace-pre-line text-slate-600" />
+      )}
       <ImageList srcs={images} alt="Passage image" />
     </div>
   );

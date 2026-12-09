@@ -99,11 +99,11 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
     const needle = query.toLowerCase();
     if (idSearch) return sorted.filter((m) => m.id.toLowerCase().startsWith(needle)).map((m) => m.id);
     return searchState.questions
-      .filter(
-        (q) =>
-          q.question.toLowerCase().includes(needle) ||
-          q.options.some((o) => o.toLowerCase().includes(needle)) ||
-          (q.passage ?? '').toLowerCase().includes(needle),
+      // both languages, so "संविधान" and "Constitution" find the same questions
+      .filter((q) =>
+        [q.question, q.questionHi, q.passage, q.passageHi, ...q.options, ...(q.optionsHi ?? [])].some((t) =>
+          (t ?? '').toLowerCase().includes(needle),
+        ),
       )
       .map((q) => q.id);
   }, [query, idSearch, sorted, searchState.questions]);

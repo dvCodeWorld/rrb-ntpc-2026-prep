@@ -11,7 +11,7 @@ import {
   TriangleAlert,
   Wand2,
 } from 'lucide-react';
-import type { ExamLanguage, Question, TestConfig } from '../types/exam';
+import type { Question, TestConfig } from '../types/exam';
 import { REPEAT_BLOCK_DAYS } from '../utils/attempts';
 import { loadPyqQuestions, PYQ_CATEGORIES, SM2026_SECTIONS, type PyqIndex } from '../utils/pyq';
 import { loadPref, savePref } from '../utils/prefs';
@@ -60,13 +60,8 @@ function sanitizePatterns(raw: unknown): SavedPattern[] {
     .slice(0, 30);
 }
 
-function langOf(language: ExamLanguage): QFilter['lang'] {
-  return language === 'hi' ? 'hi' : language === 'en' ? 'en' : 'any';
-}
-
 interface CustomTestViewProps {
   ctx: UserCtx;
-  language: ExamLanguage;
   /** filter handed over from the All Questions page */
   seedFilter: QFilter | null;
   onStartTest: (config: TestConfig, questions: Question[]) => void;
@@ -95,13 +90,12 @@ const ORDER_OPTIONS: Array<{ id: QOrder; label: string }> = [
 const CustomTestLoaded: React.FC<CustomTestViewProps & { index: PyqIndex }> = ({
   index,
   ctx,
-  language,
   seedFilter,
   onStartTest,
 }) => {
   const [plan, setPlan] = useState<TestPlan>(() => {
     const stored = loadPref(PLAN_KEY, (raw) => (raw === null ? null : sanitizePlan(raw)));
-    const base = stored ?? { ...DEFAULT_PLAN, filter: { ...DEFAULT_PLAN.filter, lang: langOf(language) } };
+    const base = stored ?? { ...DEFAULT_PLAN, filter: { ...DEFAULT_PLAN.filter } };
     const filter = seedFilter ? { ...seedFilter, hideRecent: true } : base.filter;
     return { ...base, name: seedFilter ? '' : base.name, filter: fitFilterToIndex(filter, index) };
   });
@@ -120,7 +114,7 @@ const CustomTestLoaded: React.FC<CustomTestViewProps & { index: PyqIndex }> = ({
   const deferredFilter = useDeferredValue(plan.filter);
   const result = useMemo(() => runFilter(index, deferredFilter, ctx, true), [index, deferredFilter, ctx]);
   const stale = deferredFilter !== plan.filter;
-  const groups = useMemo(() => presetGroups(index, langOf(language)), [index, language]);
+  const groups = useMemo(() => presetGroups(index), [index]);
   const presetCounts = useMemo(() => {
     const out = new Map<string, number>();
     for (const g of groups) for (const p of g.presets) out.set(p.id, runFilter(index, p.plan.filter, ctx).pool.length);
@@ -352,7 +346,7 @@ const CustomTestLoaded: React.FC<CustomTestViewProps & { index: PyqIndex }> = ({
                 <div className="mt-2">
                   <ActiveFilterBar
                     items={active.map((a) => ({ key: a.key, label: a.label, onClear: () => setFilter(a.clear(plan.filter)) }))}
-                    onClearAll={() => setFilter({ ...DEFAULT_PLAN.filter, lang: plan.filter.lang, hideRecent: plan.filter.hideRecent })}
+                    onClearAll={() => setFilter({ ...DEFAULT_PLAN.filter, paperLang: plan.filter.paperLang, hideRecent: plan.filter.hideRecent })}
                   />
                 </div>
               )}

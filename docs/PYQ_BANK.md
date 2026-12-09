@@ -154,30 +154,23 @@ log. Fully scanned Hindi pages are always skipped.
 
 ---
 
-## 4. Hindi + English for every question (`t/<chunk>.json`)
+## 4. Hindi + English (`t/<chunk>.json`)
 
 Each source paper is in one language, and English and Hindi papers of the same shift are different candidates'
-sheets, so almost no question exists in both (only ~300 certain twins). To read every question in Hindi, English
-or both, each question gets its other language in `public/pyq/t/<chunk>.json`:
+sheets, so almost no question exists in both. Where a question has a certain official twin in the other language,
+that text is stored in `public/pyq/t/<chunk>.json`:
 
 ```jsonc
-{ "PYQ_…": { "q": "question", "o": ["4 options, same order"], "p": "passage", "e": "explanation", "s": "ai" } }
+{ "PYQ_…": { "q": "question", "o": ["4 options, same order"], "p": "passage", "e": "explanation", "s": "paper" } }
 ```
-- `s`: `paper` = official twin (`scripts/pair_pyq_twins.py --write`: same section + answer, identical numbers in
-  question and options, no OCR), `ai` = Claude translation, `same` = nothing to translate (numbers / formulas / images).
-- **`scripts/translate_pyq.mjs`** (Claude Sonnet 5.5, Message Batches at half price; needs `ANTHROPIC_API_KEY` or
-  `ant auth login`): `status` (what is left + rough cost), `sample [n]` (translate a few now to check quality),
-  `submit [--limit N]`, `collect [--wait]`. It re-runs safely: done questions and open batches are skipped, and a
-  translation that changes a number, drops an option or repeats an option is rejected and sent again next `submit`.
-  Batch ids are kept in `scripts/.translate/state.json` (git-ignored).
+- Built by `python3 scripts/pair_pyq_twins.py --write`: same section + answer, identical numbers in question and
+  options, no OCR, and no other question with the same signature (296 pairs = 592 questions as of 2026-12-09).
 - **App** (`toQuestion` in `pyq.ts`): English always goes to `question` / `options`, Hindi to `questionHi` / `optionsHi`
   (+ `passageHi`, `explanationHi`), so the Navbar switch **हिं + EN / हिंदी / EN** (`settings.language`, shared through
-  `LanguageContext` in `src/utils/language.ts`) works the same everywhere. Without a usable translation the original
-  text shows in every mode, so no question is ever hidden by the language setting. An "AI translation" note is shown
-  under questions whose visible text is machine-translated. `source.originalLang` keeps the paper language; the
-  filter **Asked in (paper language)** (`QFilter.paperLang`) still lets you pick it, default *Any*.
-- After rebuilding the bank (new ids), re-run `pair_pyq_twins.py --write` and `translate_pyq.mjs submit` — only new
-  questions are translated.
+  `LanguageContext` in `src/utils/language.ts`) works the same everywhere. A question without a twin shows the
+  language it was asked in, in every mode, so no question is ever hidden by the language setting. The filter
+  **Asked in (paper language)** (`QFilter.paperLang`) picks by paper language, default *Any*.
+- After rebuilding the bank (new ids), re-run `pair_pyq_twins.py --write`.
 
 ## 5. Verification
 

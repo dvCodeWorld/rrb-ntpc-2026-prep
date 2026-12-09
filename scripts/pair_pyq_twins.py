@@ -10,7 +10,7 @@ A pair is accepted only when it is unmistakable:
   * every option has the same numbers in the same position (so the option order is the same),
   * nothing else in the bank has the same signature,
   * neither text was read by OCR (OCR twins are often garbled).
-Everything else is left to `scripts/translate_pyq.mjs`.
+Everything else keeps only the language it was asked in.
 
 Usage:  python3 scripts/pair_pyq_twins.py [--write]
 """
@@ -54,7 +54,7 @@ def main():
             groups[sig][b['l']].append(b)
 
     pairs = [(g['en'][0], g['hi'][0]) for g in groups.values() if len(g['en']) == 1 and len(g['hi']) == 1]
-    # OCR-read twins are often garbled; a clean machine translation is better than a noisy official text.
+    # OCR-read twins are often garbled; showing one clean language is better than a noisy second one.
     pairs = [(en, hi) for en, hi in pairs if 'ocr' not in en.get('f', []) and 'ocr' not in hi.get('f', [])]
     print(f'official twins found: {len(pairs)}')
 

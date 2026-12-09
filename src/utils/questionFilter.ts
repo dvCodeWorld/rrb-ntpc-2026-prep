@@ -36,7 +36,7 @@ export interface QFilter {
   cens: string[]; // recruitment notices; empty = all
   categories: ExamCategory[];
   topics: string[]; // 2026 syllabus sub-topics (UNTAGGED = no topic matched)
-  /** Language the question was printed in (every question can be read in both; see translate_pyq.mjs). */
+  /** Language the question was printed in (the display language is a separate setting). */
   paperLang: 'any' | 'en' | 'hi';
   /** 0 = all, -1 = asked only once, n >= 2 = asked in n or more shifts */
   repeat: number;

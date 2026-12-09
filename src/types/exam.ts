@@ -27,10 +27,6 @@ export interface QuestionSource {
   topic2026?: string;
   /** General Awareness question whose answer depends on when it was asked (office holders, events, rankings). */
   timeSensitive?: boolean;
-  /** Language of the original paper. */
-  originalLang?: 'en' | 'hi';
-  /** How the other language was produced: official twin paper, or machine (AI) translation. */
-  translation?: 'paper' | 'ai';
 }
 
 export interface Question {

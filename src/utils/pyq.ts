@@ -9,7 +9,7 @@ import type { ExamCategory, ExamTag, Question, TestConfig } from '../types/exam'
  *   c/<chunk>.json    question bodies grouped by year + section, fetched only when needed
  *   img/...           images that a question actually needs (diagrams, formulas, scans)
  *   tags.json         2026 syllabus sub-topic + time-sensitive flag per question (scripts/tag_pyq_2026.mjs)
- *   t/<chunk>.json    the same questions in the other language (scripts/pair_pyq_twins.py, translate_pyq.mjs)
+ *   t/<chunk>.json    the same questions in the other language (scripts/pair_pyq_twins.py)
  */
 
 export interface PyqSitting {
@@ -83,8 +83,8 @@ interface PyqTranslation {
   o: string[];
   p?: string;
   e?: string;
-  /** paper = official twin paper, ai = machine translation, same = nothing to translate */
-  s: 'paper' | 'ai' | 'same';
+  /** paper = official twin paper */
+  s: 'paper';
 }
 
 export interface PyqMeta {
@@ -373,8 +373,6 @@ function toQuestion(body: PyqBody, meta: PyqMeta, index: PyqIndex, tr?: PyqTrans
       ...(body.n ? { note: body.n } : {}),
       ...(meta.topic ? { topic2026: meta.topic } : {}),
       ...(meta.timeSensitive ? { timeSensitive: true } : {}),
-      originalLang: body.l,
-      ...(tr && tr.s !== 'same' ? { translation: tr.s } : {}),
     },
   };
 }

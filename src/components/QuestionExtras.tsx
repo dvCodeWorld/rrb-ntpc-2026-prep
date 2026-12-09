@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { History, Languages, Repeat, ScanText, TriangleAlert } from 'lucide-react';
+import { History, Repeat, ScanText, TriangleAlert } from 'lucide-react';
 import type { QuestionSource } from '../types/exam';
 import { CURRENT_PATTERN_FROM as OUTDATED_BEFORE } from '../utils/pyq';
-import { useLanguage } from '../utils/language';
 import { BiText } from './LangText';
 
 /** Images that belong to a question / option / passage (diagrams, formulas, scans). Tap to open full size. */
@@ -107,24 +106,11 @@ export const SourceNotes: React.FC<{ source?: QuestionSource; hasImage?: boolean
   source,
   hasImage,
 }) => {
-  const language = useLanguage();
   const lastYear = source?.years[source.years.length - 1] ?? 0;
   const outdated = Boolean(source?.timeSensitive) && lastYear > 0 && lastYear < OUTDATED_BEFORE;
-  // say so when the text on screen is a machine translation, not what the paper printed
-  const aiShown =
-    source?.translation === 'ai' &&
-    (language === 'both' || (source.originalLang === 'en' ? language === 'hi' : language === 'en'));
-  if (!source || (!source.ocr && !source.note && !outdated && !aiShown)) return null;
+  if (!source || (!source.ocr && !source.note && !outdated)) return null;
   return (
     <div className="mt-3 space-y-1">
-      {aiShown && (
-        <p className="flex items-start gap-1.5 text-[11px] leading-snug text-slate-500">
-          <Languages className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          {source.originalLang === 'en'
-            ? 'Asked in English. Hindi text is an AI translation · मूल प्रश्न अंग्रेज़ी में था, हिंदी AI अनुवाद है।'
-            : 'Asked in Hindi. English text is an AI translation · मूल प्रश्न हिंदी में था, अंग्रेज़ी AI अनुवाद है।'}
-        </p>
-      )}
       {outdated && (
         <p className="flex items-start gap-1.5 text-[11px] font-medium leading-snug text-amber-700">
           <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />

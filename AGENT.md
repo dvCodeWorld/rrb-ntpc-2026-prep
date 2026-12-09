@@ -19,7 +19,7 @@ Core capabilities:
 4. Authentic TCS iON–style bilingual CBT Exam Simulator with live `हिं+EN` / `हिंदी` / `EN` switcher, countdown timer, section switcher, 5-state Question Palette, and `-1/3` negative marking (`0` for CBAT/Study mode).
 5. Interactive Station Master CBAT Psycho Lab (Track/Station Memory, Sum of Odd Numbers, Spatial Shortest Route).
 6. Client-side **PDF Scorecard & Complete Answer Key** generator using `jspdf` + `jspdf-autotable` (lazy-loaded; Hindi/₹ text is drawn via canvas so it renders correctly).
-7. **Every question in Hindi and English**: the language switch (default Hindi + English, Only Hindi, Only English) applies to questions *and* options on every page; PYQs get their other language from `public/pyq/t/` (official twin or Claude translation). The language setting never filters questions out.
+7. **Every question in Hindi and English**: the language switch (default Hindi + English, Only Hindi, Only English) applies to questions *and* options on every page; PYQs get their other language from `public/pyq/t/` (official English/Hindi twin papers; the rest show the language they were asked in). The language setting never filters questions out.
 8. **Previous Year Papers (PYQ) bank** in `public/pyq/` — 49,489 unique real RRB NTPC questions (2016–2026, 29,412 English + 20,077 Hindi) from 626 papers, each tagged with every exam shift it was asked in; year-wise mocks, original-paper replays, most-repeated lists and search. See [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md).
 9. **Custom Test builder & All Questions page** (`src/utils/questionFilter.ts`): every PYQ filter level (year + match mode, exact shift, stage, level, CEN, section, 2026 topics, language, repeats, current affairs, figures, my attempt status), live option counts, 2026-focused preset patterns, saved patterns, and remembered page state. Questions attempted in a submitted test are kept out of generated tests for **6 days** (`src/utils/attempts.ts`, `rrb_attempt_log_v1`), and each question shows how often it was answered right / wrong / left.
 
@@ -73,7 +73,7 @@ gh run list -L 3
 | [`scripts/`](scripts) | `extraction/` (PDF → questions.json), `build_pyq.py` (→ `public/pyq`), `check_pyq.mjs` (integrity) |
 | [`src/utils/pyq.ts`](src/utils/pyq.ts) | PYQ loading (lazy chunks + `t/` translations), filters, sitting labels, mock selection |
 | [`src/utils/language.ts`](src/utils/language.ts) / [`LangText.tsx`](src/components/LangText.tsx) | App-wide question language (`LanguageContext`, हिं + EN / हिंदी / EN) and `BiText` |
-| [`scripts/translate_pyq.mjs`](scripts/translate_pyq.mjs) / [`pair_pyq_twins.py`](scripts/pair_pyq_twins.py) | Other-language text for every PYQ (`public/pyq/t/`) — see [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md) §4 |
+| [`scripts/pair_pyq_twins.py`](scripts/pair_pyq_twins.py) | Other-language text for PYQs that have an official twin (`public/pyq/t/`) — see [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md) §4 |
 | [`src/components/PyqView.tsx`](src/components/PyqView.tsx) | Previous Papers tab (quick-start mocks, original papers, most repeated) |
 | [`src/utils/questionFilter.ts`](src/utils/questionFilter.ts) | `QFilter` engine with option counts, sorting, `TestPlan` → test (`composeTest`), 2026 preset patterns |
 | [`src/utils/attempts.ts`](src/utils/attempts.ts) | Per-question attempt log (`rrb_attempt_log_v1`), 6-day no-repeat window |

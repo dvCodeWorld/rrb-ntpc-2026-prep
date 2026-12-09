@@ -20,6 +20,7 @@ Core capabilities:
 5. Interactive Station Master CBAT Psycho Lab (Track/Station Memory, Sum of Odd Numbers, Spatial Shortest Route).
 6. Client-side **PDF Scorecard & Complete Answer Key** generator using `jspdf` + `jspdf-autotable` (lazy-loaded; Hindi/₹ text is drawn via canvas so it renders correctly).
 7. **Previous Year Papers (PYQ) bank** in `public/pyq/` — 49,489 unique real RRB NTPC questions (2016–2026, 29,412 English + 20,077 Hindi) from 626 papers, each tagged with every exam shift it was asked in; year-wise mocks, original-paper replays, most-repeated lists and search. See [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md).
+8. **Custom Test builder & All Questions page** (`src/utils/questionFilter.ts`): every PYQ filter level (year + match mode, exact shift, stage, level, CEN, section, 2026 topics, language, repeats, current affairs, figures, my attempt status), live option counts, 2026-focused preset patterns, saved patterns, and remembered page state. Questions attempted in a submitted test are kept out of generated tests for **6 days** (`src/utils/attempts.ts`, `rrb_attempt_log_v1`), and each question shows how often it was answered right / wrong / left.
 
 ---
 
@@ -70,7 +71,11 @@ gh run list -L 3
 | [`public/pyq/`](public/pyq) | PYQ data: `index.json`, `c/*.json` question chunks, `img/` (built by `scripts/build_pyq.py`) |
 | [`scripts/`](scripts) | `extraction/` (PDF → questions.json), `build_pyq.py` (→ `public/pyq`), `check_pyq.mjs` (integrity) |
 | [`src/utils/pyq.ts`](src/utils/pyq.ts) | PYQ loading (lazy chunks), filters, sitting labels, mock selection |
-| [`src/components/PyqView.tsx`](src/components/PyqView.tsx) | Previous Papers tab (mocks, original papers, most repeated, browse & search) |
+| [`src/components/PyqView.tsx`](src/components/PyqView.tsx) | Previous Papers tab (quick-start mocks, original papers, most repeated) |
+| [`src/utils/questionFilter.ts`](src/utils/questionFilter.ts) | `QFilter` engine with option counts, sorting, `TestPlan` → test (`composeTest`), 2026 preset patterns |
+| [`src/utils/attempts.ts`](src/utils/attempts.ts) | Per-question attempt log (`rrb_attempt_log_v1`), 6-day no-repeat window |
+| [`src/components/CustomTestView.tsx`](src/components/CustomTestView.tsx) / [`AllQuestionsView.tsx`](src/components/AllQuestionsView.tsx) | Custom Test tab / All Questions tab (filters + state saved in `localStorage`) |
+| [`src/components/QuestionFilters.tsx`](src/components/QuestionFilters.tsx) / [`pyqUi.tsx`](src/components/pyqUi.tsx) | Shared filter panel / shared PYQ cards, attempt tags, pager, index loader |
 | [`src/components/QuestionExtras.tsx`](src/components/QuestionExtras.tsx) | Shared question images, passage, "asked in" chips, OCR note |
 | [`src/utils/pdfText.ts`](src/utils/pdfText.ts) / [`pdfLazy.ts`](src/utils/pdfLazy.ts) | Canvas text for Hindi in PDFs / lazy-loading of the PDF engine |
 | [`src/types/exam.ts`](src/types/exam.ts) | Canonical TypeScript interfaces (`Question`, `TestConfig`, `TestAttempt`, `ProgressStore`) |
@@ -80,7 +85,7 @@ gh run list -L 3
 | [`src/utils/scoring.ts`](src/utils/scoring.ts) | Preset/custom mock generators, unseen prioritization, answer normalization, `-1/3` scoring |
 | [`src/utils/pdfExport.ts`](src/utils/pdfExport.ts) | Client-side PDF scorecard & answer key export |
 | [`src/App.tsx`](src/App.tsx) | Root state container, view router, fullscreen CBT Simulator switch |
-| [`src/components/`](src/components) | `Navbar`, `DashboardView`, `PyqView`, `MockBuilderView`, `ExamSimulator`, `TestResultView`, `QuestionBankView`, `CbatLabView`, `HistoryView` |
+| [`src/components/`](src/components) | `Navbar`, `DashboardView`, `CustomTestView`, `AllQuestionsView`, `PyqView`, `MockBuilderView`, `ExamSimulator`, `TestResultView`, `QuestionBankView`, `CbatLabView`, `HistoryView` |
 
 ---
 

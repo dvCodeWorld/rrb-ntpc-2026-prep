@@ -1,0 +1,546 @@
+import React, { useMemo, useState } from 'react';
+import { ChevronDown, X } from 'lucide-react';
+import type { ExamCategory } from '../types/exam';
+import { SYLLABUS } from '../data/syllabus';
+import { CURRENT_PATTERN_FROM, PYQ_CATEGORIES, recentYears, startMinutes, type PyqIndex } from '../utils/pyq';
+import { REPEAT_BLOCK_DAYS } from '../utils/attempts';
+import {
+  currentAffairsLabel,
+  repeatLabel,
+  SHORT_CAT,
+  shortSitting,
+  statusLabel,
+  topicLabel,
+  UNTAGGED,
+  type CurrentAffairs,
+  type Facets,
+  type MyStatus,
+  type QFilter,
+} from '../utils/questionFilter';
+import { toggleIn } from '../utils/pyqHooks';
+import { Chip, FieldLabel } from './pyqUi';
+
+const Group: React.FC<{
+  title: string;
+  active: number;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}> = ({ title, active, defaultOpen = true, children }) => {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <section className="border-b border-slate-100 py-3 last:border-b-0">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex min-h-9 w-full items-center justify-between gap-2 text-left"
+      >
+        <span className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          {title}
+          {active > 0 && (
+            <span className="rounded-full bg-indigo-600 px-1.5 text-[10px] font-bold text-white">{active}</span>
+          )}
+        </span>
+        <ChevronDown className={`h-4 w-4 text-slate-500 transition ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && <div className="mt-2 space-y-3">{children}</div>}
+    </section>
+  );
+};
+
+const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every((x) => b.includes(x));
+
+export const QuestionFilters: React.FC<{
+  index: PyqIndex;
+  filter: QFilter;
+  onChange: (f: QFilter) => void;
+  facets: Facets | null;
+  /** show the "hide last 6 days" checkbox (the Custom Test page has its own) */
+  showHideRecent?: boolean;
+}> = ({ index, filter: f, onChange, facets, showHideRecent = true }) => {
+  const set = (patch: Partial<QFilter>) => onChange({ ...f, ...patch });
+  const [shiftQuery, setShiftQuery] = useState('');
+  const [shiftsOpen, setShiftsOpen] = useState(f.sittings.length > 0);
+
+  const latest = index.years[index.years.length - 1];
+  const recent = recentYears(index);
+  const yearsDesc = [...index.years].sort((a, b) => b - a);
+  const ranges: Array<{ label: string; years: number[] }> = [
+    { label: 'All years', years: [] },
+    { label: `${latest} only`, years: [latest] },
+    ...(recent.length > 1 ? [{ label: `${recent[0]}–${latest}`, years: recent }] : []),
+    { label: `2021–${latest}`, years: index.years.filter((y) => y >= 2021) },
+  ];
+
+  // exam shifts that match the other exam filters, newest first
+  const shiftOptions = useMemo(() => {
+    const years = new Set(f.years);
+    const needle = shiftQuery.trim().toLowerCase();
+    return index.sittings
+      .map((s, i) => ({ s, i, label: shortSitting(index, i) }))
+      .filter(
+        ({ s, label }) =>
+          (years.size === 0 || (s.y !== null && years.has(s.y))) &&
+          (f.stage === 'any' || s.s === f.stage) &&
+          (f.level === 'any' || s.lv === f.level) &&
+          (f.cens.length === 0 || f.cens.includes(s.cen)) &&
+          (!needle || label.toLowerCase().includes(needle) || s.d.includes(needle)),
+      )
+      .sort((a, b) => b.s.d.localeCompare(a.s.d) || startMinutes(a.s.t) - startMinutes(b.s.t));
+  }, [index, f.years, f.stage, f.level, f.cens, shiftQuery]);
+
+  const cens = useMemo(
+    () => Array.from(new Set(index.sittings.map((s) => s.cen).filter(Boolean))).sort(),
+    [index],
+  );
+
+  const topicGroups = useMemo(() => {
+    const available = new Set(index.topics);
+    return SYLLABUS.filter(
+      (s) => PYQ_CATEGORIES.includes(s.category) && (f.categories.length === 0 || f.categories.includes(s.category)),
+    ).map((s) => ({ category: s.category, topics: s.subCategories.filter((t) => available.has(t)) }));
+  }, [index, f.categories]);
+
+  const c = <K,>(map: Map<K, number> | undefined, key: K) => (facets ? (map?.get(key) ?? 0) : undefined);
+
+  const examActive =
+    (f.years.length ? 1 : 0) + (f.stage !== 'any' ? 1 : 0) + (f.level !== 'any' ? 1 : 0) + (f.cens.length ? 1 : 0);
+  const subjectActive = (f.categories.length ? 1 : 0) + (f.topics.length ? 1 : 0);
+  const typeActive =
+    (f.lang !== 'any' ? 1 : 0) +
+    (f.repeat !== 0 ? 1 : 0) +
+    (f.currentAffairs !== 'any' ? 1 : 0) +
+    (f.images !== 'any' ? 1 : 0) +
+    (f.cleanText ? 1 : 0) +
+    (f.withExplanation ? 1 : 0);
+  const progressActive =
+    (f.status !== 'any' ? 1 : 0) + (f.bookmarkedOnly ? 1 : 0) + (showHideRecent && f.hideRecent ? 1 : 0);
+
+  return (
+    <div>
+      <Group title="Exam year & paper" active={examActive}>
+        <div>
+          <FieldLabel>Quick range</FieldLabel>
+          <div className="flex flex-wrap gap-1.5">
+            {ranges.map((r) => (
+              <Chip
+                key={r.label}
+                active={sameSet(f.years, r.years)}
+                onClick={() => set({ years: r.years, sittings: [], yearMatch: r.years.length ? f.yearMatch : 'any' })}
+              >
+                {r.label}
+              </Chip>
+            ))}
+          </div>
+        </div>
+        <div>
+          <FieldLabel>Asked in year (pick one or many)</FieldLabel>
+          <div className="flex flex-wrap gap-1.5">
+            {yearsDesc.map((y) => (
+              <Chip
+                key={y}
+                active={f.years.includes(y)}
+                count={c(facets?.years, y)}
+                onClick={() => {
+                  const years = toggleIn(f.years, y);
+                  // keep only shifts of the remaining years
+                  const keep = new Set(years);
+                  set({
+                    years,
+                    yearMatch: years.length ? f.yearMatch : 'any',
+                    sittings: years.length
+                      ? f.sittings.filter((s) => keep.has(index.sittings[s].y ?? -1))
+                      : f.sittings,
+                  });
+                }}
+              >
+                {y}
+              </Chip>
+            ))}
+          </div>
+          {f.years.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {(
+                [
+                  ['any', f.years.length > 1 ? 'Asked in any of these years' : 'Asked in this year'],
+                  ['first', f.years.length > 1 ? 'First asked in these years (new)' : 'First asked this year (new)'],
+                  ...(f.years.length > 1 ? [['every', 'Asked in every one of these years'] as const] : []),
+                ] as const
+              ).map(([v, label]) => (
+                <Chip key={v} active={f.yearMatch === v} onClick={() => set({ yearMatch: v })}>
+                  {label}
+                </Chip>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <FieldLabel>Exam stage</FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {(['any', 'CBT-1', 'CBT-2'] as const).map((s) => (
+                <Chip
+                  key={s}
+                  active={f.stage === s}
+                  count={s === 'any' ? facets?.base.stage : c(facets?.stage, s)}
+                  onClick={() => set({ stage: s, sittings: [] })}
+                >
+                  {s === 'any' ? 'Any' : s}
+                </Chip>
+              ))}
+            </div>
+          </div>
+          <div>
+            <FieldLabel>Level</FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {(['any', 'Graduate', 'Undergraduate'] as const).map((l) => (
+                <Chip
+                  key={l}
+                  active={f.level === l}
+                  count={l === 'any' ? facets?.base.level : c(facets?.level, l)}
+                  onClick={() => set({ level: l, sittings: [] })}
+                >
+                  {l === 'any' ? 'Any' : l === 'Undergraduate' ? 'Under Graduate' : l}
+                </Chip>
+              ))}
+            </div>
+          </div>
+        </div>
+        {cens.length > 0 && (
+          <div>
+            <FieldLabel>Recruitment notice (CEN)</FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              <Chip active={f.cens.length === 0} onClick={() => set({ cens: [], sittings: [] })}>
+                Any
+              </Chip>
+              {cens.map((cen) => (
+                <Chip
+                  key={cen}
+                  active={f.cens.includes(cen)}
+                  count={c(facets?.cens, cen)}
+                  onClick={() => set({ cens: toggleIn(f.cens, cen), sittings: [] })}
+                >
+                  {cen}
+                </Chip>
+              ))}
+            </div>
+            <p className="mt-1 text-[11px] text-slate-500">Some papers do not print their CEN number.</p>
+          </div>
+        )}
+        <div>
+          <button
+            type="button"
+            onClick={() => setShiftsOpen((o) => !o)}
+            aria-expanded={shiftsOpen}
+            className="flex min-h-9 items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500"
+          >
+            Exact exam date &amp; shift
+            {f.sittings.length > 0 && (
+              <span className="rounded-full bg-indigo-600 px-1.5 text-[10px] font-bold text-white normal-case">
+                {f.sittings.length} selected
+              </span>
+            )}
+            <ChevronDown className={`h-4 w-4 transition ${shiftsOpen ? 'rotate-180' : ''}`} />
+          </button>
+          {shiftsOpen && (
+            <div className="mt-1 rounded-xl border border-slate-200">
+              <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 p-2">
+                <input
+                  type="search"
+                  value={shiftQuery}
+                  onChange={(e) => setShiftQuery(e.target.value)}
+                  placeholder="Find a date, e.g. 16 Mar or 2026-03"
+                  className="h-9 min-w-0 flex-1 rounded-lg border border-slate-300 px-2 text-sm"
+                  aria-label="Find exam shift"
+                />
+                {f.sittings.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => set({ sittings: [] })}
+                    className="min-h-9 rounded-lg px-2 text-xs font-semibold text-indigo-700"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              <ul className="max-h-64 overflow-y-auto p-1">
+                {shiftOptions.length === 0 && (
+                  <li className="p-3 text-center text-xs text-slate-500">No exam shifts match.</li>
+                )}
+                {shiftOptions.map(({ i, label, s }) => (
+                  <li key={i}>
+                    <label className="flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-2 text-xs text-slate-800 hover:bg-slate-50">
+                      <input
+                        type="checkbox"
+                        checked={f.sittings.includes(i)}
+                        onChange={() => set({ sittings: toggleIn(f.sittings, i) })}
+                        className="h-4 w-4 rounded border-slate-300"
+                      />
+                      <span className="flex-1">{label}</span>
+                      {s.cen && <span className="text-[10px] text-slate-400">{s.cen}</span>}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </Group>
+
+      <Group title="Section & 2026 topic" active={subjectActive}>
+        <div>
+          <FieldLabel>Section</FieldLabel>
+          <div className="flex flex-wrap gap-1.5">
+            <Chip
+              active={f.categories.length === 0}
+              count={facets?.base.categories}
+              onClick={() => set({ categories: [], topics: [] })}
+            >
+              All sections
+            </Chip>
+            {PYQ_CATEGORIES.map((cat) => (
+              <Chip
+                key={cat}
+                active={f.categories.includes(cat)}
+                count={c(facets?.categories, cat)}
+                onClick={() => {
+                  const categories = toggleIn<ExamCategory>(f.categories, cat);
+                  const allowed = new Set(
+                    SYLLABUS.filter((s) => categories.length === 0 || categories.includes(s.category)).flatMap(
+                      (s) => s.subCategories,
+                    ),
+                  );
+                  set({ categories, topics: f.topics.filter((t) => t === UNTAGGED || allowed.has(t)) });
+                }}
+              >
+                {SHORT_CAT[cat]}
+              </Chip>
+            ))}
+          </div>
+        </div>
+        {index.topics.length > 0 && (
+          <div>
+            <div className="flex items-center justify-between gap-2">
+              <FieldLabel>2026 syllabus topic (pick one or many)</FieldLabel>
+              {f.topics.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => set({ topics: [] })}
+                  className="mb-1.5 text-xs font-semibold text-indigo-700"
+                >
+                  Clear topics
+                </button>
+              )}
+            </div>
+            <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
+              {topicGroups.map((g) => (
+                <div key={g.category}>
+                  <div className="mb-1 text-[11px] font-semibold text-slate-500">{SHORT_CAT[g.category]}</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {g.topics.map((t) => (
+                      <Chip
+                        key={t}
+                        active={f.topics.includes(t)}
+                        count={c(facets?.topics, t)}
+                        onClick={() => set({ topics: toggleIn(f.topics, t) })}
+                      >
+                        {t}
+                      </Chip>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="flex flex-wrap gap-1.5">
+                <Chip
+                  active={f.topics.includes(UNTAGGED)}
+                  count={c(facets?.topics, UNTAGGED)}
+                  onClick={() => set({ topics: toggleIn(f.topics, UNTAGGED) })}
+                >
+                  {topicLabel(UNTAGGED)}
+                </Chip>
+              </div>
+            </div>
+            <p className="mt-1 text-[11px] text-slate-500">
+              Topics are matched by keywords, so a few questions may sit under a neighbouring topic.
+            </p>
+          </div>
+        )}
+      </Group>
+
+      <Group title="Question type" active={typeActive}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <FieldLabel>Language</FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  ['any', 'Any'],
+                  ['en', 'English'],
+                  ['hi', 'हिंदी'],
+                ] as const
+              ).map(([v, label]) => (
+                <Chip
+                  key={v}
+                  active={f.lang === v}
+                  count={v === 'any' ? facets?.base.lang : c(facets?.lang, v)}
+                  onClick={() => set({ lang: v })}
+                >
+                  {label}
+                </Chip>
+              ))}
+            </div>
+          </div>
+          <div>
+            <FieldLabel>Figures</FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  ['any', 'Any'],
+                  ['with', 'With diagrams'],
+                  ['without', 'Text only'],
+                ] as const
+              ).map(([v, label]) => (
+                <Chip
+                  key={v}
+                  active={f.images === v}
+                  count={v === 'any' ? facets?.base.images : c(facets?.images, v)}
+                  onClick={() => set({ images: v })}
+                >
+                  {label}
+                </Chip>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div>
+          <FieldLabel>How often RRB asked it</FieldLabel>
+          <div className="flex flex-wrap gap-1.5">
+            {[0, -1, 2, 3, 4].map((n) => (
+              <Chip
+                key={n}
+                active={f.repeat === n}
+                count={n === 0 ? facets?.base.repeat : c(facets?.repeat, n)}
+                onClick={() => set({ repeat: n })}
+              >
+                {repeatLabel(n)}
+              </Chip>
+            ))}
+          </div>
+        </div>
+        <div>
+          <FieldLabel>Current affairs</FieldLabel>
+          <div className="flex flex-wrap gap-1.5">
+            {(['any', 'only', 'hideOutdated', 'hideAll'] as CurrentAffairs[]).map((v) => (
+              <Chip
+                key={v}
+                active={f.currentAffairs === v}
+                count={v === 'any' ? facets?.base.currentAffairs : c(facets?.currentAffairs, v)}
+                onClick={() => set({ currentAffairs: v })}
+              >
+                {currentAffairsLabel(v)}
+              </Chip>
+            ))}
+          </div>
+          <p className="mt-1 text-[11px] text-slate-500">
+            Answers to current-affairs questions asked before {CURRENT_PATTERN_FROM} (office holders, rankings,
+            events) may have changed.
+          </p>
+        </div>
+        <div className="flex flex-col gap-1">
+          <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-slate-700">
+            <input
+              type="checkbox"
+              checked={f.cleanText}
+              onChange={(e) => set({ cleanText: e.target.checked })}
+              className="h-4 w-4 rounded border-slate-300"
+            />
+            Clean text only (skip questions read by OCR from scans)
+            {facets && <span className="text-slate-400">· {facets.content.clean.toLocaleString('en-IN')}</span>}
+          </label>
+          <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-slate-700">
+            <input
+              type="checkbox"
+              checked={f.withExplanation}
+              onChange={(e) => set({ withExplanation: e.target.checked })}
+              className="h-4 w-4 rounded border-slate-300"
+            />
+            Only questions with a worked explanation
+            {facets && <span className="text-slate-400">· {facets.content.explained.toLocaleString('en-IN')}</span>}
+          </label>
+        </div>
+      </Group>
+
+      <Group title="My progress" active={progressActive}>
+          <div>
+            <FieldLabel>My attempts</FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {(['any', 'unseen', 'seen', 'wrong', 'everWrong', 'correct', 'skipped', 'recent'] as MyStatus[]).map(
+                (s) => (
+                  <Chip
+                    key={s}
+                    active={f.status === s}
+                    count={s === 'any' ? facets?.base.status : c(facets?.status, s)}
+                    onClick={() => set({ status: s })}
+                  >
+                    {statusLabel(s)}
+                  </Chip>
+                ),
+              )}
+            </div>
+          </div>
+          <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-slate-700">
+            <input
+              type="checkbox"
+              checked={f.bookmarkedOnly}
+              onChange={(e) => set({ bookmarkedOnly: e.target.checked })}
+              className="h-4 w-4 rounded border-slate-300"
+            />
+            Only my saved (bookmarked) questions
+            {facets && <span className="text-slate-400">· {facets.saved.toLocaleString('en-IN')}</span>}
+          </label>
+          {showHideRecent && (
+            <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-slate-700">
+              <input
+                type="checkbox"
+                checked={f.hideRecent}
+                onChange={(e) => set({ hideRecent: e.target.checked })}
+                className="h-4 w-4 rounded border-slate-300"
+              />
+              Hide questions I attempted in the last {REPEAT_BLOCK_DAYS} days
+            </label>
+          )}
+        </Group>
+    </div>
+  );
+};
+
+/** Removable chips for the filters that are on, plus "clear all". */
+export const ActiveFilterBar: React.FC<{
+  items: Array<{ key: string; label: string; onClear: () => void }>;
+  onClearAll: () => void;
+}> = ({ items, onClearAll }) => {
+  if (items.length === 0) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {items.map((it) => (
+        <button
+          key={it.key}
+          type="button"
+          onClick={it.onClear}
+          className="inline-flex min-h-8 items-center gap-1 rounded-full bg-indigo-50 px-2.5 text-[11px] font-semibold text-indigo-800 ring-1 ring-indigo-200 hover:bg-indigo-100"
+          aria-label={`Remove filter ${it.label}`}
+        >
+          {it.label}
+          <X className="h-3 w-3" />
+        </button>
+      ))}
+      <button
+        type="button"
+        onClick={onClearAll}
+        className="min-h-8 rounded-full px-2.5 text-[11px] font-bold text-slate-600 hover:text-slate-900"
+      >
+        Clear all
+      </button>
+    </div>
+  );
+};

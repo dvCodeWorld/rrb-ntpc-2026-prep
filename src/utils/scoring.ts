@@ -21,17 +21,27 @@ function shuffleArray<T>(items: T[]): T[] {
   return arr;
 }
 
+/**
+ * Shuffle a pool, unseen questions first when asked. Questions attempted in the last 6 days
+ * (`recent`) always go last: the small local bank cannot leave them out entirely, so they are
+ * only used when nothing else is left.
+ */
 export function prioritizeQuestions(
   pool: Question[],
   seenSet: Set<string>,
   prioritizeUnseen: boolean,
+  recent?: ReadonlyMap<string, number>,
 ): Question[] {
+  const fresh = recent ? pool.filter((q) => !recent.has(q.id)) : pool;
+  const resting = recent
+    ? pool.filter((q) => recent.has(q.id)).sort((a, b) => (recent.get(a.id) ?? 0) - (recent.get(b.id) ?? 0))
+    : [];
   if (!prioritizeUnseen) {
-    return shuffleArray(pool);
+    return [...shuffleArray(fresh), ...resting];
   }
-  const unseen = shuffleArray(pool.filter((q) => !seenSet.has(q.id)));
-  const seen = shuffleArray(pool.filter((q) => seenSet.has(q.id)));
-  return [...unseen, ...seen];
+  const unseen = shuffleArray(fresh.filter((q) => !seenSet.has(q.id)));
+  const seen = shuffleArray(fresh.filter((q) => seenSet.has(q.id)));
+  return [...unseen, ...seen, ...resting];
 }
 
 export function normalizeAnswer(value: string): string {
@@ -78,6 +88,7 @@ export function buildPresetMockTest(
   seenIds: string[],
   prioritizeUnseen: boolean,
   requestedCount?: number,
+  recent?: ReadonlyMap<string, number>,
 ): TestConfig {
   const seenSet = new Set(seenIds);
 
@@ -86,6 +97,7 @@ export function buildPresetMockTest(
       allQuestions.filter((q) => q.category === 'Station Master Special — CBAT'),
       seenSet,
       prioritizeUnseen,
+      recent,
     );
     const selected = cbatPool.slice(0, requestedCount ?? cbatPool.length);
     return {
@@ -129,6 +141,7 @@ export function buildPresetMockTest(
       nonCbatQuestions.filter((q) => q.category === category),
       seenSet,
       prioritizeUnseen,
+      recent,
     );
     for (const q of catPool.slice(0, desired)) {
       if (selectedIds.length < targetTotal && !usedIds.has(q.id)) {
@@ -144,6 +157,7 @@ export function buildPresetMockTest(
       nonCbatQuestions.filter((q) => !usedIds.has(q.id)),
       seenSet,
       prioritizeUnseen,
+      recent,
     );
     for (const q of remaining) {
       if (selectedIds.length >= targetTotal) break;
@@ -188,6 +202,7 @@ export function buildCustomTest(
   allQuestions: Question[],
   seenIds: string[],
   prioritizeUnseen: boolean,
+  recent?: ReadonlyMap<string, number>,
 ): TestConfig {
   const seenSet = new Set(seenIds);
 
@@ -214,7 +229,7 @@ export function buildCustomTest(
     return true;
   });
 
-  const ordered = prioritizeQuestions(filtered, seenSet, prioritizeUnseen);
+  const ordered = prioritizeQuestions(filtered, seenSet, prioritizeUnseen, recent);
   const chosen = ordered.slice(0, Math.min(options.questionCount, ordered.length));
   const mode: TestMode = options.instantFeedback ? 'practice' : 'custom_mock';
 

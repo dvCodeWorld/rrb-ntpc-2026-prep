@@ -202,6 +202,8 @@ export const PyqQuestionCard: React.FC<{
   attempt?: { summary: AttemptSummary | null; now: number; blockedUntil?: number };
 }> = ({ q, number, bookmarked, onToggleBookmark, attempt }) => {
   const [show, setShow] = useState(false);
+  // option the reader tapped to check themselves (not saved, does not count as a test attempt)
+  const [picked, setPicked] = useState<number | null>(null);
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -247,27 +249,44 @@ export const PyqQuestionCard: React.FC<{
 
       <ol className="mt-3 space-y-2">
         {q.options.map((opt, i) => {
-          const isCorrect = show && opt === q.correctAnswer;
+          const right = opt === q.correctAnswer;
+          // green: the correct option once revealed or tapped; red: a wrong option that was tapped
+          const isCorrect = right && (show || picked === i);
+          const isWrong = !right && picked === i;
           return (
-            <li
-              key={opt}
-              className={`flex items-start gap-2.5 rounded-xl border p-2.5 text-sm ${
-                isCorrect
-                  ? 'border-emerald-400 bg-emerald-50 font-semibold text-emerald-900'
-                  : 'border-slate-200 text-slate-800'
-              }`}
-            >
-              <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                  isCorrect ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
+            <li key={opt}>
+              <button
+                type="button"
+                onClick={() => setPicked(i)}
+                aria-pressed={picked === i}
+                className={`flex w-full items-start gap-2.5 rounded-xl border p-2.5 text-left text-sm transition ${
+                  isCorrect
+                    ? 'border-emerald-400 bg-emerald-50 font-semibold text-emerald-900'
+                    : isWrong
+                      ? 'border-rose-400 bg-rose-50 font-semibold text-rose-900'
+                      : 'border-slate-200 text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/40'
                 }`}
               >
-                {String.fromCharCode(65 + i)}
-              </span>
-              <span className="min-w-0 pt-0.5 leading-snug">
-                {opt}
-                <ImageList srcs={q.optionImages?.[i]} alt={`Option ${i + 1}`} />
-              </span>
+                <span
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                    isCorrect
+                      ? 'bg-emerald-600 text-white'
+                      : isWrong
+                        ? 'bg-rose-600 text-white'
+                        : 'bg-slate-100 text-slate-600'
+                  }`}
+                >
+                  {String.fromCharCode(65 + i)}
+                </span>
+                <span className="min-w-0 flex-1 pt-0.5 leading-snug">
+                  {opt}
+                  <ImageList srcs={q.optionImages?.[i]} alt={`Option ${i + 1}`} link={false} />
+                </span>
+                {isCorrect && picked === i && (
+                  <span className="shrink-0 pt-0.5 text-xs font-bold text-emerald-700">Correct</span>
+                )}
+                {isWrong && <span className="shrink-0 pt-0.5 text-xs font-bold text-rose-700">Wrong</span>}
+              </button>
             </li>
           );
         })}

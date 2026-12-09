@@ -9,6 +9,7 @@ import type { ExamCategory, ExamTag, Question, TestConfig } from '../types/exam'
  *   c/<chunk>.json    question bodies grouped by year + section, fetched only when needed
  *   img/...           images that a question actually needs (diagrams, formulas, scans)
  *   tags.json         2026 syllabus sub-topic + time-sensitive flag per question (scripts/tag_pyq_2026.mjs)
+ *   t/<chunk>.json    the same questions in the other language (scripts/pair_pyq_twins.py, translate_pyq.mjs)
  */
 
 export interface PyqSitting {
@@ -74,6 +75,16 @@ interface PyqBody {
   pi?: string[];
   f?: string[];
   n?: string;
+}
+
+/** A question in the language its body is NOT in (public/pyq/t/<chunk>.json). */
+interface PyqTranslation {
+  q: string;
+  o: string[];
+  p?: string;
+  e?: string;
+  /** paper = official twin paper, ai = machine translation, same = nothing to translate */
+  s: 'paper' | 'ai' | 'same';
 }
 
 export interface PyqMeta {
@@ -179,6 +190,7 @@ export function sittingLabel(s: PyqSitting): string {
 // ------------------------------------------------------------------ loading
 let indexPromise: Promise<PyqIndex> | null = null;
 const chunkCache = new Map<number, Promise<Map<string, PyqBody>>>();
+const translationCache = new Map<number, Promise<Map<string, PyqTranslation>>>();
 
 /**
  * Official CBT windows, used only for exam shifts whose paper does not print the stage.
@@ -276,32 +288,81 @@ function loadChunk(index: PyqIndex, chunk: number): Promise<Map<string, PyqBody>
   return p;
 }
 
+/** Translations of a chunk; a chunk without a translation file simply shows the original language. */
+function loadTranslations(index: PyqIndex, chunk: number): Promise<Map<string, PyqTranslation>> {
+  let p = translationCache.get(chunk);
+  if (!p) {
+    p = fetch(pyqUrl(`t/${index.chunks[chunk]}.json`))
+      .then((res) => (res.ok ? (res.json() as Promise<Record<string, PyqTranslation>>) : {}))
+      .then((data: Record<string, PyqTranslation>) => new Map(Object.entries(data ?? {})))
+      .catch(() => {
+        translationCache.delete(chunk); // network error: try again next time
+        return new Map<string, PyqTranslation>();
+      });
+    translationCache.set(chunk, p);
+  }
+  return p;
+}
+
+/** Usable translation: same option count, distinct options (answers are matched by option text). */
+function validTranslation(body: PyqBody, t: PyqTranslation | undefined): t is PyqTranslation {
+  return (
+    Boolean(t) &&
+    typeof t!.q === 'string' &&
+    Array.isArray(t!.o) &&
+    t!.o.length === body.o.length &&
+    new Set(t!.o).size === t!.o.length
+  );
+}
+
 const DEFAULT_EXPLANATION =
   'Answer as per the official RRB answer key (the option marked correct in the source paper).';
 const DEFAULT_EXPLANATION_HI =
   'उत्तर RRB की आधिकारिक उत्तर कुंजी के अनुसार (मूल प्रश्नपत्र में सही चिह्नित विकल्प)।';
 
-function toQuestion(body: PyqBody, meta: PyqMeta, index: PyqIndex): Question {
+function toQuestion(body: PyqBody, meta: PyqMeta, index: PyqIndex, tr?: PyqTranslation): Question {
   const askedIn = meta.sittings
     .slice()
     .sort((a, b) => index.sittings[a].d.localeCompare(index.sittings[b].d))
     .map((s) => sittingLabel(index.sittings[s]));
   const stages = meta.stages.filter((s): s is ExamTag => s === 'CBT-1' || s === 'CBT-2');
   const isHi = body.l === 'hi';
-  const text = body.q.trim() || (isHi ? 'नीचे दिए गए चित्र को देखें।' : 'Refer to the image below.');
+  const IMG_EN = 'Refer to the image below.';
+  const IMG_HI = 'नीचे दिए गए चित्र को देखें।';
+  // English always goes in question/options and Hindi in questionHi/optionsHi, so the language switch
+  // works the same for every question. Without a translation the original text is shown in both modes.
+  const en = !tr ? body : isHi ? tr : body;
+  const hi = !tr ? null : isHi ? body : tr;
+  const bodyText = (b: { q: string }, fallback: string) => b.q.trim() || fallback;
+  const bilingual = hi
+    ? {
+        question: bodyText(en, IMG_EN),
+        questionHi: bodyText(hi, IMG_HI),
+        options: en.o,
+        optionsHi: hi.o,
+        correctAnswer: en.o[body.a],
+        correctAnswerHi: hi.o[body.a],
+        explanation: en.e?.trim() || DEFAULT_EXPLANATION,
+        explanationHi: hi.e?.trim() || DEFAULT_EXPLANATION_HI,
+        ...(en.p ? { passage: en.p } : {}),
+        ...(hi.p ? { passageHi: hi.p } : {}),
+      }
+    : {
+        question: bodyText(body, isHi ? IMG_HI : IMG_EN),
+        options: body.o,
+        correctAnswer: body.o[body.a],
+        explanation: body.e?.trim() || (isHi ? DEFAULT_EXPLANATION_HI : DEFAULT_EXPLANATION),
+        ...(body.p ? { passage: body.p } : {}),
+      };
   return {
     id: body.id,
     type: 'mcq',
     category: meta.category,
     subCategory: meta.topic ?? `Previous Year (${meta.years.join(', ') || 'n/a'})`,
     examTag: stages,
-    question: text,
-    options: body.o,
-    correctAnswer: body.o[body.a],
-    explanation: body.e?.trim() || (isHi ? DEFAULT_EXPLANATION_HI : DEFAULT_EXPLANATION),
+    ...bilingual,
     ...(body.qi ? { images: body.qi.map(pyqUrl) } : {}),
     ...(body.oi ? { optionImages: body.oi.map((list) => list.map(pyqUrl)) } : {}),
-    ...(body.p ? { passage: body.p } : {}),
     ...(body.pi ? { passageImages: body.pi.map(pyqUrl) } : {}),
     source: {
       repeatCount: meta.repeat,
@@ -312,6 +373,8 @@ function toQuestion(body: PyqBody, meta: PyqMeta, index: PyqIndex): Question {
       ...(body.n ? { note: body.n } : {}),
       ...(meta.topic ? { topic2026: meta.topic } : {}),
       ...(meta.timeSensitive ? { timeSensitive: true } : {}),
+      originalLang: body.l,
+      ...(tr && tr.s !== 'same' ? { translation: tr.s } : {}),
     },
   };
 }
@@ -328,10 +391,10 @@ export async function loadPyqQuestions(
   let done = 0;
   const maps = await Promise.all(
     chunks.map((c) =>
-      loadChunk(index, c).then((m) => {
+      Promise.all([loadChunk(index, c), loadTranslations(index, c)]).then(([m, t]) => {
         done += 1;
         onProgress?.(done, chunks.length);
-        return [c, m] as const;
+        return [c, { bodies: m, tr: t }] as const;
       }),
     ),
   );
@@ -339,8 +402,12 @@ export async function loadPyqQuestions(
   const out: Question[] = [];
   for (const id of ids) {
     const meta = index.byId.get(id);
-    const body = meta ? byChunk.get(meta.chunk)?.get(id) : undefined;
-    if (meta && body) out.push(toQuestion(body, meta, index));
+    const data = meta ? byChunk.get(meta.chunk) : undefined;
+    const body = data?.bodies.get(id);
+    if (meta && body) {
+      const tr = data!.tr.get(id);
+      out.push(toQuestion(body, meta, index, validTranslation(body, tr) ? tr : undefined));
+    }
   }
   return out;
 }

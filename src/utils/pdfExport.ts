@@ -153,15 +153,22 @@ Asked in (${d.askedIn.length}): ${d.askedIn.slice(0, 4).join('; ')}${
               d.askedIn.length > 4 ? ' ...' : ''
             }`
           : '';
+      // Hindi above English when the question has both (answers keep the English option text)
+      const hiOf = (en: string) => d.optionsHi?.[d.options.indexOf(en)];
+      const withHi = (en: string) => {
+        const hi = hiOf(en);
+        return hi && hi !== en ? `${hi}\n(${en})` : en;
+      };
+      const questionText = d.questionHi && d.questionHi !== d.question ? `${d.questionHi}\n\n${d.question}` : d.question;
       return [
         String(idx + 1),
         `${d.questionId}
 ${d.subCategory}`,
-        toPdfText(`${d.question}
+        toPdfText(`${questionText}
 
 Explanation: ${d.explanation}${askedIn}`),
-        d.isAttempted ? toPdfText(d.userAnswer) : '-',
-        toPdfText(d.correctAnswer),
+        d.isAttempted ? toPdfText(withHi(d.userAnswer)) : '-',
+        toPdfText(withHi(d.correctAnswer)),
         statusText,
       ];
     }),

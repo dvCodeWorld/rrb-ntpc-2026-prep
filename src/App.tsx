@@ -5,6 +5,7 @@ import { ExamSimulator } from './components/ExamSimulator';
 import { HistoryView } from './components/HistoryView';
 import { MockBuilderView } from './components/MockBuilderView';
 import { type ActiveTab, Navbar } from './components/Navbar';
+import { LanguageContext } from './utils/language';
 import { QuestionBankView } from './components/QuestionBankView';
 import { TestResultView } from './components/TestResultView';
 import type {
@@ -214,6 +215,7 @@ export function App() {
   // Fullscreen CBT Exam Simulator mode
   if (activeTest && activeTestQuestions.length > 0) {
     return (
+      <LanguageContext.Provider value={store.settings.language}>
       <ExamSimulator
         config={activeTest}
         questions={activeTestQuestions}
@@ -224,10 +226,12 @@ export function App() {
         onComplete={handleTestComplete}
         onCancel={() => setActiveTest(null)}
       />
+      </LanguageContext.Provider>
     );
   }
 
   return (
+    <LanguageContext.Provider value={store.settings.language}>
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Navbar
         activeTab={activeTab}
@@ -274,7 +278,6 @@ export function App() {
         ) : activeTab === 'custom' ? (
           <CustomTestView
             ctx={userCtx}
-            language={store.settings.language}
             seedFilter={customSeed}
             onStartTest={handleStartPyqTest}
           />
@@ -300,7 +303,6 @@ export function App() {
             }}
             seenIds={store.seenQuestionIds}
             bookmarkedIds={store.bookmarkedIds}
-            language={store.settings.language}
             prioritizeUnseen={store.settings.prioritizeUnseen}
             syllabus2026Mode={store.settings.syllabus2026Mode}
             onToggleSyllabus2026Mode={(on) => handleUpdateSettings({ syllabus2026Mode: on })}
@@ -366,6 +368,7 @@ export function App() {
         Scorecard Export
       </footer>
     </div>
+    </LanguageContext.Provider>
   );
 }
 

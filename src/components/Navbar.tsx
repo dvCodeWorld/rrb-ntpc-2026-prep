@@ -92,15 +92,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-bold">
             {(
               [
-                { id: 'both', label: 'हिं + EN' },
-                { id: 'hi', label: 'हिंदी' },
-                { id: 'en', label: 'EN' },
+                { id: 'both', label: 'हिं + EN', title: 'Hindi + English (default)' },
+                { id: 'hi', label: 'हिंदी', title: 'Only Hindi' },
+                { id: 'en', label: 'EN', title: 'Only English' },
               ] as const
             ).map((opt) => (
               <button
                 key={opt.id}
                 type="button"
                 onClick={() => onChangeLanguage(opt.id)}
+                title={`Questions & options: ${opt.title}`}
+                aria-pressed={language === opt.id}
                 className={`whitespace-nowrap rounded-md px-2 py-1 transition ${
                   language === opt.id
                     ? 'bg-indigo-600 text-white shadow-2xs'

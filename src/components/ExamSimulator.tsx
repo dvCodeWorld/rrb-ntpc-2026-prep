@@ -503,6 +503,7 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({
 
             <PassageBlock
               passage={currentQuestion.passage}
+              passageHi={currentQuestion.passageHi}
               images={currentQuestion.passageImages}
             />
 

@@ -27,6 +27,10 @@ export interface QuestionSource {
   topic2026?: string;
   /** General Awareness question whose answer depends on when it was asked (office holders, events, rankings). */
   timeSensitive?: boolean;
+  /** Language of the original paper. */
+  originalLang?: 'en' | 'hi';
+  /** How the other language was produced: official twin paper, or machine (AI) translation. */
+  translation?: 'paper' | 'ai';
 }
 
 export interface Question {
@@ -49,6 +53,7 @@ export interface Question {
   optionImages?: string[][];
   /** Shared passage / table text shown above the question (comprehension sets). */
   passage?: string;
+  passageHi?: string;
   passageImages?: string[];
   /** Present for previous-year questions. */
   source?: QuestionSource;
@@ -106,7 +111,9 @@ export interface QuestionAttemptDetail {
   subCategory: string;
   type: QuestionType;
   question: string;
+  questionHi?: string;
   options: string[];
+  optionsHi?: string[];
   userAnswer: string;
   correctAnswer: string;
   isCorrect: boolean;

@@ -1,7 +1,7 @@
 # Architecture & Technical Memory (`docs/ARCHITECTURE.md`)
 
 > **Applies to:** `rrb-ntpc-2026-prep`  
-> **Last Verified:** `2026-11-26`
+> **Last Verified:** `2026-12-09`
 
 ---
 
@@ -18,7 +18,9 @@ App (ProgressStore in localStorage)
  └── activeTest === null ──► Standard Layout (<Navbar /> + main + footer)
                                 ├── viewingAttempt !== null ──► <TestResultView />
                                 ├── tab: "dashboard" ──► <DashboardView />
-                                ├── tab: "pyq"       ──► <PyqView />  (loads public/pyq lazily; starts tests via onStartTest)
+                                ├── tab: "custom"    ──► <CustomTestView />   (lazy chunk; PYQ test builder + patterns)
+                                ├── tab: "questions" ──► <AllQuestionsView /> (lazy chunk; every PYQ with all filters)
+                                ├── tab: "pyq"       ──► <PyqView />  (lazy chunk; loads public/pyq lazily; starts tests via onStartTest)
                                 ├── tab: "mock"      ──► <MockBuilderView />
                                 ├── tab: "bank"      ──► <QuestionBankView />
                                 ├── tab: "cbat"      ──► <CbatLabView />
@@ -48,6 +50,11 @@ App (ProgressStore in localStorage)
   - `customQuestions: Question[]` — Validated user-imported questions merged over `BASE_QUESTIONS` by ID.
   - `testHistory: TestAttempt[]` — Capped at the 50 most recent attempts (`appendTestAttempt`). If the ~5 MB `localStorage` quota is hit, `saveProgressStore` drops the oldest attempts until the store fits.
   - `settings: UserSettings` — `{ candidateName, targetExam, prioritizeUnseen, language, syllabus2026Mode }` (`language` defaults to `'both'`; `syllabus2026Mode` defaults to `true` and is filled in for old stores by `loadProgressStore()`'s default merge).
+- **Other `localStorage` keys** (separate from the main store, each read through a sanitiser so a bad value never breaks the app):
+  - `rrb_attempt_log_v1` ([`attempts.ts`](../src/utils/attempts.ts)) — `{ [questionId]: [lastTimeMs, lastResult (1 correct / 0 wrong / 2 left), correct, wrong, left] }`, capped at 30,000 newest entries. Written in `App.handleTestComplete` for every question opened in a submitted test. On first run it is rebuilt from `testHistory`. Drives the **6-day no-repeat rule** (`recentAttempts`, `REPEAT_BLOCK_DAYS = 6`), the "my status" filters and the per-question attempt tags.
+  - `rrb_all_questions_view_v1` — All Questions page: `{ filter, sort, query, page, pageSize }`, restored on the next visit.
+  - `rrb_custom_test_plan_v1` / `rrb_custom_test_patterns_v1` — the last Custom Test plan and up to 30 saved patterns.
+- `App` keeps `now` in state and only moves it on user actions (tab change, test submit), so the 6-day window is computed without impure calls during render. `UserCtx` (`seen`, `bookmarks`, `log`, `recent`) is passed to the PYQ pages.
 
 ### Deployment Architecture
 - `vite.config.ts` sets `base: './'` for portable static hosting.
@@ -67,6 +74,7 @@ App (ProgressStore in localStorage)
    - Supports timed/untimed, `instantFeedback` (study mode), and optional `-1/3` negative marking.
 3. **Unseen Prioritization (`prioritizeQuestions`)**:
    - When `prioritizeUnseen === true`, shuffles unseen questions first, followed by shuffled seen questions.
+   - Questions attempted in the last 6 days (`recent`) always go last. The 86-question local bank is too small to leave them out, so it only falls back to them; the PYQ generators (`composeTest`, Previous Papers quick starts) leave them out entirely.
 
 ### Answer Checking (`isAnswerCorrect`)
 - **`mcq`:** Exact string match `userAnswer.trim() === question.correctAnswer`.

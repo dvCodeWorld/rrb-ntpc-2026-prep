@@ -20,6 +20,8 @@ export interface PyqSitting {
   lv: string; // Graduate / Undergraduate / ''
   cen: string;
   p: number[]; // paper indexes (language versions / copies of this sitting)
+  /** Stage was not printed on the paper and was filled in from the official exam schedule. */
+  stageInferred?: boolean;
 }
 
 export interface PyqPaper {
@@ -178,7 +180,25 @@ export function sittingLabel(s: PyqSitting): string {
 let indexPromise: Promise<PyqIndex> | null = null;
 const chunkCache = new Map<number, Promise<Map<string, PyqBody>>>();
 
-function buildIndex(raw: PyqIndexRaw, tags: PyqTagsRaw | null): PyqIndex {
+/**
+ * Official CBT windows, used only for exam shifts whose paper does not print the stage.
+ * CEN 03/2015 CBT-2: 17–19 Jan 2017 · CEN 01/2019 CBT-1: 28 Dec 2020 – 31 Jul 2021 ·
+ * CEN 05/2024 Graduate CBT-1: 5–24 Jun 2025.
+ */
+const STAGE_WINDOWS: Array<{ from: string; to: string; stage: string }> = [
+  { from: '2017-01-17', to: '2017-01-19', stage: 'CBT-2' },
+  { from: '2020-12-28', to: '2021-07-31', stage: 'CBT-1' },
+  { from: '2025-06-05', to: '2025-06-24', stage: 'CBT-1' },
+];
+
+function withStage(s: PyqSitting): PyqSitting {
+  if (s.s) return s;
+  const w = STAGE_WINDOWS.find((x) => s.d >= x.from && s.d <= x.to);
+  return w ? { ...s, s: w.stage, stageInferred: true } : s;
+}
+
+function buildIndex(rawIn: PyqIndexRaw, tags: PyqTagsRaw | null): PyqIndex {
+  const raw: PyqIndexRaw = { ...rawIn, sittings: rawIn.sittings.map(withStage) };
   const yearSet = new Set<number>();
   const tagsOk = tags !== null && tags.t.length === raw.questions.length;
   const timeSensitive = new Set(tagsOk ? tags.ts : []);
@@ -377,7 +397,7 @@ export function filterPyq(index: PyqIndex, f: PyqFilter): PyqMeta[] {
   });
 }
 
-function shuffle<T>(items: T[]): T[] {
+export function shuffle<T>(items: T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -386,7 +406,7 @@ function shuffle<T>(items: T[]): T[] {
   return arr;
 }
 
-function ordered(pool: PyqMeta[], seen: Set<string>, unseenFirst: boolean): PyqMeta[] {
+export function ordered(pool: PyqMeta[], seen: Set<string>, unseenFirst: boolean): PyqMeta[] {
   if (!unseenFirst) return shuffle(pool);
   return [...shuffle(pool.filter((m) => !seen.has(m.id))), ...shuffle(pool.filter((m) => seen.has(m.id)))];
 }

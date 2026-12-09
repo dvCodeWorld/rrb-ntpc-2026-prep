@@ -1,7 +1,7 @@
 # Previous Year Question (PYQ) Bank (`docs/PYQ_BANK.md`)
 
 > **Applies to:** `rrb-ntpc-2026-prep`
-> **Last Verified:** `2026-11-26`
+> **Last Verified:** `2026-12-09`
 > **Data:** `public/pyq/` — 49,489 unique questions (29,412 English · 20,077 Hindi) · 343 exam shifts (sittings) · 620 source papers · 2016–2026
 
 The PYQ bank holds real RRB NTPC questions extracted from 626 previous-year PDF papers. Every
@@ -105,9 +105,32 @@ log. Fully scanned Hindi pages are always skipped.
   CBT-1 40:30:30 / CBT-2 50:35:35 ratios and unseen-first ordering) and `buildPyqTestConfig`
   (54 s/question for CBT-1, 45 s for CBT-2, −1/3 negative marking for timed tests).
 - [`src/components/PyqView.tsx`](../src/components/PyqView.tsx) — the **Previous Papers** tab:
-  *Mock Tests* (quick starts + builder: year, stage, level, section, language, asked-2+/3+ times,
-  OCR filter, count, timed/practice), *Original Papers* (replay a shift in its original order),
-  *Most Repeated*, *Browse & Search* (search loads only the chunks of the filtered pool).
+  *Mock Tests* (quick starts; "Build your own mock" opens Custom Test), *Original Papers* (replay a
+  shift in its original order), *Most Repeated*; *Browse & Search* opens the All Questions page.
+- [`src/utils/questionFilter.ts`](../src/utils/questionFilter.ts) — the one filter model (`QFilter`) used by
+  **Custom Test** and **All Questions**: years (+ match mode *any / every / first asked*), exact exam
+  shifts, stage, level, CEN, sections, several 2026 topics (or "no topic matched"), language, repeat count
+  (once / 2+ / 3+ / 4+), current affairs (only / hide outdated / hide all), figures, clean text, explanation,
+  my status (never attempted / attempted / wrong last time / wrong at least once / correct / left unanswered /
+  last 6 days), saved only, hide last 6 days. Exam-shift filters are checked **together on each shift**,
+  so "2026 + CBT-1 + Graduate" means a 2026 Graduate CBT-1 shift. `runFilter(…, withFacets)` returns the
+  pool plus a count for every option (one pass over the bank, ~40 ms). `composeTest` builds a test from a
+  `TestPlan` (count or exact per-section counts, mix CBT-1 / CBT-2 / equal / any / Station Master 2026,
+  order, timing, −1/3 / −1/4 / none, practice). `presetGroups` holds the ready-made 2026 patterns.
+- [`src/components/CustomTestView.tsx`](../src/components/CustomTestView.tsx) (**Custom Test** tab) and
+  [`src/components/AllQuestionsView.tsx`](../src/components/AllQuestionsView.tsx) (**All Questions** tab), with
+  [`QuestionFilters.tsx`](../src/components/QuestionFilters.tsx) and the shared cards in
+  [`pyqUi.tsx`](../src/components/pyqUi.tsx). Both pages remember their state in `localStorage`
+  (see [`ARCHITECTURE.md`](ARCHITECTURE.md) §2).
+- **No repeats within 6 days** ([`src/utils/attempts.ts`](../src/utils/attempts.ts)): every question opened in a
+  submitted test or practice is logged with its result. Custom tests and PYQ mocks leave out questions from
+  the last `REPEAT_BLOCK_DAYS` (6) days; the Custom Test page can turn this off per test. *Original Papers*
+  and "Practice these" lists are not filtered (the user picked those exact questions). English and Hindi
+  versions of a question have different ids, so they are tracked separately.
+- **Stage of unlabelled shifts**: 47 CEN 05/2024 Graduate shifts (5–24 Jun 2025), 13 CEN 01/2019 shifts
+  (Dec 2020 – Mar 2021) and 3 shifts of 17–19 Jan 2017 do not print CBT-1/CBT-2. `buildIndex` fills the stage
+  from the official CBT windows (`STAGE_WINDOWS` in `pyq.ts`, `PyqSitting.stageInferred`), so stage filters
+  include them.
 - **2026 syllabus mode** (`UserSettings.syllabus2026Mode`, default on, toggle at the top of the tab):
   quick starts and filters start from papers asked in `CURRENT_PATTERN_FROM` (2025) onwards, and
   `hideOutdated` drops time-sensitive GA questions last asked before 2025 (their answers may have

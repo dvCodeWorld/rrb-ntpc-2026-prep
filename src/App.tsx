@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { CbatLabView } from './components/CbatLabView';
 import { DashboardView } from './components/DashboardView';
 import { ExamSimulator } from './components/ExamSimulator';
 import { HistoryView } from './components/HistoryView';
 import { MockBuilderView } from './components/MockBuilderView';
-import { PyqView } from './components/PyqView';
 import { type ActiveTab, Navbar } from './components/Navbar';
 import { QuestionBankView } from './components/QuestionBankView';
 import { TestResultView } from './components/TestResultView';
@@ -16,6 +15,14 @@ import type {
   TestConfig,
   UserSettings,
 } from './types/exam';
+import {
+  loadAttemptLog,
+  recentAttempts,
+  recordAttempt,
+  saveAttemptLog,
+  type AttemptLog,
+} from './utils/attempts';
+import type { QFilter, UserCtx } from './utils/questionFilter';
 import {
   buildCustomTest,
   buildPresetMockTest,
@@ -29,6 +36,21 @@ import {
   saveProgressStore,
 } from './utils/storage';
 
+// The PYQ pages are only needed once opened, so they load as separate chunks.
+const PyqView = lazy(() => import('./components/PyqView').then((m) => ({ default: m.PyqView })));
+const CustomTestView = lazy(() =>
+  import('./components/CustomTestView').then((m) => ({ default: m.CustomTestView })),
+);
+const AllQuestionsView = lazy(() =>
+  import('./components/AllQuestionsView').then((m) => ({ default: m.AllQuestionsView })),
+);
+
+const PageLoading = () => (
+  <div className="flex min-h-[40vh] items-center justify-center text-sm font-medium text-slate-500">
+    Loading…
+  </div>
+);
+
 export function App() {
   const [store, setStore] = useState<ProgressStore>(() => loadProgressStore());
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
@@ -36,10 +58,30 @@ export function App() {
   const [viewingAttempt, setViewingAttempt] = useState<TestAttempt | null>(null);
   // Previous-year questions loaded on demand (kept for the session so results can show images & sources)
   const [pyqQuestions, setPyqQuestions] = useState<Map<string, Question>>(() => new Map());
+  // Per-question attempt log (own localStorage key): drives the 6-day no-repeat rule and attempt tags.
+  const [attemptLog, setAttemptLog] = useState<AttemptLog>(() => loadAttemptLog(store.testHistory));
+  // "now" only moves on user actions, so render stays pure.
+  const [now, setNow] = useState(() => Date.now());
+  // Filters handed from All Questions to the Custom Test builder.
+  const [customSeed, setCustomSeed] = useState<QFilter | null>(null);
 
   useEffect(() => {
     saveProgressStore(store);
   }, [store]);
+
+  useEffect(() => {
+    saveAttemptLog(attemptLog);
+  }, [attemptLog]);
+
+  const userCtx = useMemo<UserCtx>(
+    () => ({
+      seen: new Set(store.seenQuestionIds),
+      bookmarks: new Set(store.bookmarkedIds),
+      log: attemptLog,
+      recent: recentAttempts(attemptLog, now),
+    }),
+    [store.seenQuestionIds, store.bookmarkedIds, attemptLog, now],
+  );
 
   const allQuestions = useMemo(
     () => getAllQuestions(store.customQuestions),
@@ -85,6 +127,7 @@ export function App() {
       store.seenQuestionIds,
       store.settings.prioritizeUnseen,
       count,
+      userCtx.recent,
     );
     if (config.questionIds.length === 0) return;
     setViewingAttempt(null);
@@ -97,6 +140,7 @@ export function App() {
       allQuestions,
       store.seenQuestionIds,
       store.settings.prioritizeUnseen,
+      userCtx.recent,
     );
     if (config.questionIds.length === 0) return;
     setViewingAttempt(null);
@@ -143,6 +187,9 @@ export function App() {
   };
 
   const handleTestComplete = (attempt: TestAttempt, seenQuestionIds: string[]) => {
+    const at = Date.now();
+    setAttemptLog((prev) => recordAttempt(prev, attempt, seenQuestionIds, at));
+    setNow(at);
     setStore((prev) => ({
       ...prev,
       seenQuestionIds: addSeenIds(prev.seenQuestionIds, seenQuestionIds),
@@ -186,6 +233,8 @@ export function App() {
         activeTab={activeTab}
         onSelectTab={(tab) => {
           setViewingAttempt(null);
+          setCustomSeed(null);
+          setNow(Date.now());
           setActiveTab(tab);
         }}
         targetExam={store.settings.targetExam}
@@ -198,6 +247,7 @@ export function App() {
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        <Suspense fallback={<PageLoading />}>
         {viewingAttempt ? (
           <TestResultView
             attempt={viewingAttempt}
@@ -221,8 +271,33 @@ export function App() {
             onPracticeCategory={handlePracticeCategory}
             onNavigate={(tab) => setActiveTab(tab)}
           />
+        ) : activeTab === 'custom' ? (
+          <CustomTestView
+            ctx={userCtx}
+            language={store.settings.language}
+            seedFilter={customSeed}
+            onStartTest={handleStartPyqTest}
+          />
+        ) : activeTab === 'questions' ? (
+          <AllQuestionsView
+            ctx={userCtx}
+            now={now}
+            onToggleBookmark={handleToggleBookmark}
+            onStartTest={handleStartPyqTest}
+            onMakeTest={(filter) => {
+              setCustomSeed(filter);
+              setActiveTab('custom');
+              window.scrollTo({ top: 0 });
+            }}
+          />
         ) : activeTab === 'pyq' ? (
           <PyqView
+            ctx={userCtx}
+            now={now}
+            onNavigate={(tab) => {
+              setActiveTab(tab);
+              window.scrollTo({ top: 0 });
+            }}
             seenIds={store.seenQuestionIds}
             bookmarkedIds={store.bookmarkedIds}
             language={store.settings.language}
@@ -282,6 +357,7 @@ export function App() {
             }
           />
         )}
+        </Suspense>
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">

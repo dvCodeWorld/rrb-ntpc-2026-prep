@@ -1,6 +1,8 @@
 import React from 'react';
 import {
   ArrowRight,
+  ListChecks,
+  SlidersHorizontal,
   Award,
   BrainCircuit,
   CheckCircle2,
@@ -170,6 +172,38 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           Open PYQs <ArrowRight className="h-4 w-4" />
         </span>
       </button>
+
+      {/* Custom test + full question list */}
+      <section className="grid gap-3 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => onNavigate('custom')}
+          className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xs transition hover:border-indigo-300 hover:bg-indigo-50/40"
+        >
+          <SlidersHorizontal className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
+          <span>
+            <span className="block text-sm font-bold text-slate-900">Custom Test Builder</span>
+            <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
+              2026-only CBT-1, 2025–2026 mix, sectionals, your own count per section — no question repeats
+              within 6 days.
+            </span>
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onNavigate('questions')}
+          className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xs transition hover:border-indigo-300 hover:bg-indigo-50/40"
+        >
+          <ListChecks className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
+          <span>
+            <span className="block text-sm font-bold text-slate-900">All Questions</span>
+            <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
+              Browse every question with filters for year, shift, topic and your own right / wrong history.
+              Your filters are remembered.
+            </span>
+          </span>
+        </button>
+      </section>
 
       {/* KPI Metrics */}
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">

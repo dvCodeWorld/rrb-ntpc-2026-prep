@@ -57,20 +57,39 @@ export const QuestionFilters: React.FC<{
   facets: Facets | null;
   /** show the "hide last 6 days" checkbox (the Custom Test page has its own) */
   showHideRecent?: boolean;
-}> = ({ index, filter: f, onChange, facets, showHideRecent = true }) => {
+  /**
+   * Only offer options that occur in this set of questions (e.g. the saved list): an option with no
+   * question behind it is hidden unless it is already selected. Counts still follow `facets`.
+   */
+  limit?: { facets: Facets; shifts: Set<number> } | null;
+}> = ({ index, filter: f, onChange, facets, showHideRecent = true, limit = null }) => {
   const set = (patch: Partial<QFilter>) => onChange({ ...f, ...patch });
   const [shiftQuery, setShiftQuery] = useState('');
   const [shiftsOpen, setShiftsOpen] = useState(f.sittings.length > 0);
 
+  /** Is this option worth showing? Always without a limit, or when it is already selected. */
+  const offer = <K,>(map: Map<K, number> | undefined, key: K, selected: boolean) =>
+    !limit || selected || (map?.get(key) ?? 0) > 0;
+  const lf = limit?.facets;
+
   const latest = index.years[index.years.length - 1];
   const recent = recentYears(index);
-  const yearsDesc = [...index.years].sort((a, b) => b - a);
-  const ranges: Array<{ label: string; years: number[] }> = [
+  const yearsDesc = [...index.years].sort((a, b) => b - a).filter((y) => offer(lf?.years, y, f.years.includes(y)));
+  const allRanges: Array<{ label: string; years: number[] }> = [
     { label: 'All years', years: [] },
     { label: `${latest} only`, years: [latest] },
     ...(recent.length > 1 ? [{ label: `${recent[0]}–${latest}`, years: recent }] : []),
     { label: `2021–${latest}`, years: index.years.filter((y) => y >= 2021) },
   ];
+  // with a limit, a range is useful only if it narrows the list without emptying it
+  const ranges = limit
+    ? allRanges.filter(
+        (r) =>
+          r.years.length === 0 ||
+          sameSet(f.years, r.years) ||
+          (r.years.some((y) => (lf?.years.get(y) ?? 0) > 0) && yearsDesc.some((y) => !r.years.includes(y))),
+      )
+    : allRanges;
 
   // exam shifts that match the other exam filters, newest first
   const shiftOptions = useMemo(() => {
@@ -79,27 +98,52 @@ export const QuestionFilters: React.FC<{
     return index.sittings
       .map((s, i) => ({ s, i, label: shortSitting(index, i) }))
       .filter(
-        ({ s, label }) =>
+        ({ s, i, label }) =>
           (years.size === 0 || (s.y !== null && years.has(s.y))) &&
           (f.stage === 'any' || s.s === f.stage) &&
           (f.level === 'any' || s.lv === f.level) &&
           (f.cens.length === 0 || f.cens.includes(s.cen)) &&
+          (!limit || limit.shifts.has(i) || f.sittings.includes(i)) &&
           (!needle || label.toLowerCase().includes(needle) || s.d.includes(needle)),
       )
       .sort((a, b) => b.s.d.localeCompare(a.s.d) || startMinutes(a.s.t) - startMinutes(b.s.t));
-  }, [index, f.years, f.stage, f.level, f.cens, shiftQuery]);
+  }, [index, f.years, f.stage, f.level, f.cens, f.sittings, shiftQuery, limit]);
 
-  const cens = useMemo(
+  const allCens = useMemo(
     () => Array.from(new Set(index.sittings.map((s) => s.cen).filter(Boolean))).sort(),
     [index],
   );
+  const cens = allCens.filter((cen) => offer(lf?.cens, cen, f.cens.includes(cen)));
 
   const topicGroups = useMemo(() => {
     const available = new Set(index.topics);
     return SYLLABUS.filter(
       (s) => PYQ_CATEGORIES.includes(s.category) && (f.categories.length === 0 || f.categories.includes(s.category)),
-    ).map((s) => ({ category: s.category, topics: s.subCategories.filter((t) => available.has(t)) }));
-  }, [index, f.categories]);
+    )
+      .map((s) => ({
+        category: s.category,
+        topics: s.subCategories.filter(
+          (t) => available.has(t) && (!limit || f.topics.includes(t) || (limit.facets.topics.get(t) ?? 0) > 0),
+        ),
+      }))
+      .filter((g) => g.topics.length > 0);
+  }, [index, f.categories, f.topics, limit]);
+  const sections = PYQ_CATEGORIES.filter((cat) => offer(lf?.categories, cat, f.categories.includes(cat)));
+  const showUntagged = offer(lf?.topics, UNTAGGED, f.topics.includes(UNTAGGED));
+  // option lists for the smaller groups, trimmed to what the limited set has
+  const stages = (['CBT-1', 'CBT-2'] as const).filter((s) => offer(lf?.stage, s, f.stage === s));
+  const levels = (['Graduate', 'Undergraduate'] as const).filter((l) => offer(lf?.level, l, f.level === l));
+  const langs = (['en', 'hi'] as const).filter((v) => offer(lf?.lang, v, f.paperLang === v));
+  const imageKinds = (['with', 'without'] as const).filter((v) => offer(lf?.images, v, f.images === v));
+  const repeats = [-1, 2, 3, 4].filter((n) => offer(lf?.repeat, n, f.repeat === n));
+  const caKinds = (['only', 'hideOutdated', 'hideAll'] as CurrentAffairs[]).filter((v) =>
+    offer(lf?.currentAffairs, v, f.currentAffairs === v),
+  );
+  const statuses = (['unseen', 'seen', 'wrong', 'everWrong', 'correct', 'skipped', 'recent'] as MyStatus[]).filter(
+    (s) => offer(lf?.status, s, f.status === s),
+  );
+  // a choice between one real option and "Any" filters nothing, so the field is left out
+  const worth = (n: number, selected: boolean) => !limit || selected || n > 1;
 
   const c = <K,>(map: Map<K, number> | undefined, key: K) => (facets ? (map?.get(key) ?? 0) : undefined);
 
@@ -113,12 +157,23 @@ export const QuestionFilters: React.FC<{
     (f.images !== 'any' ? 1 : 0) +
     (f.cleanText ? 1 : 0) +
     (f.withExplanation ? 1 : 0);
+  // the saved view always has bookmarkedOnly on, so it is not counted there
   const progressActive =
-    (f.status !== 'any' ? 1 : 0) + (f.bookmarkedOnly ? 1 : 0) + (showHideRecent && f.hideRecent ? 1 : 0);
+    (f.status !== 'any' ? 1 : 0) + (f.bookmarkedOnly && !limit ? 1 : 0) + (showHideRecent && f.hideRecent ? 1 : 0);
+
+  const showLang = worth(langs.length, f.paperLang !== 'any');
+  const showImages = worth(imageKinds.length, f.images !== 'any');
+  const showRepeat = worth(repeats.length, f.repeat !== 0);
+  const showCa = (!limit || f.currentAffairs !== 'any' || (lf?.currentAffairs.get('only') ?? 0) > 0);
+  const showClean = (!limit || f.cleanText || ((lf?.content.clean ?? 0) > 0 && (lf?.content.clean ?? 0) < (lf?.base.content ?? 0)));
+  const showExpl = (!limit || f.withExplanation || ((lf?.content.explained ?? 0) > 0 && (lf?.content.explained ?? 0) < (lf?.base.content ?? 0)));
+  const showType = showLang || showImages || showRepeat || showCa || showClean || showExpl;
+  const showStatus = worth(statuses.length, f.status !== 'any');
 
   return (
     <div>
       <Group title="Exam year & paper" active={examActive}>
+        {ranges.length > 1 && (
         <div>
           <FieldLabel>Quick range</FieldLabel>
           <div className="flex flex-wrap gap-1.5">
@@ -133,6 +188,8 @@ export const QuestionFilters: React.FC<{
             ))}
           </div>
         </div>
+        )}
+        {worth(yearsDesc.length, f.years.length > 0) && (
         <div>
           <FieldLabel>Asked in year (pick one or many)</FieldLabel>
           <div className="flex flex-wrap gap-1.5">
@@ -174,11 +231,13 @@ export const QuestionFilters: React.FC<{
             </div>
           )}
         </div>
+        )}
         <div className="grid gap-3 sm:grid-cols-2">
+          {worth(stages.length, f.stage !== 'any') && (
           <div>
             <FieldLabel>Exam stage</FieldLabel>
             <div className="flex flex-wrap gap-1.5">
-              {(['any', 'CBT-1', 'CBT-2'] as const).map((s) => (
+              {(['any', ...stages] as const).map((s) => (
                 <Chip
                   key={s}
                   active={f.stage === s}
@@ -190,10 +249,12 @@ export const QuestionFilters: React.FC<{
               ))}
             </div>
           </div>
+          )}
+          {worth(levels.length, f.level !== 'any') && (
           <div>
             <FieldLabel>Level</FieldLabel>
             <div className="flex flex-wrap gap-1.5">
-              {(['any', 'Graduate', 'Undergraduate'] as const).map((l) => (
+              {(['any', ...levels] as const).map((l) => (
                 <Chip
                   key={l}
                   active={f.level === l}
@@ -205,8 +266,9 @@ export const QuestionFilters: React.FC<{
               ))}
             </div>
           </div>
+          )}
         </div>
-        {cens.length > 0 && (
+        {cens.length > 0 && worth(cens.length, f.cens.length > 0) && (
           <div>
             <FieldLabel>Recruitment notice (CEN)</FieldLabel>
             <div className="flex flex-wrap gap-1.5">
@@ -288,6 +350,7 @@ export const QuestionFilters: React.FC<{
       </Group>
 
       <Group title="Section & 2026 topic" active={subjectActive}>
+        {worth(sections.length, f.categories.length > 0) && (
         <div>
           <FieldLabel>Section</FieldLabel>
           <div className="flex flex-wrap gap-1.5">
@@ -298,7 +361,7 @@ export const QuestionFilters: React.FC<{
             >
               All sections
             </Chip>
-            {PYQ_CATEGORIES.map((cat) => (
+            {sections.map((cat) => (
               <Chip
                 key={cat}
                 active={f.categories.includes(cat)}
@@ -318,7 +381,8 @@ export const QuestionFilters: React.FC<{
             ))}
           </div>
         </div>
-        {index.topics.length > 0 && (
+        )}
+        {index.topics.length > 0 && (topicGroups.length > 0 || showUntagged) && (
           <div>
             <div className="flex items-center justify-between gap-2">
               <FieldLabel>2026 syllabus topic (pick one or many)</FieldLabel>
@@ -350,6 +414,7 @@ export const QuestionFilters: React.FC<{
                   </div>
                 </div>
               ))}
+              {showUntagged && (
               <div className="flex flex-wrap gap-1.5">
                 <Chip
                   active={f.topics.includes(UNTAGGED)}
@@ -359,6 +424,7 @@ export const QuestionFilters: React.FC<{
                   {topicLabel(UNTAGGED)}
                 </Chip>
               </div>
+              )}
             </div>
             <p className="mt-1 text-[11px] text-slate-500">
               Topics are matched by keywords, so a few questions may sit under a neighbouring topic.
@@ -367,8 +433,10 @@ export const QuestionFilters: React.FC<{
         )}
       </Group>
 
+      {showType && (
       <Group title="Question type" active={typeActive}>
         <div className="grid gap-3 sm:grid-cols-2">
+          {showLang && (
           <div>
             <FieldLabel>Asked in (paper language)</FieldLabel>
             <div className="flex flex-wrap gap-1.5">
@@ -378,7 +446,7 @@ export const QuestionFilters: React.FC<{
                   ['en', 'English'],
                   ['hi', 'हिंदी'],
                 ] as const
-              ).map(([v, label]) => (
+              ).filter(([v]) => v === 'any' || (langs as readonly string[]).includes(v)).map(([v, label]) => (
                 <Chip
                   key={v}
                   active={f.paperLang === v}
@@ -390,6 +458,8 @@ export const QuestionFilters: React.FC<{
               ))}
             </div>
           </div>
+          )}
+          {showImages && (
           <div>
             <FieldLabel>Figures</FieldLabel>
             <div className="flex flex-wrap gap-1.5">
@@ -399,7 +469,7 @@ export const QuestionFilters: React.FC<{
                   ['with', 'With diagrams'],
                   ['without', 'Text only'],
                 ] as const
-              ).map(([v, label]) => (
+              ).filter(([v]) => v === 'any' || (imageKinds as readonly string[]).includes(v)).map(([v, label]) => (
                 <Chip
                   key={v}
                   active={f.images === v}
@@ -411,11 +481,13 @@ export const QuestionFilters: React.FC<{
               ))}
             </div>
           </div>
+          )}
         </div>
+        {showRepeat && (
         <div>
           <FieldLabel>How often RRB asked it</FieldLabel>
           <div className="flex flex-wrap gap-1.5">
-            {[0, -1, 2, 3, 4].map((n) => (
+            {[0, ...repeats].map((n) => (
               <Chip
                 key={n}
                 active={f.repeat === n}
@@ -427,10 +499,12 @@ export const QuestionFilters: React.FC<{
             ))}
           </div>
         </div>
+        )}
+        {showCa && (
         <div>
           <FieldLabel>Current affairs</FieldLabel>
           <div className="flex flex-wrap gap-1.5">
-            {(['any', 'only', 'hideOutdated', 'hideAll'] as CurrentAffairs[]).map((v) => (
+            {(['any', ...caKinds] as CurrentAffairs[]).map((v) => (
               <Chip
                 key={v}
                 active={f.currentAffairs === v}
@@ -446,7 +520,9 @@ export const QuestionFilters: React.FC<{
             events) may have changed.
           </p>
         </div>
+        )}
         <div className="flex flex-col gap-1">
+          {showClean && (
           <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-slate-700">
             <input
               type="checkbox"
@@ -457,6 +533,8 @@ export const QuestionFilters: React.FC<{
             Clean text only (skip questions read by OCR from scans)
             {facets && <span className="text-slate-400">· {facets.content.clean.toLocaleString('en-IN')}</span>}
           </label>
+          )}
+          {showExpl && (
           <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-slate-700">
             <input
               type="checkbox"
@@ -467,14 +545,17 @@ export const QuestionFilters: React.FC<{
             Only questions with a worked explanation
             {facets && <span className="text-slate-400">· {facets.content.explained.toLocaleString('en-IN')}</span>}
           </label>
+          )}
         </div>
       </Group>
 
+      )}
       <Group title="My progress" active={progressActive}>
+          {showStatus && (
           <div>
             <FieldLabel>My attempts</FieldLabel>
             <div className="flex flex-wrap gap-1.5">
-              {(['any', 'unseen', 'seen', 'wrong', 'everWrong', 'correct', 'skipped', 'recent'] as MyStatus[]).map(
+              {(['any', ...statuses] as MyStatus[]).map(
                 (s) => (
                   <Chip
                     key={s}
@@ -488,6 +569,8 @@ export const QuestionFilters: React.FC<{
               )}
             </div>
           </div>
+          )}
+          {!limit && (
           <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-slate-700">
             <input
               type="checkbox"
@@ -498,6 +581,7 @@ export const QuestionFilters: React.FC<{
             Only my saved (bookmarked) questions
             {facets && <span className="text-slate-400">· {facets.saved.toLocaleString('en-IN')}</span>}
           </label>
+          )}
           {showHideRecent && (
             <label className="flex min-h-9 items-center gap-2 text-xs font-medium text-slate-700">
               <input

@@ -53,6 +53,7 @@ App (ProgressStore in localStorage)
 - **Other `localStorage` keys** (separate from the main store, each read through a sanitiser so a bad value never breaks the app):
   - `rrb_attempt_log_v1` ([`attempts.ts`](../src/utils/attempts.ts)) — `{ [questionId]: [lastTimeMs, lastResult (1 correct / 0 wrong / 2 left), correct, wrong, left] }`, capped at 30,000 newest entries. Written in `App.handleTestComplete` for every question opened in a submitted test. On first run it is rebuilt from `testHistory`. Drives the **6-day no-repeat rule** (`recentAttempts`, `REPEAT_BLOCK_DAYS = 6`), the "my status" filters and the per-question attempt tags.
   - `rrb_all_questions_view_v1` — All Questions page: `{ filter, sort, query, page, pageSize }`, restored on the next visit.
+  - `rrb_all_questions_saved_view_v1` / `rrb_all_questions_mode_v1` — All Questions **Saved for revision** tab: its own `{ filter, sort, query, page, pageSize }` (filter always has `bookmarkedOnly`), and which tab (`all` | `saved`) was open. Saved ids themselves live in `ProgressStore.bookmarkedIds`.
   - `rrb_custom_test_plan_v1` / `rrb_custom_test_patterns_v1` — the last Custom Test plan and up to 30 saved patterns.
 - `App` keeps `now` in state and only moves it on user actions (tab change, test submit), so the 6-day window is computed without impure calls during render. `UserCtx` (`seen`, `bookmarks`, `log`, `recent`) is passed to the PYQ pages.
 
@@ -105,3 +106,8 @@ Standalone timed/interactive drills supplementing `questions.json`:
 1. **Track / Station Memory:** 12-second memorization grid of 5 random Station–Platform pairs followed by recall prompt.
 2. **Selective Attention (Sum of Odd Numbers):** Dynamically generated 9-number rows with instant odd-sum verification and streak counter.
 3. **Spatial Scanning:** Interactive SVG yard network with a blocked segment (`X`) where the user identifies the shortest open path.
+
+## Saved questions & solving tricks (All Questions page)
+- **Saved for revision tab** (`AllQuestionsView.tsx`): lists `bookmarkedIds` with the full filter panel, but `QuestionFilters` gets a `limit` (facets of the saved list + the exam shifts they come from) and hides every option no saved question has, and any field where only one option is left (it would filter nothing). Un-saving here shows an Undo bar.
+- **Shortcut tricks** (`src/data/tricks.ts`, shown by `TrickBox` in `pyqUi.tsx` under "Show answer"): hand-written Hindi + English tricks for Maths and Reasoning questions asked in 2025 or 2026 (`TRICK_YEARS`). `tricksFor()` picks up to two by the question's own wording (regex on English + Hindi text), then falls back to the 2026 topic, then to a general section tip. Add a trick by adding an entry with a `match` pattern; keep specific patterns before broad ones (`%`, `ratio`).
+

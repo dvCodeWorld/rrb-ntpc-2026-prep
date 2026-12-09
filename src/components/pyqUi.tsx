@@ -8,6 +8,7 @@ import {
   Eye,
   EyeOff,
   History,
+  Lightbulb,
   LoaderCircle,
   MinusCircle,
   RefreshCw,
@@ -19,6 +20,7 @@ import { loadPyqIndex, type PyqIndex } from '../utils/pyq';
 import { AskedInChips, ImageList, PassageBlock, SourceNotes } from './QuestionExtras';
 import { BiText } from './LangText';
 import { langString, useLanguage } from '../utils/language';
+import { tricksFor, type Trick } from '../data/tricks';
 
 // ------------------------------------------------------------------ small controls
 export const Chip: React.FC<{
@@ -193,6 +195,43 @@ export const AttemptTags: React.FC<{
   );
 };
 
+// ------------------------------------------------------------------ solving tricks
+/** Exam shortcuts for a Maths / Reasoning question (2025-2026 papers), shown with the answer. */
+export const TrickBox: React.FC<{ tricks: Trick[] }> = ({ tricks }) => {
+  if (tricks.length === 0) return null;
+  return (
+    <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-slate-800">
+      <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+        <Lightbulb className="h-3.5 w-3.5" /> Shortcut trick · शॉर्टकट ट्रिक
+      </div>
+      <div className="space-y-2.5">
+        {tricks.map((t) => (
+          <section key={t.id}>
+            <BiText
+              en={t.title[0]}
+              hi={t.title[1]}
+              className="font-bold text-slate-900"
+              subClassName="font-semibold text-slate-600"
+            />
+            <ul className="mt-1 list-disc space-y-1 pl-4 marker:text-amber-500">
+              {t.steps.map(([en, hi]) => (
+                <li key={en}>
+                  <BiText inline en={en} hi={hi} subClassName="text-slate-500" />
+                </li>
+              ))}
+            </ul>
+            {t.example && (
+              <div className="mt-1.5 rounded-md bg-white/70 px-2 py-1.5 font-mono text-[11px] text-slate-700 ring-1 ring-amber-100">
+                <BiText inline en={`e.g. ${t.example[0]}`} hi={`उदा. ${t.example[1]}`} subClassName="text-slate-500" />
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 // ------------------------------------------------------------------ question card
 /** One previous-year question with its answer hidden until asked, plus where it was asked. */
 export const PyqQuestionCard: React.FC<{
@@ -311,12 +350,15 @@ export const PyqQuestionCard: React.FC<{
         </button>
       </div>
       {show && (
-        <p className="mt-2 rounded-lg bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">
-          <strong>Answer:</strong> {langString(language, q.correctAnswer, q.correctAnswerHi)}
-          <br />
-          <strong>Explanation:</strong>
-          <BiText inline en={q.explanation} hi={q.explanationHi} />
-        </p>
+        <>
+          <p className="mt-2 rounded-lg bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">
+            <strong>Answer:</strong> {langString(language, q.correctAnswer, q.correctAnswerHi)}
+            <br />
+            <strong>Explanation:</strong>
+            <BiText inline en={q.explanation} hi={q.explanationHi} />
+          </p>
+          <TrickBox tricks={tricksFor(q)} />
+        </>
       )}
       <SourceNotes source={q.source} hasImage={Boolean(q.images?.length)} />
     </article>

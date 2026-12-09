@@ -79,6 +79,7 @@ gh run list -L 3
 | [`src/utils/attempts.ts`](src/utils/attempts.ts) | Per-question attempt log (`rrb_attempt_log_v1`), 6-day no-repeat window |
 | [`src/components/CustomTestView.tsx`](src/components/CustomTestView.tsx) / [`AllQuestionsView.tsx`](src/components/AllQuestionsView.tsx) | Custom Test tab / All Questions tab (filters + state saved in `localStorage`) |
 | [`src/components/QuestionFilters.tsx`](src/components/QuestionFilters.tsx) / [`pyqUi.tsx`](src/components/pyqUi.tsx) | Shared filter panel / shared PYQ cards, attempt tags, pager, index loader |
+| [`src/data/tricks.ts`](src/data/tricks.ts) | Hand-written Hindi + English solving tricks for 2025/2026 Maths & Reasoning PYQs, picked by question wording (shown under "Show answer") |
 | [`src/components/QuestionExtras.tsx`](src/components/QuestionExtras.tsx) | Shared question images, passage, "asked in" chips, OCR note |
 | [`src/utils/pdfText.ts`](src/utils/pdfText.ts) / [`pdfLazy.ts`](src/utils/pdfLazy.ts) | Canvas text for Hindi in PDFs / lazy-loading of the PDF engine |
 | [`src/types/exam.ts`](src/types/exam.ts) | Canonical TypeScript interfaces (`Question`, `TestConfig`, `TestAttempt`, `ProgressStore`) |

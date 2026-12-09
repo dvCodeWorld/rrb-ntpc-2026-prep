@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Database, Filter, Layers, LoaderCircle, PlayCircle, Save, Search, X } from 'lucide-react';
+import { Bookmark, Database, Filter, Layers, LoaderCircle, PlayCircle, Save, Search, Undo2, X } from 'lucide-react';
 import type { Question, TestConfig } from '../types/exam';
 import { attemptSummary, REPEAT_BLOCK_DAYS } from '../utils/attempts';
 import { buildPyqTestConfig, loadPyqQuestions, type PyqIndex } from '../utils/pyq';
@@ -22,6 +22,10 @@ import { usePyqQuestions } from '../utils/pyqHooks';
 import { Pager, PyqIndexGate, QuestionList } from './pyqUi';
 
 const VIEW_KEY = 'rrb_all_questions_view_v1';
+/** The Saved tab keeps its own filters, sort, search and page. */
+const SAVED_VIEW_KEY = 'rrb_all_questions_saved_view_v1';
+const MODE_KEY = 'rrb_all_questions_mode_v1';
+type Mode = 'all' | 'saved';
 const PAGE_SIZES = [10, 20, 50] as const;
 const PRACTICE_LIMIT = 100;
 /** Text search reads every matching question; above this many, suggest narrowing first. */
@@ -68,18 +72,50 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
   onStartTest,
   onMakeTest,
 }) => {
-  // last used filters, sort, search and page come back from localStorage
-  const [view, setView] = useState<ViewState>(() => {
-    const v = loadPref(VIEW_KEY, sanitizeView);
-    return { ...v, filter: fitFilterToIndex(v.filter, index) };
+  // last used tab, filters, sort, search and page come back from localStorage
+  const [mode, setMode] = useState<Mode>(() => loadPref(MODE_KEY, (r) => (r === 'saved' ? 'saved' : 'all')));
+  const [views, setViews] = useState<Record<Mode, ViewState>>(() => {
+    const all = loadPref(VIEW_KEY, sanitizeView);
+    const saved = loadPref(SAVED_VIEW_KEY, sanitizeView);
+    return {
+      all: { ...all, filter: fitFilterToIndex(all.filter, index) },
+      saved: { ...saved, filter: { ...fitFilterToIndex(saved.filter, index), bookmarkedOnly: true } },
+    };
   });
+  const view = views[mode];
+  const setView = (fn: (v: ViewState) => ViewState) => setViews((vs) => ({ ...vs, [mode]: fn(vs[mode]) }));
   const [draft, setDraft] = useState(view.query);
+  // last question taken off the saved list here, so a mis-tap can be undone
+  const [removed, setRemoved] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const listTop = useRef<HTMLDivElement>(null);
 
-  useEffect(() => savePref(VIEW_KEY, view), [view]);
+  useEffect(() => savePref(VIEW_KEY, views.all), [views.all]);
+  useEffect(() => savePref(SAVED_VIEW_KEY, views.saved), [views.saved]);
+  useEffect(() => savePref(MODE_KEY, mode), [mode]);
+
+  const switchMode = (m: Mode) => {
+    if (m === mode) return;
+    setMode(m);
+    setDraft(views[m].query);
+    setRemoved(null);
+  };
+  const toggleBookmark = (id: string) => {
+    if (mode === 'saved') setRemoved(ctx.bookmarks.has(id) ? id : null);
+    onToggleBookmark(id);
+  };
+
+  // what the saved list holds, so its filters offer only options that have saved questions
+  const savedCount = ctx.bookmarks.size;
+  const savedLimit = useMemo(() => {
+    if (mode !== 'saved') return null;
+    const r = runFilter(index, { ...DEFAULT_QFILTER, bookmarkedOnly: true }, ctx, true);
+    const shifts = new Set<number>();
+    for (const m of r.pool) for (const s of m.sittings) shifts.add(s);
+    return r.facets ? { facets: r.facets, shifts } : null;
+  }, [mode, index, ctx]);
 
   const deferredFilter = useDeferredValue(view.filter);
   const stale = deferredFilter !== view.filter;
@@ -120,13 +156,15 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
   const searching = Boolean(query) && !idSearch && searchState.loading;
 
   const update = (patch: Partial<ViewState>) => setView((v) => ({ ...v, ...patch }));
-  const setFilter = (filter: QFilter) => update({ filter, page: 0 });
+  // the Saved tab always stays on saved questions
+  const setFilter = (filter: QFilter) =>
+    update({ filter: mode === 'saved' ? { ...filter, bookmarkedOnly: true } : filter, page: 0 });
   const goPage = (p: number) => {
     update({ page: p });
     listTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const active = activeFilters(view.filter, index);
+  const active = activeFilters(view.filter, index).filter((a) => !(mode === 'saved' && a.key === 'saved'));
   const st = result.facets?.status;
   const attemptOf = (id: string) => ({ summary: attemptSummary(ctx.log[id]), now, blockedUntil: ctx.recent.get(id) });
 
@@ -140,7 +178,7 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
         setBusy(null);
         onStartTest(
           buildPyqTestConfig({
-            title: `${query ? `“${query}” · ` : ''}${filterTitle(view.filter)} Practice (${questions.length} Qs)`,
+            title: `${mode === 'saved' ? 'Saved · ' : ''}${query ? `“${query}” · ` : ''}${filterTitle(view.filter)} Practice (${questions.length} Qs)`,
             questionIds: questions.map((q) => q.id),
             stage: view.filter.stage,
             timed: false,
@@ -173,6 +211,55 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
         </p>
       </section>
 
+      <div role="tablist" aria-label="Which questions" className="grid grid-cols-2 gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-xs sm:inline-grid sm:w-auto">
+        {(
+          [
+            ['all', <Database key="i" className="h-4 w-4" />, 'All questions', index.metas.length],
+            ['saved', <Bookmark key="i" className={`h-4 w-4 ${mode === 'saved' ? 'fill-current' : ''}`} />, 'Saved for revision', savedCount],
+          ] as const
+        ).map(([m, icon, label, n]) => (
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={mode === m}
+            onClick={() => switchMode(m)}
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition ${
+              mode === m
+                ? m === 'saved'
+                  ? 'bg-amber-500 text-white shadow-xs'
+                  : 'bg-indigo-600 text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-50'
+            }`}
+          >
+            {icon}
+            <span>{label}</span>
+            <span
+              className={`rounded-md px-1.5 text-[11px] tabular-nums ${mode === m ? 'bg-white/20' : 'bg-slate-100 text-slate-500'}`}
+            >
+              {n.toLocaleString('en-IN')}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {mode === 'saved' && savedCount === 0 && !removed ? (
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-amber-300 bg-amber-50/60 p-8 text-center">
+          <Bookmark className="h-8 w-8 text-amber-500" />
+          <p className="text-sm font-bold text-slate-900">No saved questions yet</p>
+          <p className="max-w-md text-xs leading-relaxed text-slate-600">
+            Tap <strong>Save</strong> on any question to keep it here for revision. Your saved questions stay on this
+            device, and the filters here only show the years, sections and topics you have saved.
+          </p>
+          <button
+            type="button"
+            onClick={() => switchMode('all')}
+            className="mt-1 inline-flex min-h-10 items-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white"
+          >
+            <Database className="h-4 w-4" /> Browse all questions
+          </button>
+        </div>
+      ) : (
       <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
         <div>
           <button
@@ -187,7 +274,18 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
           <aside
             className={`${showFilters ? 'block' : 'hidden'} rounded-2xl border border-slate-200 bg-white px-4 py-1 shadow-xs lg:sticky lg:top-32 lg:block lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto`}
           >
-            <QuestionFilters index={index} filter={view.filter} onChange={setFilter} facets={result.facets} />
+            {mode === 'saved' && (
+              <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-[11px] leading-snug text-amber-900">
+                Only filters that match your {savedCount.toLocaleString('en-IN')} saved questions are shown.
+              </p>
+            )}
+            <QuestionFilters
+              index={index}
+              filter={view.filter}
+              onChange={setFilter}
+              facets={result.facets}
+              limit={savedLimit}
+            />
           </aside>
         </div>
 
@@ -246,7 +344,9 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
                 <>
                   <strong className="text-slate-900">{total.toLocaleString('en-IN')}</strong>
                   {' of '}
-                  {index.metas.length.toLocaleString('en-IN')} questions
+                  {mode === 'saved'
+                    ? `${savedCount.toLocaleString('en-IN')} saved questions`
+                    : `${index.metas.length.toLocaleString('en-IN')} questions`}
                 </>
               )}
               {view.filter.status === 'any' && st && !query && (
@@ -318,6 +418,24 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
             </div>
           )}
 
+          {removed && mode === 'saved' && !ctx.bookmarks.has(removed) && (
+            <div
+              role="status"
+              className="flex items-center justify-between gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm text-white"
+            >
+              <span>Removed from saved questions.</span>
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleBookmark(removed);
+                  setRemoved(null);
+                }}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white/15 px-3 text-xs font-bold hover:bg-white/25"
+              >
+                <Undo2 className="h-4 w-4" /> Undo
+              </button>
+            </div>
+          )}
           <div ref={listTop} className="scroll-mt-32">
             <Pager page={page} pages={pages} onPage={goPage} />
           </div>
@@ -327,7 +445,7 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
             error={pageState.error ?? (query && !idSearch ? searchState.error : null)}
             offset={page * view.pageSize}
             bookmarks={ctx.bookmarks}
-            onToggleBookmark={onToggleBookmark}
+            onToggleBookmark={toggleBookmark}
             attemptOf={attemptOf}
           />
           <Pager page={page} pages={pages} onPage={goPage} />
@@ -359,6 +477,7 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
           )}
         </div>
       </div>
+      )}
     </div>
   );
 };

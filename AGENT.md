@@ -20,8 +20,9 @@ Core capabilities:
 5. Interactive Station Master CBAT Psycho Lab (Track/Station Memory, Sum of Odd Numbers, Spatial Shortest Route).
 6. Client-side **PDF Scorecard & Complete Answer Key** generator using `jspdf` + `jspdf-autotable` (lazy-loaded; Hindi/₹ text is drawn via canvas so it renders correctly).
 7. **Every question in Hindi and English**: the language switch (default Hindi + English, Only Hindi, Only English) applies to questions *and* options on every page; PYQs get their other language from `public/pyq/t/` (official English/Hindi twin papers; the rest show the language they were asked in). The language setting never filters questions out.
-8. **Previous Year Papers (PYQ) bank** in `public/pyq/` — 49,489 unique real RRB NTPC questions (2016–2026, 29,412 English + 20,077 Hindi) from 626 papers, each tagged with every exam shift it was asked in; year-wise mocks, original-paper replays, most-repeated lists and search. See [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md).
-9. **Custom Test builder & All Questions page** (`src/utils/questionFilter.ts`): every PYQ filter level (year + match mode, exact shift, stage, level, CEN, section, 2026 topics, language, repeats, current affairs, figures, my attempt status), live option counts, 2026-focused preset patterns, saved patterns, and remembered page state. Questions attempted in a submitted test are kept out of generated tests for **6 days** (`src/utils/attempts.ts`, `rrb_attempt_log_v1`), and each question shows how often it was answered right / wrong / left.
+8. **PWA:** installable and offline-capable (app shell precached; "Save questions offline" caches the ~23 MB question bank).
+9. **Previous Year Papers (PYQ) bank** in `public/pyq/` — 49,489 unique real RRB NTPC questions (2016–2026, 29,412 English + 20,077 Hindi) from 626 papers, each tagged with every exam shift it was asked in; year-wise mocks, original-paper replays, most-repeated lists and search. See [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md).
+10. **Custom Test builder & All Questions page** (`src/utils/questionFilter.ts`): every PYQ filter level (year + match mode, exact shift, stage, level, CEN, section, 2026 topics, language, repeats, current affairs, figures, my attempt status), live option counts, 2026-focused preset patterns, saved patterns, and remembered page state. Questions attempted in a submitted test are kept out of generated tests for **6 days** (`src/utils/attempts.ts`, `rrb_attempt_log_v1`), and each question shows how often it was answered right / wrong / left.
 
 ---
 
@@ -95,6 +96,8 @@ gh run list -L 3
 | [`src/utils/storage.ts`](src/utils/storage.ts) | `localStorage` persistence (`rrb_ntpc_2026_prep_v1`) + `validateQuestionsPayload()` |
 | [`src/utils/scoring.ts`](src/utils/scoring.ts) | Preset/custom mock generators, unseen prioritization, answer normalization, `-1/3` scoring |
 | [`src/utils/pdfExport.ts`](src/utils/pdfExport.ts) | Client-side PDF scorecard & answer key export |
+| [`public/sw.js`](public/sw.js) / [`public/manifest.webmanifest`](public/manifest.webmanifest) / [`public/icons/`](public/icons) | PWA: service worker (placeholders filled by `pwaServiceWorker` in `vite.config.ts`), manifest, logo icons — see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) "PWA & offline" |
+| [`src/utils/pwa.ts`](src/utils/pwa.ts) / [`src/components/InstallApp.tsx`](src/components/InstallApp.tsx) | `usePwa()` (register, install prompt, update), `useOfflineBank()`; `InstallButton`, `UpdateToast`, `OfflineBankCard` |
 | [`src/App.tsx`](src/App.tsx) | Root state container, view router, fullscreen CBT Simulator switch |
 | [`src/components/`](src/components) | `Navbar`, `DashboardView`, `CustomTestView`, `AllQuestionsView`, `PyqView`, `MockBuilderView`, `ExamSimulator`, `TestResultView`, `QuestionBankView`, `CbatLabView`, `HistoryView` |
 

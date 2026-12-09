@@ -18,6 +18,7 @@ import { EXAM_PATTERNS, SYLLABUS } from '../data/syllabus';
 import { SM2026_NOTES, SM2026_STAGES } from '../data/sm2026Syllabus';
 import type { ExamCategory, ExamTag, Question, TestAttempt, UserSettings } from '../types/exam';
 import type { ActiveTab } from './Navbar';
+import { OfflineBankCard } from './InstallApp';
 
 interface DashboardViewProps {
   questions: Question[];
@@ -190,6 +191,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           Open PYQs <ArrowRight className="h-4 w-4" />
         </span>
       </button>
+
+      <OfflineBankCard />
 
       {/* Custom test + full question list */}
       <section className="grid gap-3 sm:grid-cols-2">

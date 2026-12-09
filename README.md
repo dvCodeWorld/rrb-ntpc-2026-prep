@@ -19,6 +19,7 @@ A responsive, bilingual (**Hindi + English**), local-first React + TypeScript + 
 - **Local Persistence (`localStorage`):** Tracks seen question IDs (with unseen-first prioritization), a per-question attempt log (6-day no-repeat rule, right / wrong counts), bookmarks, test history, custom imported JSON questions, the All Questions filters and saved test patterns.
 - **Client-Side PDF Scorecards:** Exports downloadable A4 scorecards and complete answer keys with explanations using `jspdf` and `jspdf-autotable` (Hindi text rendered correctly; PYQ rows include where the question was asked).
 - **Mobile-first:** every screen, the exam simulator and the PYQ tab are designed for phone screens first.
+- **Installable & offline (PWA):** add it to your phone or desktop from the browser (the **Install app** button, or Share → Add to Home Screen on iPhone). The app opens without internet after the first visit; **Study offline** on the Dashboard also saves all 49,000+ questions (about 23 MB) so every mock works offline. New versions show a *Reload* prompt.
 
 ## Quick Start
 ```powershell

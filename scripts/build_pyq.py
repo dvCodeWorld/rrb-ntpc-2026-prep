@@ -19,9 +19,7 @@ import shutil
 import sys
 import unicodedata
 
-if len(sys.argv) < 2:
-    sys.exit(__doc__)
-SRC = sys.argv[1]
+SRC = sys.argv[1] if len(sys.argv) > 1 else None   # checked in main(), so the helpers can be imported
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'public', 'pyq')
 PLACEHOLDER = '[IMAGE: no OCR text]'
@@ -91,6 +89,8 @@ def shingles(s, k=5):
 
 
 def main():
+    if not SRC:
+        sys.exit(__doc__)
     recs = json.load(open(os.path.join(SRC, 'questions.json'), encoding='utf-8'))
     report = collections.Counter()
     report['input_records'] = len(recs)

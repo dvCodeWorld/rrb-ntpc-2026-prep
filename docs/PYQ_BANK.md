@@ -2,7 +2,7 @@
 
 > **Applies to:** `rrb-ntpc-2026-prep`
 > **Last Verified:** `2026-11-26`
-> **Data:** `public/pyq/` — 49,385 unique questions (29,405 English · 19,980 Hindi) · 343 exam shifts (sittings) · 619 source papers · 2016–2026
+> **Data:** `public/pyq/` — 49,489 unique questions (29,412 English · 20,077 Hindi) · 343 exam shifts (sittings) · 620 source papers · 2016–2026
 
 The PYQ bank holds real RRB NTPC questions extracted from 626 previous-year PDF papers. Every
 question is stored **once** and tagged with every exam shift it was asked in, so the app can offer
@@ -68,6 +68,21 @@ kept and the second gets a `_xxxx` suffix (16 such questions in the current buil
    - Copies only the images a question needs; scan crops are re-encoded as JPEG.
 3. **`node scripts/check_pyq.mjs`** — integrity gate (see below).
 
+### Testbook 2026 papers (incremental merge, 2026-12-09)
+The 48 English + Hindi Graduate CBT-1 PDFs (16–27 Mar 2026) from testbook.com/news/rrb-ntpc-question-paper-2025-26-pdf
+have a clean text layer, so they are merged without a full rebuild:
+1. `python scripts/extraction/testbook_parse.py <pdf folder> parsed.json` — two-column reading order, 2×2 option grids,
+   `Ans: X` keys, Hindi text-layer repairs (doubled matras, split reph + i-matra). Questions with split formulas are flagged.
+2. `python scripts/merge_testbook_pyq.py parsed.json --fixes=scripts/extraction/testbook_fixes.json [--write]` — matches every
+   question against the bank (exact, near-duplicate, or the same shift's existing paper) and only adds what is missing.
+   Hindi papers whose shift already has the official Hindi paper are skipped (Testbook's Hindi is its own translation, so it
+   would only add reworded duplicates). `testbook_fixes.json` holds hand-rebuilt questions with garbled fractions.
+3. Result: all 24 shifts were already in the bank. Added the missing Hindi paper of 16 Mar 2026 Shift 1 (97 questions,
+   section taken from the English twin) and 7 English maths questions missing from their papers; 2 + 25 garbled formula
+   questions were left out. Re-run `node scripts/tag_pyq_2026.mjs` after merging.
+4. `python3 scripts/check_duplicates.py` — project-wide duplicate check (PYQ bank + `src/data/questions.json`, same rules as
+   the build; template questions with different numbers are not duplicates). Expected: `duplicates: 0`, `sameTextDifferentAnswer: 16`.
+
 Current numbers: 452 questions asked in 2+ different exam shifts, 28 in 3+ (max 6).
 
 ### Hindi-medium papers (Tesseract)
@@ -124,4 +139,4 @@ node scripts/tag_pyq_2026.mjs   # re-run after rebuilding the bank; --report pri
 `tag_pyq_2026.mjs` (2026-11-26, 49,385-question bank): GA 16580/19917 tagged (83.2%, 4604 time-sensitive),
 Maths 13803/15853 (87.1%), Reasoning 13179/13615 (96.8%); 1,026 time-sensitive GA questions were last asked
 before 2025 (hidden in 2026 syllabus mode).
-Expected (2026-11-26): `{ questions: 49385, bodies: 49385, uniqueIds: 49385, papers: 619, sittings: 343, chunks: 55, imageRefs: 9829, askedTwicePlus: 452, problems: 0 }`.
+Expected (2026-12-09): `{ questions: 49489, bodies: 49489, uniqueIds: 49489, papers: 620, sittings: 343, chunks: 55, imageRefs: 9829, askedTwicePlus: 452, problems: 0 }`.

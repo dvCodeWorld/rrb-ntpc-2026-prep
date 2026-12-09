@@ -361,6 +361,7 @@ export function App() {
             now={now}
             onToggleBookmark={handleToggleBookmark}
             onStartTest={handleStartPyqTest}
+            onStartSm2026={() => void handleStartSm2026()}
             onMakeTest={(filter) => {
               setCustomSeed(filter);
               setActiveTab('custom');

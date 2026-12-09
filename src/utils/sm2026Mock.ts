@@ -186,6 +186,18 @@ export function pickSm2026(
 }
 
 /**
+ * A previous-year question shown the Station Master way: under its CEN 08/2026 section and topic instead
+ * of the NTPC section it was asked in. Hand-checked questions already are in that form. Null when the
+ * question carries no Station Master topic.
+ */
+export function asSmQuestion(q: Question): Question | null {
+  if (isSmCategory(q.category)) return q;
+  const topic = q.source?.smTopic2026;
+  const section = smSectionOfTopic(topic);
+  return section && topic ? { ...q, category: section, subCategory: topic, examTag: ['Station Master'] } : null;
+}
+
+/**
  * Question objects for a Station Master mock, in `ids` order. PYQs are shown under their CEN 08/2026
  * section and topic instead of the NTPC section they were asked in.
  */
@@ -199,9 +211,8 @@ export async function loadSm2026Questions(
   const pyq = index && pyqIds.length ? await loadPyqQuestions(index, pyqIds, onProgress) : [];
   const byId = new Map<string, Question>();
   for (const q of pyq) {
-    const topic = q.source?.smTopic2026;
-    const section = smSectionOfTopic(topic);
-    if (section && topic) byId.set(q.id, { ...q, category: section, subCategory: topic, examTag: ['Station Master'] });
+    const sm = asSmQuestion(q);
+    if (sm) byId.set(q.id, sm);
   }
   return ids
     .map((id) => local.get(id) ?? byId.get(id))

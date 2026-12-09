@@ -19,6 +19,7 @@ import {
 } from '../utils/questionFilter';
 import { ActiveFilterBar, QuestionFilters } from './QuestionFilters';
 import { usePyqQuestions } from '../utils/pyqHooks';
+import { asSmQuestion } from '../utils/sm2026Mock';
 import { Pager, PyqIndexGate, QuestionList } from './pyqUi';
 
 const VIEW_KEY = 'rrb_all_questions_view_v1';
@@ -58,6 +59,8 @@ interface AllQuestionsViewProps {
   onStartTest: (config: TestConfig, questions: Question[]) => void;
   /** open the Custom Test builder with these filters */
   onMakeTest: (filter: QFilter) => void;
+  /** start the full Station Master CEN 08/2026 mock */
+  onStartSm2026: () => void;
 }
 
 export const AllQuestionsView: React.FC<AllQuestionsViewProps> = (props) => (
@@ -71,6 +74,7 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
   onToggleBookmark,
   onStartTest,
   onMakeTest,
+  onStartSm2026,
 }) => {
   // last used tab, filters, sort, search and page come back from localStorage
   const [mode, setMode] = useState<Mode>(() => loadPref(MODE_KEY, (r) => (r === 'saved' ? 'saved' : 'all')));
@@ -109,18 +113,35 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
 
   // what the saved list holds, so its filters offer only options that have saved questions
   const savedCount = ctx.bookmarks.size;
+  // saved questions per exam (a Station Master PYQ with a CEN 08/2026 topic counts in both)
+  const smIds = useMemo(() => new Set(index.smPool.map((m) => m.id)), [index]);
+  const savedSplit = useMemo(() => {
+    let ntpc = 0;
+    let station = 0;
+    for (const id of ctx.bookmarks) {
+      if (index.byId.has(id)) ntpc += 1;
+      if (smIds.has(id)) station += 1;
+    }
+    return { ntpc, sm: station };
+  }, [ctx.bookmarks, index, smIds]);
   const savedLimit = useMemo(() => {
     if (mode !== 'saved') return null;
-    const r = runFilter(index, { ...DEFAULT_QFILTER, bookmarkedOnly: true }, ctx, true);
+    const r = runFilter(index, { ...DEFAULT_QFILTER, exam: views.saved.filter.exam, bookmarkedOnly: true }, ctx, true);
     const shifts = new Set<number>();
     for (const m of r.pool) for (const s of m.sittings) shifts.add(s);
     return r.facets ? { facets: r.facets, shifts } : null;
-  }, [mode, index, ctx]);
+  }, [mode, index, ctx, views.saved.filter.exam]);
 
   const deferredFilter = useDeferredValue(view.filter);
   const stale = deferredFilter !== view.filter;
   const result = useMemo(() => runFilter(index, deferredFilter, ctx, true), [index, deferredFilter, ctx]);
-  const sorted = useMemo(() => sortPool(index, result.pool, view.sort), [index, result.pool, view.sort]);
+  const sm = view.filter.exam === 'sm';
+  const sorted = useMemo(
+    () => sortPool(index, result.pool, view.sort, deferredFilter.exam),
+    [index, result.pool, view.sort, deferredFilter.exam],
+  );
+  // size of the bank in the chosen exam
+  const bankSize = sm ? index.smPool.length : index.metas.length;
 
   // search: question id prefix, or words in the question / options
   const query = view.query.trim();
@@ -153,12 +174,21 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
     [ids, page, view.pageSize],
   );
   const pageState = usePyqQuestions(index, pageIds);
+  const pageQuestions = useMemo(
+    () => (sm ? pageState.questions.map((q) => asSmQuestion(q) ?? q) : pageState.questions),
+    [sm, pageState.questions],
+  );
   const searching = Boolean(query) && !idSearch && searchState.loading;
 
   const update = (patch: Partial<ViewState>) => setView((v) => ({ ...v, ...patch }));
   // the Saved tab always stays on saved questions
   const setFilter = (filter: QFilter) =>
-    update({ filter: mode === 'saved' ? { ...filter, bookmarkedOnly: true } : filter, page: 0 });
+    update({
+      filter: mode === 'saved' ? { ...filter, bookmarkedOnly: true } : filter,
+      page: 0,
+      // Station Master reads best by section and topic; NTPC by latest exam
+      ...(filter.exam !== view.filter.exam ? { sort: filter.exam === 'sm' ? ('topic' as SortKey) : ('newest' as SortKey) } : {}),
+    });
   const goPage = (p: number) => {
     update({ page: p });
     listTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -174,8 +204,9 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
     setError(null);
     setBusy('Loading questions…');
     loadPyqQuestions(index, chosen, (d, t) => setBusy(`Loading questions… ${d}/${t}`))
-      .then((questions) => {
+      .then((loaded) => {
         setBusy(null);
+        const questions = sm ? loaded.map((q) => asSmQuestion(q) ?? q) : loaded;
         onStartTest(
           buildPyqTestConfig({
             title: `${mode === 'saved' ? 'Saved · ' : ''}${query ? `“${query}” · ` : ''}${filterTitle(view.filter)} Practice (${questions.length} Qs)`,
@@ -202,8 +233,19 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
         </div>
         <h1 className="mt-2 text-xl font-extrabold sm:text-2xl">All Questions</h1>
         <p className="mt-1 max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-sm">
-          Every one of the {index.metas.length.toLocaleString('en-IN')} real RRB NTPC questions, with filters for year,
-          exam shift, stage, level, section, 2026 topic, language, repeats and your own attempts.
+          {sm ? (
+            <>
+              The {index.smPool.length.toLocaleString('en-IN')} questions that fit the Station Master CEN 08/2026 syllabus —
+              hand-checked practice questions plus matching previous-year ones — with filters for section, topic, year,
+              repeats and your own attempts.
+            </>
+          ) : (
+            <>
+              Every one of the {index.metas.length.toLocaleString('en-IN')} real RRB NTPC questions, with filters for
+              year, exam shift, stage, level, section, 2026 topic, language, repeats and your own attempts. Switch the
+              exam to <strong>Station Master 2026</strong> in the filters for its own sections and topics.
+            </>
+          )}
         </p>
         <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-emerald-200">
           <Save className="h-3.5 w-3.5" /> Your filters, sort, search and page are saved on this device and come back
@@ -214,7 +256,7 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
       <div role="tablist" aria-label="Which questions" className="grid grid-cols-2 gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-xs sm:inline-grid sm:w-auto">
         {(
           [
-            ['all', <Database key="i" className="h-4 w-4" />, 'All questions', index.metas.length],
+            ['all', <Database key="i" className="h-4 w-4" />, sm ? 'All Station Master questions' : 'All questions', bankSize],
             ['saved', <Bookmark key="i" className={`h-4 w-4 ${mode === 'saved' ? 'fill-current' : ''}`} />, 'Saved for revision', savedCount],
           ] as const
         ).map(([m, icon, label, n]) => (
@@ -285,6 +327,7 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
               onChange={setFilter}
               facets={result.facets}
               limit={savedLimit}
+              showExam
             />
           </aside>
         </div>
@@ -330,10 +373,27 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
             ]}
             onClearAll={() => {
               setDraft('');
-              update({ filter: { ...DEFAULT_QFILTER }, query: '', page: 0 });
+              update({
+                filter: { ...DEFAULT_QFILTER, exam: view.filter.exam, bookmarkedOnly: mode === 'saved' }, // stay in the chosen exam and on the saved list
+                query: '',
+                page: 0,
+              });
             }}
           />
 
+          {mode === 'saved' && (sm ? savedSplit.ntpc : savedSplit.sm) > 0 && (
+            <p className="flex flex-wrap items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 ring-1 ring-amber-200">
+              You also saved {(sm ? savedSplit.ntpc : savedSplit.sm).toLocaleString('en-IN')}{' '}
+              {sm ? 'RRB NTPC' : 'Station Master'} questions.
+              <button
+                type="button"
+                onClick={() => setFilter({ ...view.filter, exam: sm ? 'ntpc' : 'sm', categories: [], topics: [] })}
+                className="font-bold underline"
+              >
+                Show them
+              </button>
+            </p>
+          )}
           <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:flex-row sm:items-center sm:justify-between">
             <div className={`text-sm text-slate-700 ${stale ? 'opacity-60' : ''}`}>
               {searching ? (
@@ -345,8 +405,8 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
                   <strong className="text-slate-900">{total.toLocaleString('en-IN')}</strong>
                   {' of '}
                   {mode === 'saved'
-                    ? `${savedCount.toLocaleString('en-IN')} saved questions`
-                    : `${index.metas.length.toLocaleString('en-IN')} questions`}
+                    ? `${(sm ? savedSplit.sm : savedSplit.ntpc).toLocaleString('en-IN')} saved ${sm ? 'Station Master' : 'NTPC'} questions`
+                    : `${bankSize.toLocaleString('en-IN')} ${sm ? 'Station Master questions' : 'questions'}`}
                 </>
               )}
               {view.filter.status === 'any' && st && !query && (
@@ -397,14 +457,24 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
             >
               <PlayCircle className="h-4 w-4" /> Practice these ({Math.min(PRACTICE_LIMIT, total)})
             </button>
-            <button
-              type="button"
-              disabled={result.pool.length === 0}
-              onClick={() => onMakeTest(view.filter)}
-              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white disabled:opacity-50"
-            >
-              <Layers className="h-4 w-4" /> Make a custom test from these filters
-            </button>
+            {sm ? (
+              <button
+                type="button"
+                onClick={onStartSm2026}
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 text-sm font-bold text-white"
+              >
+                <Layers className="h-4 w-4" /> Take the full Station Master 2026 mock
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={result.pool.length === 0}
+                onClick={() => onMakeTest(view.filter)}
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white disabled:opacity-50"
+              >
+                <Layers className="h-4 w-4" /> Make a custom test from these filters
+              </button>
+            )}
           </div>
           {(busy || error) && (
             <div
@@ -440,7 +510,7 @@ const AllQuestionsLoaded: React.FC<AllQuestionsViewProps & { index: PyqIndex }> 
             <Pager page={page} pages={pages} onPage={goPage} />
           </div>
           <QuestionList
-            questions={pageState.questions}
+            questions={pageQuestions}
             loading={pageState.loading || searching}
             error={pageState.error ?? (query && !idSearch ? searchState.error : null)}
             offset={page * view.pageSize}

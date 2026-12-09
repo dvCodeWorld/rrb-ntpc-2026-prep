@@ -7,11 +7,13 @@ import {
   PYQ_CATEGORIES,
   recentYears,
   shuffle,
+  smSectionOfMeta,
   startMinutes,
   type PyqIndex,
   type PyqMeta,
 } from './pyq';
 import { pickSm2026, pyqSmCandidates, SM2026_DURATION_SECONDS } from './sm2026Mock';
+import { SM2026_CATEGORIES, SM2026_SECTIONS } from '../data/sm2026Syllabus';
 
 /**
  * One filter model for the whole PYQ bank, used by the All Questions page and the Custom Test
@@ -26,7 +28,12 @@ export type CurrentAffairs = 'any' | 'only' | 'hideOutdated' | 'hideAll';
 export type ImageFilter = 'any' | 'with' | 'without';
 export type MyStatus = 'any' | 'unseen' | 'seen' | 'wrong' | 'everWrong' | 'correct' | 'skipped' | 'recent';
 
+/** Which exam's questions: the NTPC previous-year bank, or the Station Master CEN 08/2026 syllabus pool. */
+export type ExamScope = 'ntpc' | 'sm';
+
 export interface QFilter {
+  /** 'sm' = Station Master 2026: sections/topics below are the SM ones (see src/data/sm2026Syllabus.ts) */
+  exam: ExamScope;
   years: number[]; // empty = all years
   yearMatch: YearMatch;
   sittings: number[]; // specific exam shifts (index into PyqIndex.sittings); empty = all
@@ -50,6 +57,7 @@ export interface QFilter {
 }
 
 export const DEFAULT_QFILTER: QFilter = {
+  exam: 'ntpc',
   years: [],
   yearMatch: 'any',
   sittings: [],
@@ -82,6 +90,11 @@ export const SHORT_CAT: Record<string, string> = {
   'General Awareness': 'GA',
   Mathematics: 'Maths',
   'General Intelligence & Reasoning': 'Reasoning',
+  // Station Master CEN 08/2026 sections
+  'Basic Science & Mathematics': 'Science & Maths',
+  'Data Analysis & Interpretation': 'Data Analysis',
+  'Logical Capability': 'Logical',
+  'Mental Reasoning': 'Mental Reasoning',
 };
 
 // ------------------------------------------------------------------ sanitising stored filters
@@ -98,7 +111,9 @@ const strList = (v: unknown): string[] =>
 export function sanitizeFilter(raw: unknown): QFilter {
   if (!raw || typeof raw !== 'object') return { ...DEFAULT_QFILTER };
   const r = raw as Record<string, unknown>;
+  const exam = oneOf(r.exam, ['ntpc', 'sm'] as const, 'ntpc');
   return {
+    exam,
     years: numList(r.years),
     yearMatch: oneOf(r.yearMatch, ['any', 'every', 'first'] as const, 'any'),
     sittings: numList(r.sittings),
@@ -106,7 +121,7 @@ export function sanitizeFilter(raw: unknown): QFilter {
     level: oneOf(r.level, ['any', 'Graduate', 'Undergraduate'] as const, 'any'),
     cens: strList(r.cens),
     categories: strList(r.categories).filter((c): c is ExamCategory =>
-      (PYQ_CATEGORIES as string[]).includes(c),
+      ((exam === 'sm' ? SM2026_CATEGORIES : PYQ_CATEGORIES) as string[]).includes(c),
     ),
     topics: strList(r.topics),
     // (the old `lang` key is ignored on purpose: it used to follow the display language and hid half the bank)
@@ -129,7 +144,7 @@ export function sanitizeFilter(raw: unknown): QFilter {
 /** Drop values the loaded bank does not have (e.g. after a data rebuild). */
 export function fitFilterToIndex(f: QFilter, index: PyqIndex): QFilter {
   const years = new Set(index.years);
-  const topics = new Set([...index.topics, UNTAGGED]);
+  const topics = new Set(f.exam === 'sm' ? index.smTopics : [...index.topics, UNTAGGED]);
   const cens = new Set(index.sittings.map((s) => s.cen).filter(Boolean));
   return {
     ...f,
@@ -235,6 +250,16 @@ export function runFilter(index: PyqIndex, f: QFilter, ctx: UserCtx, withFacets 
   const cens = new Set(f.cens);
   const cats = new Set<string>(f.categories);
   const topics = new Set(f.topics);
+  const sm = f.exam === 'sm';
+  // Station Master scope reads its own pool (SM-tagged PYQs + hand-checked questions)
+  const source = sm ? index.smPool : index.metas;
+  // hand-checked questions were never asked in an exam shift, so they fail every active shift filter
+  const localFail =
+    (years.size ? S_YEAR : 0) |
+    (shifts.size ? S_SHIFT : 0) |
+    (f.stage !== 'any' ? S_STAGE : 0) |
+    (f.level !== 'any' ? S_LEVEL : 0) |
+    (cens.size ? S_CEN : 0);
 
   // which exam-shift checks each sitting fails
   const sFail = index.sittings.map((s) => {
@@ -274,11 +299,13 @@ export function runFilter(index: PyqIndex, f: QFilter, ctx: UserCtx, withFacets 
   const pool: PyqMeta[] = [];
   let hiddenRecent = 0;
 
-  for (const m of index.metas) {
+  for (const m of source) {
     let q = 0;
-    if (cats.size && !cats.has(m.category)) q |= B_CAT;
+    const category: string = sm ? (smSectionOfMeta(m) ?? m.category) : m.category;
+    const topic = sm ? (m.smTopic ?? UNTAGGED) : (m.topic ?? UNTAGGED);
+    if (cats.size && !cats.has(category)) q |= B_CAT;
     if (f.paperLang !== 'any' && m.lang !== f.paperLang) q |= B_LANG;
-    if (topics.size && !topics.has(m.topic ?? UNTAGGED)) q |= B_TOPIC;
+    if (topics.size && !topics.has(topic)) q |= B_TOPIC;
     if (!repeatOk(m.repeat, f.repeat)) q |= B_REPEAT;
     if (!caOk(m, f.currentAffairs)) q |= B_CA;
     if ((f.images === 'with' && !m.hasImage) || (f.images === 'without' && m.hasImage)) q |= B_IMG;
@@ -294,8 +321,7 @@ export function runFilter(index: PyqIndex, f: QFilter, ctx: UserCtx, withFacets 
     let okNoStage = false;
     let okNoLevel = false;
     let okNoCen = false;
-    for (const s of m.sittings) {
-      const fl = sFail[s];
+    for (const fl of m.sittings.length ? m.sittings.map((s) => sFail[s]) : [localFail]) {
       if (fl === 0) okAll = true;
       if ((fl & ~S_YEAR) === 0) okNoYear = true;
       if ((fl & ~S_STAGE) === 0) okNoStage = true;
@@ -350,7 +376,7 @@ export function runFilter(index: PyqIndex, f: QFilter, ctx: UserCtx, withFacets 
     const without = (bit: number) => (q & ~bit) === 0;
     if (without(B_CAT)) {
       facets.base.categories += 1;
-      bump(facets.categories, m.category);
+      bump(facets.categories, category);
     }
     if (without(B_LANG)) {
       facets.base.lang += 1;
@@ -358,7 +384,7 @@ export function runFilter(index: PyqIndex, f: QFilter, ctx: UserCtx, withFacets 
     }
     if (without(B_TOPIC)) {
       facets.base.topics += 1;
-      bump(facets.topics, m.topic ?? UNTAGGED);
+      bump(facets.topics, topic);
     }
     if (without(B_REPEAT)) {
       facets.base.repeat += 1;
@@ -446,6 +472,12 @@ export function shortSitting(index: PyqIndex, i: number): string {
 
 export function activeFilters(f: QFilter, index: PyqIndex): ActiveFilter[] {
   const out: ActiveFilter[] = [];
+  if (f.exam === 'sm')
+    out.push({
+      key: 'exam',
+      label: 'Station Master 2026',
+      clear: (x) => ({ ...x, exam: 'ntpc', categories: [], topics: [] }),
+    });
   if (f.years.length) {
     const ys = f.years.slice().sort();
     const mode = f.yearMatch === 'every' ? ' (all of them)' : f.yearMatch === 'first' ? ' (new that year)' : '';
@@ -492,7 +524,7 @@ export function activeFilters(f: QFilter, index: PyqIndex): ActiveFilter[] {
 
 /** Short test title from the filter, e.g. "PYQ · 2026 · CBT-1 · GA" */
 export function filterTitle(f: QFilter): string {
-  const parts = ['PYQ'];
+  const parts = [f.exam === 'sm' ? 'Station Master 2026' : 'PYQ'];
   if (f.years.length) parts.push(f.years.slice().sort().join(', '));
   if (f.stage !== 'any') parts.push(f.stage);
   if (f.level !== 'any') parts.push(f.level === 'Undergraduate' ? 'UG' : 'Graduate');
@@ -545,7 +577,9 @@ function sortKeys(index: PyqIndex): SortKeys {
 
 const TOPIC_ORDER = new Map<string, number>();
 
-export function sortPool(index: PyqIndex, pool: PyqMeta[], sort: SortKey): PyqMeta[] {
+const SM_TOPIC_ORDER = new Map<string, number>();
+
+export function sortPool(index: PyqIndex, pool: PyqMeta[], sort: SortKey, exam: ExamScope = 'ntpc'): PyqMeta[] {
   const k = sortKeys(index);
   const arr = [...pool];
   const newest = (a: PyqMeta, b: PyqMeta) => (k.last.get(b.id) ?? '').localeCompare(k.last.get(a.id) ?? '');
@@ -557,6 +591,19 @@ export function sortPool(index: PyqIndex, pool: PyqMeta[], sort: SortKey): PyqMe
     return arr.sort(
       (a, b) => newest(a, b) || (k.paperPos.get(a.id) ?? 0) - (k.paperPos.get(b.id) ?? 0),
     );
+  if (exam === 'sm') {
+    // official section order, then syllabus topic order; hand-checked questions before previous-year ones
+    if (SM_TOPIC_ORDER.size === 0)
+      SM2026_SECTIONS.flatMap((sec) => sec.groups.flatMap((g) => g.topics)).forEach((t, i) => SM_TOPIC_ORDER.set(t, i));
+    const secOf = (m: PyqMeta) => SM2026_CATEGORIES.indexOf((smSectionOfMeta(m) ?? SM2026_CATEGORIES[0]));
+    return arr.sort(
+      (a, b) =>
+        secOf(a) - secOf(b) ||
+        (SM_TOPIC_ORDER.get(a.smTopic ?? '') ?? 999) - (SM_TOPIC_ORDER.get(b.smTopic ?? '') ?? 999) ||
+        Number(Boolean(b.local)) - Number(Boolean(a.local)) ||
+        newest(a, b),
+    );
+  }
   if (TOPIC_ORDER.size === 0) index.topics.forEach((t, i) => TOPIC_ORDER.set(t, i));
   return arr.sort(
     (a, b) =>
@@ -613,7 +660,7 @@ export function sanitizePlan(raw: unknown): TestPlan {
   for (const c of PYQ_CATEGORIES) sc[c] = clampInt(rawSc[c], 0, MAX_TEST_QUESTIONS, DEFAULT_PLAN.sectionCounts[c]);
   return {
     name: typeof r.name === 'string' ? r.name.slice(0, 80) : '',
-    filter: sanitizeFilter(r.filter),
+    filter: { ...sanitizeFilter(r.filter), exam: 'ntpc' },
     count: clampInt(r.count, 1, MAX_TEST_QUESTIONS, 100),
     mix: oneOf(r.mix, ['cbt1', 'cbt2', 'equal', 'random', 'custom', 'sm2026'] as const, 'cbt1'),
     sectionCounts: sc,

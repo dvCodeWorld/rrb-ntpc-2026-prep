@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 import type { ExamLanguage, ExamTag } from '../types/exam';
+import type { PwaState } from '../utils/pwa';
+import { InstallButton } from './InstallApp';
 
 export type ActiveTab =
   | 'dashboard'
@@ -32,6 +34,7 @@ interface NavbarProps {
   totalCount: number;
   language: ExamLanguage;
   onChangeLanguage: (lang: ExamLanguage) => void;
+  pwa: PwaState;
 }
 
 const NAV_ITEMS: Array<{
@@ -57,6 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   totalCount,
   language,
   onChangeLanguage,
+  pwa,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -89,6 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Language Switcher, Progress Pill & Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <InstallButton pwa={pwa} />
           <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-bold">
             {(
               [

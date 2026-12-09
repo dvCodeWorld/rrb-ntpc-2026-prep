@@ -6,6 +6,8 @@ import { HistoryView } from './components/HistoryView';
 import { MockBuilderView } from './components/MockBuilderView';
 import { type ActiveTab, Navbar } from './components/Navbar';
 import { LanguageContext } from './utils/language';
+import { UpdateToast } from './components/InstallApp';
+import { usePwa } from './utils/pwa';
 import { QuestionBankView } from './components/QuestionBankView';
 import { TestResultView } from './components/TestResultView';
 import type {
@@ -55,6 +57,7 @@ const PageLoading = () => (
 );
 
 export function App() {
+  const pwa = usePwa();
   const [store, setStore] = useState<ProgressStore>(() => loadProgressStore());
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [activeTest, setActiveTest] = useState<TestConfig | null>(null);
@@ -283,6 +286,7 @@ export function App() {
     <LanguageContext.Provider value={store.settings.language}>
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Navbar
+        pwa={pwa}
         activeTab={activeTab}
         onSelectTab={(tab) => {
           setViewingAttempt(null);
@@ -439,6 +443,7 @@ export function App() {
         <code>questions.json</code> + <code>localStorage</code> • Client-side PDF
         Scorecard Export
       </footer>
+      <UpdateToast pwa={pwa} />
     </div>
     </LanguageContext.Provider>
   );

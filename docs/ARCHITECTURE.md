@@ -121,3 +121,11 @@ The app is an installable Progressive Web App that works without internet after 
 - **Install:** `InstallButton` (navbar) uses the captured `beforeinstallprompt` on Chrome/Edge/Android and shows an "Add to Home Screen" how-to on iPhone/iPad Safari; it hides once the app runs standalone.
 - **Study offline:** `OfflineBankCard` (Dashboard) sends the list of question chunks to the worker (`CACHE_PYQ` message over a `MessageChannel`), which downloads `index.json`, `tags.json`, every `c/<chunk>.json` and `t/<chunk>.json` (~23 MB) with progress; the date is kept in `localStorage` (`rrb_offline_bank_v1`). Question images (`pyq/img`, ~59 MB) are not bulk-downloaded: they are cached when first viewed.
 - Dev server (`npm run dev`) never registers the worker; test it with `npm run build; npm run preview`.
+
+## All Questions: exam scope (RRB NTPC / Station Master 2026)
+The filter model (`QFilter` in `src/utils/questionFilter.ts`) has an `exam: 'ntpc' | 'sm'` field, switched by the **Exam** chips at the top of the All Questions filters (`QuestionFilters` prop `showExam`; the Custom Test builder always stays `ntpc`).
+- `ntpc` (default) reads `PyqIndex.metas`: the 49,489 previous-year questions, NTPC sections and 2026 NTPC topics, exactly as before.
+- `sm` reads `PyqIndex.smPool` (built in `buildIndex`): previous-year questions that carry a strict CEN 08/2026 topic (`PyqMeta.smTopic`, from `tags.json` v2) plus the hand-checked questions in `src/data/sm2026/` (`PyqMeta.local`, `chunk: -1`, bodies bundled and served by `loadPyqQuestions`). Sections are the four SM sections (`smSectionOfMeta`), topics the SM topics, counts come from the same facet engine.
+- Hand-checked questions were never asked in an exam shift: `runFilter` treats them as failing every *active* year / shift / stage / level / recruitment filter, so "2026 only" excludes them and "All years" keeps them.
+- The SM pool is deliberately **not** part of `index.metas`, so NTPC mocks, the Previous Papers tab and Custom Test can never pick a Station Master question.
+- On the page, SM scope sorts by section and topic by default, shows previous-year questions under their SM section/topic (`asSmQuestion`), swaps "Make a custom test" for "Take the full Station Master 2026 mock", and the Saved tab counts saved questions per exam with a "Show them" switch.

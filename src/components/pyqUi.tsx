@@ -19,6 +19,7 @@ import { availableAgainLabel, daysAgoLabel, type AttemptSummary } from '../utils
 import { loadPyqIndex, type PyqIndex } from '../utils/pyq';
 import { AskedInChips, ImageList, PassageBlock, SourceNotes } from './QuestionExtras';
 import { QuestionFigures, QuestionNote } from './DataFigure';
+import { isSmCategory } from '../data/sm2026Syllabus';
 import { BiText } from './LangText';
 import { langString, useLanguage } from '../utils/language';
 import { tricksFor, type Trick } from '../data/tricks';
@@ -257,10 +258,23 @@ export const PyqQuestionCard: React.FC<{
           <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
             {q.category}
           </span>
-          {q.source?.topic2026 && (
-            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-              {q.source.topic2026}
-            </span>
+          {isSmCategory(q.category) ? (
+            <>
+              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                {q.subCategory}
+              </span>
+              {!q.source && (
+                <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                  Hand-checked practice question
+                </span>
+              )}
+            </>
+          ) : (
+            q.source?.topic2026 && (
+              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                {q.source.topic2026}
+              </span>
+            )
           )}
         </div>
         <button

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChevronDown, X } from 'lucide-react';
 import type { ExamCategory } from '../types/exam';
 import { SYLLABUS } from '../data/syllabus';
+import { SM2026_CATEGORIES } from '../data/sm2026Syllabus';
 import { CURRENT_PATTERN_FROM, PYQ_CATEGORIES, recentYears, startMinutes, type PyqIndex } from '../utils/pyq';
 import { REPEAT_BLOCK_DAYS } from '../utils/attempts';
 import {
@@ -57,13 +58,16 @@ export const QuestionFilters: React.FC<{
   facets: Facets | null;
   /** show the "hide last 6 days" checkbox (the Custom Test page has its own) */
   showHideRecent?: boolean;
+  /** offer the RRB NTPC / Station Master 2026 switch (All Questions page) */
+  showExam?: boolean;
   /**
    * Only offer options that occur in this set of questions (e.g. the saved list): an option with no
    * question behind it is hidden unless it is already selected. Counts still follow `facets`.
    */
   limit?: { facets: Facets; shifts: Set<number> } | null;
-}> = ({ index, filter: f, onChange, facets, showHideRecent = true, limit = null }) => {
+}> = ({ index, filter: f, onChange, facets, showHideRecent = true, showExam = false, limit = null }) => {
   const set = (patch: Partial<QFilter>) => onChange({ ...f, ...patch });
+  const sm = f.exam === 'sm';
   const [shiftQuery, setShiftQuery] = useState('');
   const [shiftsOpen, setShiftsOpen] = useState(f.sittings.length > 0);
 
@@ -116,9 +120,10 @@ export const QuestionFilters: React.FC<{
   const cens = allCens.filter((cen) => offer(lf?.cens, cen, f.cens.includes(cen)));
 
   const topicGroups = useMemo(() => {
-    const available = new Set(index.topics);
+    const available = new Set(sm ? index.smTopics : index.topics);
+    const examCategories: ExamCategory[] = sm ? SM2026_CATEGORIES : PYQ_CATEGORIES;
     return SYLLABUS.filter(
-      (s) => PYQ_CATEGORIES.includes(s.category) && (f.categories.length === 0 || f.categories.includes(s.category)),
+      (s) => examCategories.includes(s.category) && (f.categories.length === 0 || f.categories.includes(s.category)),
     )
       .map((s) => ({
         category: s.category,
@@ -127,9 +132,12 @@ export const QuestionFilters: React.FC<{
         ),
       }))
       .filter((g) => g.topics.length > 0);
-  }, [index, f.categories, f.topics, limit]);
-  const sections = PYQ_CATEGORIES.filter((cat) => offer(lf?.categories, cat, f.categories.includes(cat)));
-  const showUntagged = offer(lf?.topics, UNTAGGED, f.topics.includes(UNTAGGED));
+  }, [index, sm, f.categories, f.topics, limit]);
+  const sections = (sm ? SM2026_CATEGORIES : PYQ_CATEGORIES).filter((cat) =>
+    offer(lf?.categories, cat, f.categories.includes(cat)),
+  );
+  // Station Master topics are strict: a question either has a CEN 08/2026 topic or is not in that pool
+  const showUntagged = !sm && offer(lf?.topics, UNTAGGED, f.topics.includes(UNTAGGED));
   // option lists for the smaller groups, trimmed to what the limited set has
   const stages = (['CBT-1', 'CBT-2'] as const).filter((s) => offer(lf?.stage, s, f.stage === s));
   const levels = (['Graduate', 'Undergraduate'] as const).filter((l) => offer(lf?.level, l, f.level === l));
@@ -150,6 +158,7 @@ export const QuestionFilters: React.FC<{
   const examActive =
     (f.years.length ? 1 : 0) + (f.stage !== 'any' ? 1 : 0) + (f.level !== 'any' ? 1 : 0) + (f.cens.length ? 1 : 0);
   const subjectActive = (f.categories.length ? 1 : 0) + (f.topics.length ? 1 : 0);
+  const smTotal = index.smPool.length;
   const typeActive =
     (f.paperLang !== 'any' ? 1 : 0) +
     (f.repeat !== 0 ? 1 : 0) +
@@ -172,6 +181,33 @@ export const QuestionFilters: React.FC<{
 
   return (
     <div>
+      {showExam && (
+        <Group title="Exam" active={sm ? 1 : 0}>
+          <div className="flex flex-wrap gap-1.5">
+            <Chip
+              active={!sm}
+              count={index.metas.length}
+              onClick={() => set({ exam: 'ntpc', categories: [], topics: [] })}
+            >
+              RRB NTPC (CBT-1 / CBT-2)
+            </Chip>
+            <Chip
+              active={sm}
+              count={smTotal}
+              onClick={() => set({ exam: 'sm', categories: [], topics: [] })}
+            >
+              Station Master 2026
+            </Chip>
+          </div>
+          {sm && (
+            <p className="text-[11px] leading-snug text-slate-500">
+              CEN 08/2026 syllabus only — Basic Science &amp; Maths, Data Analysis &amp; Interpretation, Logical Capability and
+              Mental Reasoning. Hand-checked practice questions plus previous-year questions whose topic is in that
+              syllabus (no General Awareness).
+            </p>
+          )}
+        </Group>
+      )}
       <Group title="Exam year & paper" active={examActive}>
         {ranges.length > 1 && (
         <div>
@@ -349,7 +385,7 @@ export const QuestionFilters: React.FC<{
         </div>
       </Group>
 
-      <Group title="Section & 2026 topic" active={subjectActive}>
+      <Group title={sm ? "Section & CEN 08/2026 topic" : "Section & 2026 topic"} active={subjectActive}>
         {worth(sections.length, f.categories.length > 0) && (
         <div>
           <FieldLabel>Section</FieldLabel>
@@ -382,10 +418,10 @@ export const QuestionFilters: React.FC<{
           </div>
         </div>
         )}
-        {index.topics.length > 0 && (topicGroups.length > 0 || showUntagged) && (
+        {(sm ? index.smTopics.length : index.topics.length) > 0 && (topicGroups.length > 0 || showUntagged) && (
           <div>
             <div className="flex items-center justify-between gap-2">
-              <FieldLabel>2026 syllabus topic (pick one or many)</FieldLabel>
+              <FieldLabel>{sm ? 'CEN 08/2026 syllabus topic (pick one or many)' : '2026 syllabus topic (pick one or many)'}</FieldLabel>
               {f.topics.length > 0 && (
                 <button
                   type="button"
@@ -427,7 +463,9 @@ export const QuestionFilters: React.FC<{
               )}
             </div>
             <p className="mt-1 text-[11px] text-slate-500">
-              Topics are matched by keywords, so a few questions may sit under a neighbouring topic.
+              {sm
+                ? 'Hand-checked questions are exact; previous-year questions are matched by keywords and only kept when the topic is clearly in the syllabus.'
+                : 'Topics are matched by keywords, so a few questions may sit under a neighbouring topic.'}
             </p>
           </div>
         )}

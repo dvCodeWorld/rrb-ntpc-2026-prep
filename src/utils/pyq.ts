@@ -1,4 +1,6 @@
 import type { ExamCategory, ExamTag, Question, TestConfig } from '../types/exam';
+import { SM2026_QUESTIONS } from '../data/sm2026/index';
+import { isSmCategory, smSectionOfTopic, type SmSectionName } from '../data/sm2026Syllabus';
 
 /**
  * Previous-Year-Question (PYQ) bank.
@@ -106,6 +108,8 @@ export interface PyqMeta {
   smTopic: string | null;
   /** GA question whose answer depends on when it was asked. */
   timeSensitive: boolean;
+  /** Hand-checked Station Master question (src/data/sm2026): not a previous-year question, no exam shifts. */
+  local?: boolean;
   sittings: number[];
   years: number[];
   stages: string[];
@@ -121,6 +125,43 @@ export interface PyqIndex {
   chunks: string[];
   /** 2026 sub-topics that have at least one tagged question, in syllabus order. */
   topics: string[];
+  /**
+   * Station Master CEN 08/2026 pool: previous-year questions with a strict SM topic, then the hand-checked
+   * Station Master questions. Kept apart from `metas` so NTPC mocks and the PYQ tab never see them.
+   */
+  smPool: PyqMeta[];
+  /** SM topics that have at least one question (PYQ or hand-checked). */
+  smTopics: string[];
+}
+
+/** Hand-checked Station Master questions by id (their bodies are bundled, not fetched). */
+const LOCAL_SM = new Map<string, Question>(SM2026_QUESTIONS.map((q) => [q.id, q]));
+
+/** Station Master section of a question row, or null when it is not in the CEN 08/2026 syllabus. */
+export function smSectionOfMeta(m: PyqMeta): SmSectionName | null {
+  return isSmCategory(m.category) ? m.category : smSectionOfTopic(m.smTopic);
+}
+
+function localSmMeta(q: Question): PyqMeta {
+  return {
+    id: q.id,
+    chunk: -1,
+    category: q.category,
+    lang: 'en',
+    repeat: 0,
+    hasImage: Boolean(q.figures?.length || q.images?.length),
+    ocr: false,
+    sectionInferred: false,
+    hasExplanation: true,
+    topic: null,
+    smTopic: q.subCategory,
+    timeSensitive: false,
+    local: true,
+    sittings: [],
+    years: [],
+    stages: [],
+    levels: [],
+  };
 }
 
 /**
@@ -246,6 +287,8 @@ function buildIndex(rawIn: PyqIndexRaw, tags: PyqTagsRaw | null): PyqIndex {
       levels: Array.from(new Set(sittings.map((s) => raw.sittings[s].lv).filter(Boolean))),
     };
   });
+  const smPool = [...metas.filter((m) => m.smTopic), ...SM2026_QUESTIONS.map(localSmMeta)];
+  const smTopicSet = new Set(smPool.map((m) => m.smTopic));
   return {
     sittings: raw.sittings,
     papers: raw.papers,
@@ -254,6 +297,8 @@ function buildIndex(rawIn: PyqIndexRaw, tags: PyqTagsRaw | null): PyqIndex {
     years: Array.from(yearSet).sort(),
     chunks: raw.chunks,
     topics: tagsOk ? tags.topics.filter((t) => metas.some((m) => m.topic === t)) : [],
+    smPool,
+    smTopics: Array.from(smTopicSet).filter((t): t is string => t !== null),
   };
 }
 
@@ -407,6 +452,11 @@ export async function loadPyqQuestions(
   const byChunk = new Map(maps);
   const out: Question[] = [];
   for (const id of ids) {
+    const bundled = LOCAL_SM.get(id);
+    if (bundled) {
+      out.push(bundled);
+      continue;
+    }
     const meta = index.byId.get(id);
     const data = meta ? byChunk.get(meta.chunk) : undefined;
     const body = data?.bodies.get(id);

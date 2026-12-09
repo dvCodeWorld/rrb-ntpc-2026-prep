@@ -18,6 +18,7 @@ import type { Question } from '../types/exam';
 import { availableAgainLabel, daysAgoLabel, type AttemptSummary } from '../utils/attempts';
 import { loadPyqIndex, type PyqIndex } from '../utils/pyq';
 import { AskedInChips, ImageList, PassageBlock, SourceNotes } from './QuestionExtras';
+import { QuestionFigures, QuestionNote } from './DataFigure';
 import { BiText } from './LangText';
 import { langString, useLanguage } from '../utils/language';
 import { tricksFor, type Trick } from '../data/tricks';
@@ -285,6 +286,8 @@ export const PyqQuestionCard: React.FC<{
 
       <div className="mt-3">
         <PassageBlock passage={q.passage} passageHi={q.passageHi} images={q.passageImages} />
+        <QuestionNote note={q.note} noteHi={q.noteHi} />
+        <QuestionFigures figures={q.figures} />
         <BiText
           en={q.question}
           hi={q.questionHi}

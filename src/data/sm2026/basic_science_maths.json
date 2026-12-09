@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "SM_BSM_001",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Units & Measurements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which of the following is NOT one of the seven base (fundamental) quantities of the SI system?",
+    "options": [
+      "Luminous intensity",
+      "Electric current",
+      "Force",
+      "Amount of substance"
+    ],
+    "correctAnswer": "Force",
+    "explanation": "The seven SI base quantities are length (m), mass (kg), time (s), electric current (A), temperature (K), amount of substance (mol) and luminous intensity (cd). Force is a derived quantity: its unit newton = kg·m/s².",
+    "questionHi": "निम्नलिखित में से कौन-सी SI पद्धति की सात मूल (मौलिक) राशियों में से एक नहीं है?",
+    "optionsHi": [
+      "ज्योति तीव्रता",
+      "विद्युत धारा",
+      "बल",
+      "पदार्थ की मात्रा"
+    ],
+    "correctAnswerHi": "बल",
+    "explanationHi": "SI की सात मूल राशियाँ हैं: लंबाई (m), द्रव्यमान (kg), समय (s), विद्युत धारा (A), ताप (K), पदार्थ की मात्रा (mol) और ज्योति तीव्रता (cd)। बल एक व्युत्पन्न राशि है: इसका मात्रक न्यूटन = kg·m/s² है।"
+  },
+  {
+    "id": "SM_BSM_002",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Units & Measurements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Electricity consumed at a railway station is billed in 'units'. One unit (1 kWh) of electrical energy is equal to:",
+    "options": [
+      "3.6 × 10⁵ J",
+      "3.6 × 10⁶ J",
+      "3.6 × 10³ J",
+      "1000 J"
+    ],
+    "correctAnswer": "3.6 × 10⁶ J",
+    "explanation": "1 kWh = 1000 W × 3600 s = 3,600,000 J = 3.6 × 10⁶ J.",
+    "questionHi": "रेलवे स्टेशन पर खपत हुई बिजली का बिल 'यूनिट' में बनता है। विद्युत ऊर्जा की एक यूनिट (1 kWh) बराबर होती है:",
+    "optionsHi": [
+      "3.6 × 10⁵ J",
+      "3.6 × 10⁶ J",
+      "3.6 × 10³ J",
+      "1000 J"
+    ],
+    "correctAnswerHi": "3.6 × 10⁶ J",
+    "explanationHi": "1 kWh = 1000 W × 3600 s = 3,600,000 J = 3.6 × 10⁶ J।"
+  },
+  {
+    "id": "SM_BSM_003",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Mass, Weight & Density",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A metal block of mass 540 g has a volume of 200 cm³. What is its density in SI units?",
+    "options": [
+      "2700 kg/m³",
+      "270 kg/m³",
+      "2.7 kg/m³",
+      "27000 kg/m³"
+    ],
+    "correctAnswer": "2700 kg/m³",
+    "explanation": "Density = mass/volume = 540 g ÷ 200 cm³ = 2.7 g/cm³. Since 1 g/cm³ = 1000 kg/m³, density = 2700 kg/m³ (about that of aluminium).",
+    "questionHi": "540 g द्रव्यमान वाले एक धातु के गुटके का आयतन 200 cm³ है। SI मात्रक में इसका घनत्व कितना है?",
+    "optionsHi": [
+      "2700 kg/m³",
+      "270 kg/m³",
+      "2.7 kg/m³",
+      "27000 kg/m³"
+    ],
+    "correctAnswerHi": "2700 kg/m³",
+    "explanationHi": "घनत्व = द्रव्यमान/आयतन = 540 g ÷ 200 cm³ = 2.7 g/cm³। चूँकि 1 g/cm³ = 1000 kg/m³, अतः घनत्व = 2700 kg/m³ (लगभग एल्युमिनियम के बराबर)।"
+  },
+  {
+    "id": "SM_BSM_004",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Mass, Weight & Density",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A loco pilot has a mass of 60 kg on Earth. If the acceleration due to gravity on the Moon is 1/6th of that on Earth (take g = 10 m/s² on Earth), his mass and weight on the Moon will be:",
+    "options": [
+      "10 kg and 100 N",
+      "60 kg and 600 N",
+      "10 kg and 600 N",
+      "60 kg and 100 N"
+    ],
+    "correctAnswer": "60 kg and 100 N",
+    "explanation": "Mass is the quantity of matter and does not change from place to place, so it stays 60 kg. Weight = mg = 60 × (10/6) = 100 N on the Moon (600 N on Earth).",
+    "questionHi": "एक लोको पायलट का पृथ्वी पर द्रव्यमान 60 kg है। यदि चंद्रमा पर गुरुत्वीय त्वरण पृथ्वी का 1/6 भाग हो (पृथ्वी पर g = 10 m/s² लें), तो चंद्रमा पर उसका द्रव्यमान और भार होगा:",
+    "optionsHi": [
+      "10 kg और 100 N",
+      "60 kg और 600 N",
+      "10 kg और 600 N",
+      "60 kg और 100 N"
+    ],
+    "correctAnswerHi": "60 kg और 100 N",
+    "explanationHi": "द्रव्यमान पदार्थ की मात्रा है और स्थान बदलने पर नहीं बदलता, अतः यह 60 kg ही रहेगा। चंद्रमा पर भार = mg = 60 × (10/6) = 100 N (पृथ्वी पर 600 N)।"
+  },
+  {
+    "id": "SM_BSM_005",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Work, Power & Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A porter pulls a luggage trolley 20 m along a platform with a force of 500 N applied through a rope inclined at 60° to the platform. The work done by the porter is:",
+    "options": [
+      "5000 J",
+      "10000 J",
+      "8660 J",
+      "2500 J"
+    ],
+    "correctAnswer": "5000 J",
+    "explanation": "W = F d cos θ = 500 × 20 × cos 60° = 500 × 20 × 0.5 = 5000 J. (Only the component of the force along the displacement does work.)",
+    "questionHi": "एक कुली प्लेटफॉर्म से 60° के कोण पर झुकी रस्सी द्वारा 500 N का बल लगाकर सामान की ट्रॉली को प्लेटफॉर्म पर 20 m खींचता है। कुली द्वारा किया गया कार्य है:",
+    "optionsHi": [
+      "5000 J",
+      "10000 J",
+      "8660 J",
+      "2500 J"
+    ],
+    "correctAnswerHi": "5000 J",
+    "explanationHi": "W = F d cos θ = 500 × 20 × cos 60° = 500 × 20 × 0.5 = 5000 J। (केवल विस्थापन की दिशा में बल का घटक ही कार्य करता है।)"
+  },
+  {
+    "id": "SM_BSM_006",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Work, Power & Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A pump at a station lifts 200 kg of water into an overhead tank 15 m high in 20 s. What is the power of the pump? (g = 10 m/s²)",
+    "options": [
+      "150 W",
+      "600 kW",
+      "1.5 kW",
+      "15 kW"
+    ],
+    "correctAnswer": "1.5 kW",
+    "explanation": "Work = mgh = 200 × 10 × 15 = 30,000 J. Power = W/t = 30,000/20 = 1500 W = 1.5 kW.",
+    "questionHi": "स्टेशन पर लगा एक पंप 200 kg पानी को 15 m ऊँची टंकी में 20 s में चढ़ाता है। पंप की शक्ति कितनी है? (g = 10 m/s²)",
+    "optionsHi": [
+      "150 W",
+      "600 kW",
+      "1.5 kW",
+      "15 kW"
+    ],
+    "correctAnswerHi": "1.5 kW",
+    "explanationHi": "कार्य = mgh = 200 × 10 × 15 = 30,000 J। शक्ति = W/t = 30,000/20 = 1500 W = 1.5 kW।"
+  },
+  {
+    "id": "SM_BSM_007",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Work, Power & Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A passenger holds a suitcase and walks along a level platform at constant speed. The work done by the passenger against gravity on the suitcase is:",
+    "options": [
+      "Positive",
+      "Negative",
+      "Maximum",
+      "Zero"
+    ],
+    "correctAnswer": "Zero",
+    "explanation": "The upward force that balances gravity is perpendicular to the horizontal displacement, so W = F d cos 90° = 0.",
+    "questionHi": "एक यात्री सूटकेस उठाकर समतल प्लेटफॉर्म पर एकसमान चाल से चलता है। गुरुत्व के विरुद्ध यात्री द्वारा सूटकेस पर किया गया कार्य है:",
+    "optionsHi": [
+      "धनात्मक",
+      "ऋणात्मक",
+      "अधिकतम",
+      "शून्य"
+    ],
+    "correctAnswerHi": "शून्य",
+    "explanationHi": "गुरुत्व को संतुलित करने वाला ऊपर की ओर का बल क्षैतिज विस्थापन के लंबवत है, अतः W = F d cos 90° = 0।"
+  },
+  {
+    "id": "SM_BSM_008",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Kinetic Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A rail inspection trolley of mass 400 kg is moving at 18 km/h. Its kinetic energy is:",
+    "options": [
+      "64800 J",
+      "5000 J",
+      "10000 J",
+      "3600 J"
+    ],
+    "correctAnswer": "5000 J",
+    "explanation": "v = 18 × 5/18 = 5 m/s. KE = ½mv² = ½ × 400 × 5² = 5000 J.",
+    "questionHi": "400 kg द्रव्यमान की एक रेल निरीक्षण ट्रॉली 18 km/h की चाल से चल रही है। इसकी गतिज ऊर्जा है:",
+    "optionsHi": [
+      "64800 J",
+      "5000 J",
+      "10000 J",
+      "3600 J"
+    ],
+    "correctAnswerHi": "5000 J",
+    "explanationHi": "v = 18 × 5/18 = 5 m/s। गतिज ऊर्जा = ½mv² = ½ × 400 × 5² = 5000 J।"
+  },
+  {
+    "id": "SM_BSM_009",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Kinetic Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "If the speed of a train is increased by 20%, its kinetic energy increases by:",
+    "options": [
+      "44%",
+      "40%",
+      "20%",
+      "120%"
+    ],
+    "correctAnswer": "44%",
+    "explanation": "KE ∝ v². New KE/old KE = (1.2)² = 1.44, so the kinetic energy increases by 44%.",
+    "questionHi": "यदि किसी ट्रेन की चाल 20% बढ़ा दी जाए, तो उसकी गतिज ऊर्जा में कितनी वृद्धि होगी?",
+    "optionsHi": [
+      "44%",
+      "40%",
+      "20%",
+      "120%"
+    ],
+    "correctAnswerHi": "44%",
+    "explanationHi": "KE ∝ v²। नई KE/पुरानी KE = (1.2)² = 1.44, अतः गतिज ऊर्जा 44% बढ़ जाती है।"
+  },
+  {
+    "id": "SM_BSM_010",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Friction",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Locomotives carry sand boxes, and on wet or oily track sand is sprinkled on the rails just ahead of the driving wheels. Why?",
+    "options": [
+      "To reduce friction so that the train can accelerate faster",
+      "To cool the wheels and rails",
+      "To increase friction between wheels and rails and prevent wheel slip",
+      "To reduce wear of the brake blocks"
+    ],
+    "correctAnswer": "To increase friction between wheels and rails and prevent wheel slip",
+    "explanation": "Water or oil lowers the friction (adhesion) between steel wheels and steel rails, so wheels can slip while starting or skid while braking. Sand roughens the contact surface and increases friction, improving grip.",
+    "questionHi": "लोकोमोटिव में रेत के बक्से (सैंड बॉक्स) होते हैं, और गीली या तैलीय पटरी पर चालक पहियों के ठीक आगे पटरी पर रेत छिड़की जाती है। क्यों?",
+    "optionsHi": [
+      "घर्षण कम करने के लिए ताकि ट्रेन तेज़ी से त्वरित हो सके",
+      "पहियों और पटरियों को ठंडा करने के लिए",
+      "पहियों और पटरियों के बीच घर्षण बढ़ाने और पहियों को फिसलने से रोकने के लिए",
+      "ब्रेक ब्लॉकों की घिसावट कम करने के लिए"
+    ],
+    "correctAnswerHi": "पहियों और पटरियों के बीच घर्षण बढ़ाने और पहियों को फिसलने से रोकने के लिए",
+    "explanationHi": "पानी या तेल स्टील के पहियों और स्टील की पटरियों के बीच घर्षण (आसंजन) कम कर देता है, जिससे चलते समय पहिये फिसल सकते हैं या ब्रेक लगाने पर घिसट सकते हैं। रेत संपर्क सतह को खुरदरा बनाकर घर्षण बढ़ाती है और पकड़ बेहतर करती है।"
+  },
+  {
+    "id": "SM_BSM_011",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Friction",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A parcel box of mass 50 kg is pushed along a horizontal platform at constant velocity. If the coefficient of kinetic friction between the box and the floor is 0.3, the horizontal force needed is: (g = 10 m/s²)",
+    "options": [
+      "500 N",
+      "15 N",
+      "166.7 N",
+      "150 N"
+    ],
+    "correctAnswer": "150 N",
+    "explanation": "At constant velocity, applied force = kinetic friction = μN = μmg = 0.3 × 50 × 10 = 150 N.",
+    "questionHi": "50 kg द्रव्यमान के एक पार्सल बॉक्स को क्षैतिज प्लेटफॉर्म पर एकसमान वेग से धकेला जाता है। यदि बॉक्स और फर्श के बीच गतिज घर्षण गुणांक 0.3 है, तो आवश्यक क्षैतिज बल है: (g = 10 m/s²)",
+    "optionsHi": [
+      "500 N",
+      "15 N",
+      "166.7 N",
+      "150 N"
+    ],
+    "correctAnswerHi": "150 N",
+    "explanationHi": "एकसमान वेग पर, लगाया गया बल = गतिज घर्षण बल = μN = μmg = 0.3 × 50 × 10 = 150 N।"
+  },
+  {
+    "id": "SM_BSM_012",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Speed, Velocity & Relative Velocity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Two trains, 150 m and 100 m long, run on parallel tracks in opposite directions at 54 km/h and 36 km/h. How long will they take to cross each other completely?",
+    "options": [
+      "50 s",
+      "10 s",
+      "6 s",
+      "4 s"
+    ],
+    "correctAnswer": "10 s",
+    "explanation": "Relative velocity (opposite directions) = 54 + 36 = 90 km/h = 90 × 5/18 = 25 m/s. Distance = 150 + 100 = 250 m. Time = 250/25 = 10 s.",
+    "questionHi": "150 m और 100 m लंबी दो ट्रेनें समानांतर पटरियों पर विपरीत दिशाओं में 54 km/h और 36 km/h की चाल से चल रही हैं। एक-दूसरे को पूरी तरह पार करने में उन्हें कितना समय लगेगा?",
+    "optionsHi": [
+      "50 s",
+      "10 s",
+      "6 s",
+      "4 s"
+    ],
+    "correctAnswerHi": "10 s",
+    "explanationHi": "सापेक्ष वेग (विपरीत दिशाएँ) = 54 + 36 = 90 km/h = 90 × 5/18 = 25 m/s। दूरी = 150 + 100 = 250 m। समय = 250/25 = 10 s।"
+  },
+  {
+    "id": "SM_BSM_013",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Speed, Velocity & Relative Velocity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A test train completes exactly one round of a circular track of circumference 2 km and returns to its starting point in 4 minutes. Its average velocity for the round is:",
+    "options": [
+      "8.33 m/s",
+      "16.7 m/s",
+      "4.17 m/s",
+      "0 m/s"
+    ],
+    "correctAnswer": "0 m/s",
+    "explanation": "Average velocity = total displacement/time. The train returns to its starting point, so displacement = 0 and average velocity = 0. (Its average speed = 2000 m ÷ 240 s ≈ 8.33 m/s.)",
+    "questionHi": "एक परीक्षण ट्रेन 2 km परिधि वाले वृत्ताकार ट्रैक का ठीक एक चक्कर 4 मिनट में पूरा करके अपने प्रारंभिक बिंदु पर लौट आती है। इस चक्कर के लिए उसका औसत वेग है:",
+    "optionsHi": [
+      "8.33 m/s",
+      "16.7 m/s",
+      "4.17 m/s",
+      "0 m/s"
+    ],
+    "correctAnswerHi": "0 m/s",
+    "explanationHi": "औसत वेग = कुल विस्थापन/समय। ट्रेन अपने प्रारंभिक बिंदु पर लौट आती है, अतः विस्थापन = 0 और औसत वेग = 0। (इसकी औसत चाल = 2000 m ÷ 240 s ≈ 8.33 m/s है।)"
+  },
+  {
+    "id": "SM_BSM_014",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Speed, Velocity & Relative Velocity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A passenger train moving at 60 km/h overtakes a 300 m long goods train moving at 42 km/h in the same direction on a parallel track. How long does a passenger sitting in the passenger train take to pass the full length of the goods train?",
+    "options": [
+      "60 s",
+      "10.6 s",
+      "16.7 s",
+      "25.7 s"
+    ],
+    "correctAnswer": "60 s",
+    "explanation": "Relative velocity (same direction) = 60 − 42 = 18 km/h = 18 × 5/18 = 5 m/s. The passenger is treated as a point, so distance = 300 m. Time = 300/5 = 60 s.",
+    "questionHi": "60 km/h की चाल से चल रही एक सवारी गाड़ी, समानांतर पटरी पर उसी दिशा में 42 km/h की चाल से चल रही 300 m लंबी मालगाड़ी से आगे निकलती है। सवारी गाड़ी में बैठे एक यात्री को मालगाड़ी की पूरी लंबाई पार करने में कितना समय लगेगा?",
+    "optionsHi": [
+      "60 s",
+      "10.6 s",
+      "16.7 s",
+      "25.7 s"
+    ],
+    "correctAnswerHi": "60 s",
+    "explanationHi": "सापेक्ष वेग (एक ही दिशा) = 60 − 42 = 18 km/h = 18 × 5/18 = 5 m/s। यात्री को एक बिंदु माना जाता है, अतः दूरी = 300 m। समय = 300/5 = 60 s।"
+  },
+  {
+    "id": "SM_BSM_015",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Heat & Temperature",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "How much heat is needed to raise the temperature of 2 kg of water from 20°C to 70°C? (Specific heat capacity of water = 4200 J/kg°C)",
+    "options": [
+      "210 kJ",
+      "420 kJ",
+      "42 kJ",
+      "588 kJ"
+    ],
+    "correctAnswer": "420 kJ",
+    "explanation": "Q = mcΔT = 2 × 4200 × (70 − 20) = 2 × 4200 × 50 = 420,000 J = 420 kJ.",
+    "questionHi": "2 kg पानी का तापमान 20°C से 70°C तक बढ़ाने के लिए कितनी ऊष्मा की आवश्यकता होगी? (पानी की विशिष्ट ऊष्मा धारिता = 4200 J/kg°C)",
+    "optionsHi": [
+      "210 kJ",
+      "420 kJ",
+      "42 kJ",
+      "588 kJ"
+    ],
+    "correctAnswerHi": "420 kJ",
+    "explanationHi": "Q = mcΔT = 2 × 4200 × (70 − 20) = 2 × 4200 × 50 = 420,000 J = 420 kJ।"
+  },
+  {
+    "id": "SM_BSM_016",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Heat & Temperature",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "On a hot summer afternoon the temperature of a rail is measured as 50°C. The same temperature on the Fahrenheit scale is:",
+    "options": [
+      "90°F",
+      "82°F",
+      "122°F",
+      "323°F"
+    ],
+    "correctAnswer": "122°F",
+    "explanation": "F = (9/5)C + 32 = (9/5) × 50 + 32 = 90 + 32 = 122°F.",
+    "questionHi": "गर्मी की एक दोपहर में पटरी का तापमान 50°C मापा गया। फ़ारेनहाइट पैमाने पर यही तापमान है:",
+    "optionsHi": [
+      "90°F",
+      "82°F",
+      "122°F",
+      "323°F"
+    ],
+    "correctAnswerHi": "122°F",
+    "explanationHi": "F = (9/5)C + 32 = (9/5) × 50 + 32 = 90 + 32 = 122°F।"
+  },
+  {
+    "id": "SM_BSM_017",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Heat & Temperature",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "On conventional track, small gaps are left between consecutive rail lengths at fish-plated joints; on modern long welded rails (LWR), Switch Expansion Joints (SEJs) are provided at the ends of the welded length instead. Both arrangements are provided mainly to:",
+    "options": [
+      "allow the rails to expand on heating in hot weather without buckling",
+      "reduce the weight of the track",
+      "drain rainwater from the track",
+      "reduce friction between the wheels and the rails"
+    ],
+    "correctAnswer": "allow the rails to expand on heating in hot weather without buckling",
+    "explanation": "Steel expands when heated (linear thermal expansion, ΔL = αLΔT). Fish-plate gaps (traditional method) and Switch Expansion Joints on long welded rails (current practice) give the rails room to expand and contract with temperature; otherwise the rails would push against each other and buckle in summer (sun kink).",
+    "questionHi": "परंपरागत पटरी पर फिश-प्लेट वाले जोड़ों पर लगातार दो रेल खंडों के बीच छोटा अंतराल छोड़ा जाता है; आधुनिक लंबी वेल्डेड रेल (LWR) में इसके स्थान पर वेल्डेड लंबाई के सिरों पर स्विच एक्सपैंशन जॉइंट (SEJ) लगाए जाते हैं। ये दोनों व्यवस्थाएँ मुख्य रूप से किसलिए की जाती हैं?",
+    "optionsHi": [
+      "गर्म मौसम में गर्म होने पर पटरियों को बिना मुड़े फैलने की जगह देना",
+      "पटरी का भार कम करना",
+      "पटरी से वर्षा का पानी निकालना",
+      "पहियों और पटरियों के बीच घर्षण कम करना"
+    ],
+    "correctAnswerHi": "गर्म मौसम में गर्म होने पर पटरियों को बिना मुड़े फैलने की जगह देना",
+    "explanationHi": "गर्म करने पर स्टील फैलता है (रैखिक तापीय प्रसार, ΔL = αLΔT)। फिश-प्लेट जोड़ों पर अंतराल (परंपरागत तरीका) और लंबी वेल्डेड रेल में स्विच एक्सपैंशन जॉइंट (वर्तमान व्यवस्था) पटरियों को ताप के साथ फैलने और सिकुड़ने की जगह देते हैं; अन्यथा गर्मियों में पटरियाँ एक-दूसरे पर दबाव डालकर मुड़ जातीं (बकलिंग)।"
+  },
+  {
+    "id": "SM_BSM_018",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Basic Electricity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A signal lamp draws a current of 0.5 A when connected to a 12 V supply. The resistance of its filament is:",
+    "options": [
+      "6 Ω",
+      "24 Ω",
+      "0.042 Ω",
+      "11.5 Ω"
+    ],
+    "correctAnswer": "24 Ω",
+    "explanation": "By Ohm's law, R = V/I = 12/0.5 = 24 Ω.",
+    "questionHi": "एक सिग्नल लैंप 12 V की आपूर्ति से जोड़ने पर 0.5 A धारा लेता है। इसके तंतु (फिलामेंट) का प्रतिरोध है:",
+    "optionsHi": [
+      "6 Ω",
+      "24 Ω",
+      "0.042 Ω",
+      "11.5 Ω"
+    ],
+    "correctAnswerHi": "24 Ω",
+    "explanationHi": "ओम के नियम से, R = V/I = 12/0.5 = 24 Ω।"
+  },
+  {
+    "id": "SM_BSM_019",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Basic Electricity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Three resistors of 2 Ω, 3 Ω and 6 Ω are connected in parallel. Their equivalent resistance is:",
+    "options": [
+      "11 Ω",
+      "3.67 Ω",
+      "1 Ω",
+      "0.09 Ω"
+    ],
+    "correctAnswer": "1 Ω",
+    "explanation": "1/R = 1/2 + 1/3 + 1/6 = (3 + 2 + 1)/6 = 1, so R = 1 Ω. (In series it would be 2 + 3 + 6 = 11 Ω.)",
+    "questionHi": "2 Ω, 3 Ω और 6 Ω के तीन प्रतिरोधक समांतर क्रम में जुड़े हैं। उनका तुल्य प्रतिरोध है:",
+    "optionsHi": [
+      "11 Ω",
+      "3.67 Ω",
+      "1 Ω",
+      "0.09 Ω"
+    ],
+    "correctAnswerHi": "1 Ω",
+    "explanationHi": "1/R = 1/2 + 1/3 + 1/6 = (3 + 2 + 1)/6 = 1, अतः R = 1 Ω। (श्रेणी क्रम में यह 2 + 3 + 6 = 11 Ω होता।)"
+  },
+  {
+    "id": "SM_BSM_020",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Basic Electricity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "An electric kettle in a station canteen is rated 1100 W, 220 V. The current it draws and the resistance of its heating element are:",
+    "options": [
+      "0.2 A, 44 Ω",
+      "5 A, 4.4 Ω",
+      "4 A, 55 Ω",
+      "5 A, 44 Ω"
+    ],
+    "correctAnswer": "5 A, 44 Ω",
+    "explanation": "P = VI ⇒ I = P/V = 1100/220 = 5 A. R = V/I = 220/5 = 44 Ω (or R = V²/P = 48400/1100 = 44 Ω).",
+    "questionHi": "स्टेशन की कैंटीन में एक इलेक्ट्रिक केतली पर 1100 W, 220 V अंकित है। इसके द्वारा ली गई धारा और इसके तापन अवयव का प्रतिरोध है:",
+    "optionsHi": [
+      "0.2 A, 44 Ω",
+      "5 A, 4.4 Ω",
+      "4 A, 55 Ω",
+      "5 A, 44 Ω"
+    ],
+    "correctAnswerHi": "5 A, 44 Ω",
+    "explanationHi": "P = VI ⇒ I = P/V = 1100/220 = 5 A। R = V/I = 220/5 = 44 Ω (या R = V²/P = 48400/1100 = 44 Ω)।"
+  },
+  {
+    "id": "SM_BSM_021",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Levers & Simple Machines",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A trackman uses a crowbar as a lever to raise a rail. The effort arm is 1.2 m and the load arm is 0.2 m. What minimum effort is needed to lift a load of 1800 N? (Neglect the weight of the crowbar.)",
+    "options": [
+      "300 N",
+      "1500 N",
+      "10800 N",
+      "360 N"
+    ],
+    "correctAnswer": "300 N",
+    "explanation": "Principle of lever: Effort × effort arm = Load × load arm. E × 1.2 = 1800 × 0.2 ⇒ E = 360/1.2 = 300 N. Mechanical advantage = 1.2/0.2 = 6.",
+    "questionHi": "एक ट्रैकमैन पटरी उठाने के लिए सब्बल (क्रोबार) का उत्तोलक के रूप में उपयोग करता है। प्रयास भुजा 1.2 m और भार भुजा 0.2 m है। 1800 N का भार उठाने के लिए न्यूनतम कितना प्रयास लगेगा? (सब्बल का भार नगण्य मानें।)",
+    "optionsHi": [
+      "300 N",
+      "1500 N",
+      "10800 N",
+      "360 N"
+    ],
+    "correctAnswerHi": "300 N",
+    "explanationHi": "उत्तोलक का सिद्धांत: प्रयास × प्रयास भुजा = भार × भार भुजा। E × 1.2 = 1800 × 0.2 ⇒ E = 360/1.2 = 300 N। यांत्रिक लाभ = 1.2/0.2 = 6।"
+  },
+  {
+    "id": "SM_BSM_022",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Levers & Simple Machines",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A wheelbarrow used by trackmen to carry ballast is a second-class lever. In a second-class lever:",
+    "options": [
+      "the fulcrum lies between the load and the effort",
+      "the load lies between the fulcrum and the effort",
+      "the effort lies between the fulcrum and the load",
+      "the load and the effort act at the same point"
+    ],
+    "correctAnswer": "the load lies between the fulcrum and the effort",
+    "explanation": "Second-class lever: load in the middle (wheel axle = fulcrum, load in the tray, effort at the handles). The effort arm is always longer than the load arm, so MA > 1. Class I has the fulcrum in the middle (see-saw, scissors); Class III has the effort in the middle (tongs, human forearm).",
+    "questionHi": "ट्रैकमैन द्वारा गिट्टी ढोने के लिए उपयोग किया जाने वाला ठेला (व्हीलबैरो) द्वितीय श्रेणी का उत्तोलक है। द्वितीय श्रेणी के उत्तोलक में:",
+    "optionsHi": [
+      "आलंब, भार और प्रयास के बीच होता है",
+      "भार, आलंब और प्रयास के बीच होता है",
+      "प्रयास, आलंब और भार के बीच होता है",
+      "भार और प्रयास एक ही बिंदु पर कार्य करते हैं"
+    ],
+    "correctAnswerHi": "भार, आलंब और प्रयास के बीच होता है",
+    "explanationHi": "द्वितीय श्रेणी का उत्तोलक: भार बीच में होता है (पहिये की धुरी = आलंब, ट्रे में भार, हत्थों पर प्रयास)। इसमें प्रयास भुजा सदैव भार भुजा से बड़ी होती है, अतः यांत्रिक लाभ > 1। प्रथम श्रेणी में आलंब बीच में होता है (सी-सॉ, कैंची); तृतीय श्रेणी में प्रयास बीच में होता है (चिमटा, मानव अग्रबाहु)।"
+  },
+  {
+    "id": "SM_BSM_023",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Arithmetic Progression",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the 25th term of the arithmetic progression 7, 11, 15, 19, ...?",
+    "options": [
+      "107",
+      "99",
+      "103",
+      "100"
+    ],
+    "correctAnswer": "103",
+    "explanation": "a = 7, d = 4. aₙ = a + (n − 1)d = 7 + 24 × 4 = 7 + 96 = 103.",
+    "questionHi": "समांतर श्रेढ़ी 7, 11, 15, 19, ... का 25वाँ पद क्या है?",
+    "optionsHi": [
+      "107",
+      "99",
+      "103",
+      "100"
+    ],
+    "correctAnswerHi": "103",
+    "explanationHi": "a = 7, d = 4। aₙ = a + (n − 1)d = 7 + 24 × 4 = 7 + 96 = 103।"
+  },
+  {
+    "id": "SM_BSM_024",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Arithmetic Progression",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Find the sum of the first 20 terms of the arithmetic progression 3, 8, 13, 18, ...",
+    "options": [
+      "1060",
+      "505",
+      "960",
+      "1010"
+    ],
+    "correctAnswer": "1010",
+    "explanation": "a = 3, d = 5, n = 20. Sₙ = n/2 [2a + (n − 1)d] = 10 × [6 + 19 × 5] = 10 × 101 = 1010.",
+    "questionHi": "समांतर श्रेढ़ी 3, 8, 13, 18, ... के प्रथम 20 पदों का योग ज्ञात कीजिए।",
+    "optionsHi": [
+      "1060",
+      "505",
+      "960",
+      "1010"
+    ],
+    "correctAnswerHi": "1010",
+    "explanationHi": "a = 3, d = 5, n = 20। Sₙ = n/2 [2a + (n − 1)d] = 10 × [6 + 19 × 5] = 10 × 101 = 1010।"
+  },
+  {
+    "id": "SM_BSM_025",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Arithmetic Progression",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "How many two-digit numbers are divisible by 7?",
+    "options": [
+      "13",
+      "14",
+      "12",
+      "15"
+    ],
+    "correctAnswer": "13",
+    "explanation": "They form the AP 14, 21, ..., 98 with d = 7. Using aₙ = a + (n − 1)d: 98 = 14 + (n − 1) × 7 ⇒ n − 1 = 12 ⇒ n = 13.",
+    "questionHi": "दो अंकों की कितनी संख्याएँ 7 से विभाज्य हैं?",
+    "optionsHi": [
+      "13",
+      "14",
+      "12",
+      "15"
+    ],
+    "correctAnswerHi": "13",
+    "explanationHi": "ये संख्याएँ समांतर श्रेढ़ी 14, 21, ..., 98 बनाती हैं, जिसमें d = 7। aₙ = a + (n − 1)d से: 98 = 14 + (n − 1) × 7 ⇒ n − 1 = 12 ⇒ n = 13।"
+  },
+  {
+    "id": "SM_BSM_026",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Probability & Statistics",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Two fair dice are thrown together. What is the probability that the sum of the numbers obtained is 8?",
+    "options": [
+      "1/6",
+      "5/36",
+      "1/9",
+      "7/36"
+    ],
+    "correctAnswer": "5/36",
+    "explanation": "Total outcomes = 6 × 6 = 36. Favourable: (2,6), (3,5), (4,4), (5,3), (6,2) = 5. P = 5/36.",
+    "questionHi": "दो निष्पक्ष पासे एक साथ फेंके जाते हैं। उन पर आई संख्याओं का योग 8 होने की प्रायिकता क्या है?",
+    "optionsHi": [
+      "1/6",
+      "5/36",
+      "1/9",
+      "7/36"
+    ],
+    "correctAnswerHi": "5/36",
+    "explanationHi": "कुल परिणाम = 6 × 6 = 36। अनुकूल परिणाम: (2,6), (3,5), (4,4), (5,3), (6,2) = 5। P = 5/36।"
+  },
+  {
+    "id": "SM_BSM_027",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Probability & Statistics",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A bag contains 5 red, 4 blue and 3 green balls. Two balls are drawn at random together. What is the probability that both are red?",
+    "options": [
+      "25/144",
+      "10/33",
+      "5/33",
+      "5/12"
+    ],
+    "correctAnswer": "5/33",
+    "explanation": "Total ways = ¹²C₂ = 66. Favourable ways = ⁵C₂ = 10. P = 10/66 = 5/33.",
+    "questionHi": "एक थैले में 5 लाल, 4 नीली और 3 हरी गेंदें हैं। यादृच्छिक रूप से एक साथ दो गेंदें निकाली जाती हैं। दोनों गेंदों के लाल होने की प्रायिकता क्या है?",
+    "optionsHi": [
+      "25/144",
+      "10/33",
+      "5/33",
+      "5/12"
+    ],
+    "correctAnswerHi": "5/33",
+    "explanationHi": "कुल तरीके = ¹²C₂ = 66। अनुकूल तरीके = ⁵C₂ = 10। P = 10/66 = 5/33।"
+  },
+  {
+    "id": "SM_BSM_028",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Probability & Statistics",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The number of trains arriving late at a station on 7 consecutive days was 4, 7, 3, 7, 5, 9, 7. The mean, median and mode of this data are respectively:",
+    "options": [
+      "7, 7, 6",
+      "6, 5, 7",
+      "6, 7, 9",
+      "6, 7, 7"
+    ],
+    "correctAnswer": "6, 7, 7",
+    "explanation": "Mean = (4 + 7 + 3 + 7 + 5 + 9 + 7)/7 = 42/7 = 6. In ascending order: 3, 4, 5, 7, 7, 7, 9, so median (4th value) = 7. Mode (most frequent value) = 7.",
+    "questionHi": "एक स्टेशन पर लगातार 7 दिनों में देर से पहुँचने वाली ट्रेनों की संख्या 4, 7, 3, 7, 5, 9, 7 थी। इन आँकड़ों का माध्य, माध्यिका और बहुलक क्रमशः हैं:",
+    "optionsHi": [
+      "7, 7, 6",
+      "6, 5, 7",
+      "6, 7, 9",
+      "6, 7, 7"
+    ],
+    "correctAnswerHi": "6, 7, 7",
+    "explanationHi": "माध्य = (4 + 7 + 3 + 7 + 5 + 9 + 7)/7 = 42/7 = 6। आरोही क्रम: 3, 4, 5, 7, 7, 7, 9, अतः माध्यिका (चौथा मान) = 7। बहुलक (सबसे अधिक बार आने वाला मान) = 7।"
+  },
+  {
+    "id": "SM_BSM_029",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Probability & Statistics",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The average speeds (in km/h) of six trains on a section are 62, 75, 58, 90, 81 and 70. The range and the median of these speeds are respectively:",
+    "options": [
+      "32, 72.5",
+      "28, 72.5",
+      "32, 70",
+      "32, 75"
+    ],
+    "correctAnswer": "32, 72.5",
+    "explanation": "Range = highest − lowest = 90 − 58 = 32. In ascending order: 58, 62, 70, 75, 81, 90; n is even, so median = (70 + 75)/2 = 72.5.",
+    "questionHi": "एक खंड पर छह ट्रेनों की औसत चाल (km/h में) 62, 75, 58, 90, 81 और 70 है। इन चालों का परिसर और माध्यिका क्रमशः हैं:",
+    "optionsHi": [
+      "32, 72.5",
+      "28, 72.5",
+      "32, 70",
+      "32, 75"
+    ],
+    "correctAnswerHi": "32, 72.5",
+    "explanationHi": "परिसर = अधिकतम − न्यूनतम = 90 − 58 = 32। आरोही क्रम: 58, 62, 70, 75, 81, 90; n सम है, अतः माध्यिका = (70 + 75)/2 = 72.5।"
+  },
+  {
+    "id": "SM_BSM_030",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Profit, Loss & Discounts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Successive discounts of 20% and 10% on the marked price are equivalent to a single discount of:",
+    "options": [
+      "30%",
+      "28%",
+      "27%",
+      "72%"
+    ],
+    "correctAnswer": "28%",
+    "explanation": "Equivalent discount = a + b − ab/100 = 20 + 10 − (20 × 10)/100 = 28%. (Check: 100 → 80 → 72, i.e. 28% off.)",
+    "questionHi": "अंकित मूल्य पर 20% और 10% की क्रमिक छूटें किस एकल छूट के बराबर हैं?",
+    "optionsHi": [
+      "30%",
+      "28%",
+      "27%",
+      "72%"
+    ],
+    "correctAnswerHi": "28%",
+    "explanationHi": "समतुल्य छूट = a + b − ab/100 = 20 + 10 − (20 × 10)/100 = 28%। (जाँच: 100 → 80 → 72, अर्थात 28% छूट।)"
+  },
+  {
+    "id": "SM_BSM_031",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Profit, Loss & Discounts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 15% on the marked price. His profit percentage is:",
+    "options": [
+      "25%",
+      "21%",
+      "19%",
+      "15%"
+    ],
+    "correctAnswer": "19%",
+    "explanation": "Let CP = ₹100. MP = ₹140. SP = 140 × 0.85 = ₹119. Profit = 119 − 100 = ₹19, i.e. 19%.",
+    "questionHi": "एक दुकानदार अपने सामान पर क्रय मूल्य से 40% अधिक मूल्य अंकित करता है और अंकित मूल्य पर 15% की छूट देता है। उसका लाभ प्रतिशत है:",
+    "optionsHi": [
+      "25%",
+      "21%",
+      "19%",
+      "15%"
+    ],
+    "correctAnswerHi": "19%",
+    "explanationHi": "माना क्रय मूल्य = ₹100। अंकित मूल्य = ₹140। विक्रय मूल्य = 140 × 0.85 = ₹119। लाभ = 119 − 100 = ₹19, अर्थात 19%।"
+  },
+  {
+    "id": "SM_BSM_032",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Profit, Loss & Discounts",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "After two successive discounts of 10% and 15%, an article is sold for ₹1,530. What is its marked price?",
+    "options": [
+      "₹1,912.50",
+      "₹1,800",
+      "₹2,040",
+      "₹2,000"
+    ],
+    "correctAnswer": "₹2,000",
+    "explanation": "SP = MP × 0.90 × 0.85 = 0.765 × MP. So MP = 1530/0.765 = ₹2,000.",
+    "questionHi": "10% और 15% की दो क्रमिक छूटों के बाद एक वस्तु ₹1,530 में बेची जाती है। उसका अंकित मूल्य क्या है?",
+    "optionsHi": [
+      "₹1,912.50",
+      "₹1,800",
+      "₹2,040",
+      "₹2,000"
+    ],
+    "correctAnswerHi": "₹2,000",
+    "explanationHi": "विक्रय मूल्य = अंकित मूल्य × 0.90 × 0.85 = 0.765 × अंकित मूल्य। अतः अंकित मूल्य = 1530/0.765 = ₹2,000।"
+  },
+  {
+    "id": "SM_BSM_033",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Units & Measurements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which of the following pairs of physical quantity and its SI unit is correctly matched?",
+    "options": [
+      "Pressure – pascal",
+      "Power – joule",
+      "Energy – watt",
+      "Force – kilogram"
+    ],
+    "correctAnswer": "Pressure – pascal",
+    "explanation": "Pressure is measured in pascal (1 Pa = 1 N/m²). Power is measured in watt, energy in joule and force in newton; kilogram is the unit of mass.",
+    "questionHi": "भौतिक राशि और उसके SI मात्रक का निम्नलिखित में से कौन-सा युग्म सही सुमेलित है?",
+    "optionsHi": [
+      "दाब – पास्कल",
+      "शक्ति – जूल",
+      "ऊर्जा – वाट",
+      "बल – किलोग्राम"
+    ],
+    "correctAnswerHi": "दाब – पास्कल",
+    "explanationHi": "दाब का मात्रक पास्कल है (1 Pa = 1 N/m²)। शक्ति का मात्रक वाट, ऊर्जा का जूल और बल का न्यूटन है; किलोग्राम द्रव्यमान का मात्रक है।"
+  },
+  {
+    "id": "SM_BSM_034",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Units & Measurements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A train is running at 160 km/h. Its speed expressed in m/s is approximately:",
+    "options": [
+      "576 m/s",
+      "44.4 m/s",
+      "2.67 m/s",
+      "4.44 m/s"
+    ],
+    "correctAnswer": "44.4 m/s",
+    "explanation": "1 km/h = 1000 m/3600 s = 5/18 m/s. So 160 km/h = 160 × 5/18 ≈ 44.4 m/s. (Multiplying by 18/5 instead gives the wrong value 576.)",
+    "questionHi": "एक ट्रेन 160 km/h की चाल से चल रही है। m/s में व्यक्त करने पर इसकी चाल लगभग है:",
+    "optionsHi": [
+      "576 m/s",
+      "44.4 m/s",
+      "2.67 m/s",
+      "4.44 m/s"
+    ],
+    "correctAnswerHi": "44.4 m/s",
+    "explanationHi": "1 km/h = 1000 m/3600 s = 5/18 m/s। अतः 160 km/h = 160 × 5/18 ≈ 44.4 m/s। (18/5 से गुणा करने पर गलत मान 576 आता है।)"
+  },
+  {
+    "id": "SM_BSM_035",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Units & Measurements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which of the following is a vector quantity?",
+    "options": [
+      "Speed",
+      "Mass",
+      "Displacement",
+      "Work"
+    ],
+    "correctAnswer": "Displacement",
+    "explanation": "A vector quantity has both magnitude and direction. Displacement (shortest distance in a given direction) is a vector; speed, mass and work have magnitude only, so they are scalars.",
+    "questionHi": "निम्नलिखित में से कौन-सी एक सदिश राशि है?",
+    "optionsHi": [
+      "चाल",
+      "द्रव्यमान",
+      "विस्थापन",
+      "कार्य"
+    ],
+    "correctAnswerHi": "विस्थापन",
+    "explanationHi": "सदिश राशि में परिमाण और दिशा दोनों होते हैं। विस्थापन (किसी निश्चित दिशा में न्यूनतम दूरी) सदिश है; चाल, द्रव्यमान और कार्य में केवल परिमाण होता है, अतः ये अदिश राशियाँ हैं।"
+  },
+  {
+    "id": "SM_BSM_036",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Mass, Weight & Density",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The weight of a body of fixed mass is maximum at which of the following places?",
+    "options": [
+      "At the equator",
+      "On top of a high mountain",
+      "At the centre of the Earth",
+      "At the poles"
+    ],
+    "correctAnswer": "At the poles",
+    "explanation": "Weight W = mg. The Earth is flattened at the poles, so the poles are closest to its centre and g is largest there. g is smaller at the equator and on mountain tops, and zero at the centre of the Earth.",
+    "questionHi": "निश्चित द्रव्यमान वाली किसी वस्तु का भार निम्नलिखित में से किस स्थान पर अधिकतम होता है?",
+    "optionsHi": [
+      "भूमध्य रेखा पर",
+      "किसी ऊँचे पर्वत की चोटी पर",
+      "पृथ्वी के केंद्र पर",
+      "ध्रुवों पर"
+    ],
+    "correctAnswerHi": "ध्रुवों पर",
+    "explanationHi": "भार W = mg। पृथ्वी ध्रुवों पर चपटी है, इसलिए ध्रुव पृथ्वी के केंद्र के सबसे निकट हैं और वहाँ g का मान सबसे अधिक होता है। भूमध्य रेखा और पर्वत की चोटी पर g कम होता है तथा पृथ्वी के केंद्र पर शून्य होता है।"
+  },
+  {
+    "id": "SM_BSM_037",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Mass, Weight & Density",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The fuel tank of a diesel locomotive holds 5000 litres of diesel. If the density of diesel is 850 kg/m³, the mass of the diesel in a full tank is:",
+    "options": [
+      "4250 kg",
+      "5882 kg",
+      "425 kg",
+      "42500 kg"
+    ],
+    "correctAnswer": "4250 kg",
+    "explanation": "1000 L = 1 m³, so 5000 L = 5 m³. Mass = density × volume = 850 × 5 = 4250 kg.",
+    "questionHi": "एक डीज़ल लोकोमोटिव की ईंधन टंकी में 5000 लीटर डीज़ल आता है। यदि डीज़ल का घनत्व 850 kg/m³ है, तो भरी हुई टंकी में डीज़ल का द्रव्यमान है:",
+    "optionsHi": [
+      "4250 kg",
+      "5882 kg",
+      "425 kg",
+      "42500 kg"
+    ],
+    "correctAnswerHi": "4250 kg",
+    "explanationHi": "1000 L = 1 m³, अतः 5000 L = 5 m³। द्रव्यमान = घनत्व × आयतन = 850 × 5 = 4250 kg।"
+  },
+  {
+    "id": "SM_BSM_038",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Mass, Weight & Density",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A piece of steel rail has a mass of 15.6 kg and a volume of 0.002 m³. Its relative density is: (density of water = 1000 kg/m³)",
+    "options": [
+      "7800",
+      "7.8",
+      "0.78",
+      "78"
+    ],
+    "correctAnswer": "7.8",
+    "explanation": "Density = m/V = 15.6/0.002 = 7800 kg/m³. Relative density = density of substance/density of water = 7800/1000 = 7.8 (a pure number with no unit).",
+    "questionHi": "स्टील की पटरी के एक टुकड़े का द्रव्यमान 15.6 kg और आयतन 0.002 m³ है। इसका आपेक्षिक घनत्व है: (पानी का घनत्व = 1000 kg/m³)",
+    "optionsHi": [
+      "7800",
+      "7.8",
+      "0.78",
+      "78"
+    ],
+    "correctAnswerHi": "7.8",
+    "explanationHi": "घनत्व = m/V = 15.6/0.002 = 7800 kg/m³। आपेक्षिक घनत्व = पदार्थ का घनत्व/पानी का घनत्व = 7800/1000 = 7.8 (यह मात्रकहीन संख्या है)।"
+  },
+  {
+    "id": "SM_BSM_039",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Work, Power & Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A signal lamp of mass 2 kg is lifted from the ground to the top of a 9 m high signal post. The gain in its potential energy is: (g = 10 m/s²)",
+    "options": [
+      "18 J",
+      "90 J",
+      "180 J",
+      "1800 J"
+    ],
+    "correctAnswer": "180 J",
+    "explanation": "Potential energy PE = mgh = 2 × 10 × 9 = 180 J.",
+    "questionHi": "2 kg द्रव्यमान के एक सिग्नल लैंप को ज़मीन से 9 m ऊँचे सिग्नल खंभे के शीर्ष तक उठाया जाता है। इसकी स्थितिज ऊर्जा में वृद्धि है: (g = 10 m/s²)",
+    "optionsHi": [
+      "18 J",
+      "90 J",
+      "180 J",
+      "1800 J"
+    ],
+    "correctAnswerHi": "180 J",
+    "explanationHi": "स्थितिज ऊर्जा PE = mgh = 2 × 10 × 9 = 180 J।"
+  },
+  {
+    "id": "SM_BSM_040",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Work, Power & Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The engine of a locomotive does 600 kJ of work in 1 minute. Its average power is:",
+    "options": [
+      "600 kW",
+      "36 MW",
+      "1 kW",
+      "10 kW"
+    ],
+    "correctAnswer": "10 kW",
+    "explanation": "P = W/t = 600,000 J ÷ 60 s = 10,000 W = 10 kW. (Time must be taken in seconds.)",
+    "questionHi": "एक लोकोमोटिव का इंजन 1 मिनट में 600 kJ कार्य करता है। इसकी औसत शक्ति है:",
+    "optionsHi": [
+      "600 kW",
+      "36 MW",
+      "1 kW",
+      "10 kW"
+    ],
+    "correctAnswerHi": "10 kW",
+    "explanationHi": "P = W/t = 600,000 J ÷ 60 s = 10,000 W = 10 kW। (समय को सेकंड में लेना आवश्यक है।)"
+  },
+  {
+    "id": "SM_BSM_041",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Kinetic Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In regenerative braking used in electric locomotives and EMUs, the kinetic energy of the moving train is mainly converted into:",
+    "options": [
+      "electrical energy fed back to the overhead supply",
+      "heat in the brake blocks",
+      "chemical energy stored in the fuel",
+      "potential energy of the train"
+    ],
+    "correctAnswer": "electrical energy fed back to the overhead supply",
+    "explanation": "In regenerative braking the traction motors work as generators: the kinetic energy of the train is converted into electrical energy and returned to the overhead line, so the train slows down and energy is saved. In friction braking the kinetic energy is lost as heat in the brake blocks.",
+    "questionHi": "विद्युत लोकोमोटिव और EMU में प्रयुक्त पुनर्योजी ब्रेकिंग (रीजनरेटिव ब्रेकिंग) में चलती ट्रेन की गतिज ऊर्जा मुख्य रूप से किसमें बदलती है?",
+    "optionsHi": [
+      "ओवरहेड आपूर्ति में वापस भेजी जाने वाली विद्युत ऊर्जा",
+      "ब्रेक ब्लॉकों में ऊष्मा",
+      "ईंधन में संचित रासायनिक ऊर्जा",
+      "ट्रेन की स्थितिज ऊर्जा"
+    ],
+    "correctAnswerHi": "ओवरहेड आपूर्ति में वापस भेजी जाने वाली विद्युत ऊर्जा",
+    "explanationHi": "पुनर्योजी ब्रेकिंग में कर्षण मोटरें जनित्र (जनरेटर) की तरह काम करती हैं: ट्रेन की गतिज ऊर्जा विद्युत ऊर्जा में बदलकर ओवरहेड लाइन में लौटा दी जाती है, जिससे ट्रेन धीमी होती है और ऊर्जा की बचत होती है। घर्षण ब्रेकिंग में गतिज ऊर्जा ब्रेक ब्लॉकों में ऊष्मा के रूप में नष्ट होती है।"
+  },
+  {
+    "id": "SM_BSM_042",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Kinetic Energy",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A wagon of mass 20,000 kg moving at 10 m/s is brought to rest by its brakes. The magnitude of the work done by the braking force is:",
+    "options": [
+      "2 MJ",
+      "1 MJ",
+      "100 kJ",
+      "200 kJ"
+    ],
+    "correctAnswer": "1 MJ",
+    "explanation": "By the work–energy theorem, work done by the brakes = loss of kinetic energy = ½mv² = ½ × 20,000 × 10² = 1,000,000 J = 1 MJ.",
+    "questionHi": "10 m/s से चल रहे 20,000 kg द्रव्यमान के एक वैगन को ब्रेक द्वारा रोका जाता है। ब्रेक बल द्वारा किए गए कार्य का परिमाण है:",
+    "optionsHi": [
+      "2 MJ",
+      "1 MJ",
+      "100 kJ",
+      "200 kJ"
+    ],
+    "correctAnswerHi": "1 MJ",
+    "explanationHi": "कार्य-ऊर्जा प्रमेय से, ब्रेक द्वारा किया गया कार्य = गतिज ऊर्जा में कमी = ½mv² = ½ × 20,000 × 10² = 1,000,000 J = 1 MJ।"
+  },
+  {
+    "id": "SM_BSM_043",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Friction",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "For the same pair of surfaces, which type of friction is the smallest? (This is why heavy loads are moved on wheels.)",
+    "options": [
+      "Static friction",
+      "Sliding (kinetic) friction",
+      "Rolling friction",
+      "Limiting friction"
+    ],
+    "correctAnswer": "Rolling friction",
+    "explanation": "For the same surfaces: limiting (maximum static) friction > sliding friction > rolling friction. Rolling friction is the least, so wheels, ball bearings and roller bearings make motion easier.",
+    "questionHi": "सतहों के एक ही युग्म के लिए किस प्रकार का घर्षण सबसे कम होता है? (इसी कारण भारी भार पहियों पर ढोया जाता है।)",
+    "optionsHi": [
+      "स्थैतिक घर्षण",
+      "सर्पी (गतिज) घर्षण",
+      "लोटनिक घर्षण",
+      "सीमांत घर्षण"
+    ],
+    "correctAnswerHi": "लोटनिक घर्षण",
+    "explanationHi": "समान सतहों के लिए: सीमांत (अधिकतम स्थैतिक) घर्षण > सर्पी घर्षण > लोटनिक घर्षण। लोटनिक घर्षण सबसे कम होता है, इसलिए पहिये, बॉल बेयरिंग और रोलर बेयरिंग गति को आसान बनाते हैं।"
+  },
+  {
+    "id": "SM_BSM_044",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Friction",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A crate of mass 20 kg rests on a horizontal platform. The coefficient of static friction between the crate and the floor is 0.5. If a horizontal push of 60 N is applied and the crate does not move, the friction force acting on it is: (g = 10 m/s²)",
+    "options": [
+      "100 N",
+      "40 N",
+      "0 N",
+      "60 N"
+    ],
+    "correctAnswer": "60 N",
+    "explanation": "Limiting friction = μₛmg = 0.5 × 20 × 10 = 100 N. The push (60 N) is less than this, so the crate stays at rest and static friction adjusts itself to balance the push: friction = 60 N.",
+    "questionHi": "20 kg द्रव्यमान का एक बक्सा क्षैतिज प्लेटफॉर्म पर रखा है। बक्से और फर्श के बीच स्थैतिक घर्षण गुणांक 0.5 है। यदि 60 N का क्षैतिज धक्का लगाने पर भी बक्सा नहीं खिसकता, तो उस पर कार्यरत घर्षण बल है: (g = 10 m/s²)",
+    "optionsHi": [
+      "100 N",
+      "40 N",
+      "0 N",
+      "60 N"
+    ],
+    "correctAnswerHi": "60 N",
+    "explanationHi": "सीमांत घर्षण = μₛmg = 0.5 × 20 × 10 = 100 N। धक्का (60 N) इससे कम है, इसलिए बक्सा स्थिर रहता है और स्थैतिक घर्षण स्वयं को धक्के के बराबर समायोजित कर लेता है: घर्षण = 60 N।"
+  },
+  {
+    "id": "SM_BSM_045",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Speed, Velocity & Relative Velocity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A train covers the first 60 km of a journey at 30 km/h and the next 60 km at 60 km/h. Its average speed for the whole journey is:",
+    "options": [
+      "40 km/h",
+      "45 km/h",
+      "42 km/h",
+      "50 km/h"
+    ],
+    "correctAnswer": "40 km/h",
+    "explanation": "Average speed = total distance/total time = (60 + 60)/(60/30 + 60/60) = 120/(2 + 1) = 40 km/h. (For equal distances, average speed = 2xy/(x + y) = 2 × 30 × 60/90 = 40 km/h, not the simple mean 45.)",
+    "questionHi": "एक ट्रेन यात्रा के पहले 60 km, 30 km/h की चाल से और अगले 60 km, 60 km/h की चाल से तय करती है। पूरी यात्रा के लिए इसकी औसत चाल है:",
+    "optionsHi": [
+      "40 km/h",
+      "45 km/h",
+      "42 km/h",
+      "50 km/h"
+    ],
+    "correctAnswerHi": "40 km/h",
+    "explanationHi": "औसत चाल = कुल दूरी/कुल समय = (60 + 60)/(60/30 + 60/60) = 120/(2 + 1) = 40 km/h। (समान दूरियों के लिए औसत चाल = 2xy/(x + y) = 2 × 30 × 60/90 = 40 km/h, साधारण माध्य 45 नहीं।)"
+  },
+  {
+    "id": "SM_BSM_046",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Speed, Velocity & Relative Velocity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A train moves at 20 m/s on a straight track. A passenger walks towards the front of the train at 1.5 m/s relative to the train. The velocity of the passenger relative to a person standing on the platform is:",
+    "options": [
+      "18.5 m/s",
+      "21.5 m/s",
+      "20 m/s",
+      "1.5 m/s"
+    ],
+    "correctAnswer": "21.5 m/s",
+    "explanation": "Velocities in the same direction add: velocity relative to ground = velocity of train + passenger's velocity relative to train = 20 + 1.5 = 21.5 m/s, in the direction of motion of the train.",
+    "questionHi": "एक ट्रेन सीधी पटरी पर 20 m/s से चल रही है। एक यात्री ट्रेन के सापेक्ष 1.5 m/s से ट्रेन के आगे की ओर चलता है। प्लेटफॉर्म पर खड़े व्यक्ति के सापेक्ष यात्री का वेग है:",
+    "optionsHi": [
+      "18.5 m/s",
+      "21.5 m/s",
+      "20 m/s",
+      "1.5 m/s"
+    ],
+    "correctAnswerHi": "21.5 m/s",
+    "explanationHi": "एक ही दिशा के वेग जुड़ते हैं: ज़मीन के सापेक्ष वेग = ट्रेन का वेग + ट्रेन के सापेक्ष यात्री का वेग = 20 + 1.5 = 21.5 m/s, ट्रेन की गति की दिशा में।"
+  },
+  {
+    "id": "SM_BSM_047",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Heat & Temperature",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "During the day, the temperature of a rail rises from 20°C to 55°C. The rise in temperature on the Kelvin scale is:",
+    "options": [
+      "308 K",
+      "63 K",
+      "35 K",
+      "328 K"
+    ],
+    "correctAnswer": "35 K",
+    "explanation": "T(K) = T(°C) + 273, so one kelvin is the same size as one degree Celsius. Rise = (55 + 273) − (20 + 273) = 328 − 293 = 35 K. (A temperature difference is the same in °C and K.)",
+    "questionHi": "दिन के समय एक पटरी का तापमान 20°C से बढ़कर 55°C हो जाता है। केल्विन पैमाने पर तापमान में वृद्धि है:",
+    "optionsHi": [
+      "308 K",
+      "63 K",
+      "35 K",
+      "328 K"
+    ],
+    "correctAnswerHi": "35 K",
+    "explanationHi": "T(K) = T(°C) + 273, अतः एक केल्विन का आकार एक डिग्री सेल्सियस के बराबर है। वृद्धि = (55 + 273) − (20 + 273) = 328 − 293 = 35 K। (तापांतर °C और K में समान होता है।)"
+  },
+  {
+    "id": "SM_BSM_048",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Heat & Temperature",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which of the following statements about heat and temperature is correct?",
+    "options": [
+      "Heat and temperature are the same physical quantity",
+      "Temperature is measured in joules and heat in kelvin",
+      "Heat always flows from a body containing more heat to one containing less heat",
+      "Heat is a form of energy measured in joules, while temperature measures the degree of hotness and its SI unit is the kelvin"
+    ],
+    "correctAnswer": "Heat is a form of energy measured in joules, while temperature measures the degree of hotness and its SI unit is the kelvin",
+    "explanation": "Heat is energy in transit (SI unit joule); temperature indicates how hot a body is (SI unit kelvin). Heat flows from a body at higher temperature to one at lower temperature, irrespective of which body contains more total heat energy.",
+    "questionHi": "ऊष्मा और ताप के संबंध में निम्नलिखित में से कौन-सा कथन सही है?",
+    "optionsHi": [
+      "ऊष्मा और ताप एक ही भौतिक राशि हैं",
+      "ताप जूल में और ऊष्मा केल्विन में मापी जाती है",
+      "ऊष्मा सदैव अधिक ऊष्मा वाली वस्तु से कम ऊष्मा वाली वस्तु की ओर बहती है",
+      "ऊष्मा ऊर्जा का एक रूप है जिसे जूल में मापा जाता है, जबकि ताप गर्माहट की मात्रा (कोटि) बताता है और इसका SI मात्रक केल्विन है"
+    ],
+    "correctAnswerHi": "ऊष्मा ऊर्जा का एक रूप है जिसे जूल में मापा जाता है, जबकि ताप गर्माहट की मात्रा (कोटि) बताता है और इसका SI मात्रक केल्विन है",
+    "explanationHi": "ऊष्मा स्थानांतरित होने वाली ऊर्जा है (SI मात्रक जूल); ताप बताता है कि वस्तु कितनी गर्म है (SI मात्रक केल्विन)। ऊष्मा सदैव उच्च ताप वाली वस्तु से निम्न ताप वाली वस्तु की ओर बहती है, चाहे किसी भी वस्तु में कुल ऊष्मा ऊर्जा अधिक हो।"
+  },
+  {
+    "id": "SM_BSM_049",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Basic Electricity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Resistors of 4 Ω and 8 Ω are connected in series across a 24 V battery. The current in the circuit is:",
+    "options": [
+      "2 A",
+      "6 A",
+      "9 A",
+      "3 A"
+    ],
+    "correctAnswer": "2 A",
+    "explanation": "In series, R = 4 + 8 = 12 Ω. By Ohm’s law, I = V/R = 24/12 = 2 A. (The same current flows through both resistors.)",
+    "questionHi": "4 Ω और 8 Ω के प्रतिरोधक 24 V की बैटरी से श्रेणी क्रम में जुड़े हैं। परिपथ में धारा है:",
+    "optionsHi": [
+      "2 A",
+      "6 A",
+      "9 A",
+      "3 A"
+    ],
+    "correctAnswerHi": "2 A",
+    "explanationHi": "श्रेणी क्रम में R = 4 + 8 = 12 Ω। ओम के नियम से I = V/R = 24/12 = 2 A। (दोनों प्रतिरोधकों में समान धारा बहती है।)"
+  },
+  {
+    "id": "SM_BSM_050",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Basic Electricity",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "To measure the current through a lamp and the potential difference across it, the ammeter and the voltmeter must be connected as:",
+    "options": [
+      "Ammeter in parallel, voltmeter in series",
+      "Ammeter in series, voltmeter in parallel",
+      "Both in series",
+      "Both in parallel"
+    ],
+    "correctAnswer": "Ammeter in series, voltmeter in parallel",
+    "explanation": "An ammeter has very low resistance and is connected in series so that the whole current passes through it. A voltmeter has very high resistance and is connected in parallel across the two points whose potential difference is to be measured.",
+    "questionHi": "किसी लैंप से बहने वाली धारा और उसके सिरों के बीच विभवांतर मापने के लिए एमीटर और वोल्टमीटर को किस प्रकार जोड़ा जाना चाहिए?",
+    "optionsHi": [
+      "एमीटर समांतर क्रम में, वोल्टमीटर श्रेणी क्रम में",
+      "एमीटर श्रेणी क्रम में, वोल्टमीटर समांतर क्रम में",
+      "दोनों श्रेणी क्रम में",
+      "दोनों समांतर क्रम में"
+    ],
+    "correctAnswerHi": "एमीटर श्रेणी क्रम में, वोल्टमीटर समांतर क्रम में",
+    "explanationHi": "एमीटर का प्रतिरोध बहुत कम होता है और उसे श्रेणी क्रम में जोड़ा जाता है ताकि पूरी धारा उसमें से गुज़रे। वोल्टमीटर का प्रतिरोध बहुत अधिक होता है और उसे उन दो बिंदुओं के बीच समांतर क्रम में जोड़ा जाता है जिनका विभवांतर मापना है।"
+  },
+  {
+    "id": "SM_BSM_051",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Levers & Simple Machines",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which of the following is an example of a third-class lever (effort between the fulcrum and the load)?",
+    "options": [
+      "A pair of scissors",
+      "A bottle opener",
+      "Fire tongs",
+      "A see-saw"
+    ],
+    "correctAnswer": "Fire tongs",
+    "explanation": "In fire tongs the fulcrum is at the hinged end, the load is held at the tips and the effort is applied in between, so they are a third-class lever (MA < 1). Scissors and a see-saw are first-class levers; a bottle opener is a second-class lever.",
+    "questionHi": "निम्नलिखित में से कौन तृतीय श्रेणी के उत्तोलक (प्रयास, आलंब और भार के बीच) का उदाहरण है?",
+    "optionsHi": [
+      "कैंची",
+      "बोतल खोलने का यंत्र (ओपनर)",
+      "चिमटा",
+      "सी-सॉ"
+    ],
+    "correctAnswerHi": "चिमटा",
+    "explanationHi": "चिमटे में आलंब जुड़े हुए सिरे पर होता है, भार सिरों (नोकों) पर पकड़ा जाता है और प्रयास बीच में लगाया जाता है, अतः यह तृतीय श्रेणी का उत्तोलक है (यांत्रिक लाभ < 1)। कैंची और सी-सॉ प्रथम श्रेणी के उत्तोलक हैं; बोतल ओपनर द्वितीय श्रेणी का उत्तोलक है।"
+  },
+  {
+    "id": "SM_BSM_052",
+    "type": "mcq",
+    "category": "Basic Science & Mathematics",
+    "subCategory": "Levers & Simple Machines",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A smooth ramp (inclined plane) 6 m long is used to push a parcel of weight 1200 N into a wagon whose floor is 1.5 m above the platform. Neglecting friction, the effort needed along the ramp is:",
+    "options": [
+      "4800 N",
+      "1200 N",
+      "200 N",
+      "300 N"
+    ],
+    "correctAnswer": "300 N",
+    "explanation": "For an ideal inclined plane, Effort × length = Load × height. E × 6 = 1200 × 1.5 ⇒ E = 1800/6 = 300 N. Mechanical advantage = length/height = 6/1.5 = 4.",
+    "questionHi": "6 m लंबे एक चिकने ढलान (आनत तल) का उपयोग करके 1200 N भार के पार्सल को ऐसे वैगन में धकेला जाता है जिसका फर्श प्लेटफॉर्म से 1.5 m ऊँचा है। घर्षण को नगण्य मानते हुए ढलान के अनुदिश आवश्यक प्रयास है:",
+    "optionsHi": [
+      "4800 N",
+      "1200 N",
+      "200 N",
+      "300 N"
+    ],
+    "correctAnswerHi": "300 N",
+    "explanationHi": "आदर्श आनत तल के लिए, प्रयास × लंबाई = भार × ऊँचाई। E × 6 = 1200 × 1.5 ⇒ E = 1800/6 = 300 N। यांत्रिक लाभ = लंबाई/ऊँचाई = 6/1.5 = 4।"
+  }
+]

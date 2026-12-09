@@ -71,6 +71,23 @@ Every entry in [`src/data/questions.json`](../src/data/questions.json) MUST conf
 
 ---
 
+## 2b. Station Master CEN 08/2026 questions (`src/data/sm2026/`)
+
+- One JSON array per area: `basic_science_maths.json` (`SM_BSM_###`), `di_part_a.json` / `di_part_b.json` (`SM_DI_###`), `logical_mental.json` (`SM_LC_###`, `SM_MR_###`). New files must be added to `src/data/sm2026/index.ts`.
+- `category` is one of the four SM sections and `subCategory` must be a topic listed for that section in `src/data/sm2026Syllabus.ts` — `scripts/check_sm2026.mjs` rejects anything else. `examTag` is `["Station Master"]`.
+- Data Analysis questions draw their charts from `figures` (`DataFigure` in `src/types/exam.ts`: table, bar, line, pie, scatter, normal, venn). Questions sharing a chart/passage get the same `group`, identical `figures`/`passage`, and stay consecutive; mocks keep a group together.
+- Reading Comprehension is English-only: put the English text in the Hindi fields too (the loader drops them so nothing shows twice), keep `explanationHi` in Hindi, and set `note`/`noteHi`.
+- Every numeric, clock, calendar and puzzle answer must be recomputed in the matching `scripts/sm2026/verify_*.cjs` (add the formula for each new id).
+- Never add a topic the notice does not list (no GA, Chemistry, Biology, SI/CI, directions…). If the notice changes, update `sm2026Syllabus.ts`, the SM rules in `scripts/tag_pyq_2026.mjs`, and re-run the tagger.
+
+```powershell
+node scripts/check_sm2026.mjs
+node scripts/sm2026/verify_bsm.cjs
+node scripts/sm2026/verify_di_a.cjs
+node scripts/sm2026/verify_di_b.cjs
+node scripts/sm2026/verify_lm.cjs
+```
+
 ## 3. Pre-Finish Verification Checklist
 
 Run in PowerShell from the project root after **every** edit:

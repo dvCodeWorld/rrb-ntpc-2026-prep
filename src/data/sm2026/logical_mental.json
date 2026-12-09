@@ -1,0 +1,1140 @@
+[
+  {
+    "id": "SM_LC_001",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Binary Logic",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "P, Q and R are three persons. Each of them is either a truth-teller (always speaks the truth) or a liar (always lies). P says, 'Q is a liar.' Q says, 'P and R are both liars.' R says, 'Q is a truth-teller.' Who among them is/are truth-teller(s)?",
+    "options": [
+      "Only Q",
+      "P and R",
+      "Only P",
+      "Only R"
+    ],
+    "correctAnswer": "Only P",
+    "explanation": "If Q were a truth-teller, R would be a liar; but R's statement 'Q is a truth-teller' would then be true — contradiction. So Q is a liar. P's statement 'Q is a liar' is true, so P is a truth-teller. R's statement is false, so R is a liar. Check: Q's claim 'P and R are both liars' is false (P is truthful) — consistent. Hence only P.",
+    "questionHi": "P, Q और R तीन व्यक्ति हैं। इनमें से प्रत्येक या तो सत्यवादी (सदैव सत्य बोलता है) है या झूठा (सदैव झूठ बोलता है)। P कहता है, 'Q झूठा है।' Q कहता है, 'P और R दोनों झूठे हैं।' R कहता है, 'Q सत्यवादी है।' इनमें से कौन सत्यवादी है/हैं?",
+    "optionsHi": [
+      "केवल Q",
+      "P और R",
+      "केवल P",
+      "केवल R"
+    ],
+    "correctAnswerHi": "केवल P",
+    "explanationHi": "यदि Q सत्यवादी हो, तो R झूठा होगा; पर तब R का कथन 'Q सत्यवादी है' सत्य हो जाएगा — विरोधाभास। अतः Q झूठा है। P का कथन 'Q झूठा है' सत्य है, इसलिए P सत्यवादी है। R का कथन असत्य है, अतः R झूठा है। जाँच: Q का कथन 'P और R दोनों झूठे हैं' असत्य है (P सत्यवादी है) — संगत। अतः केवल P।"
+  },
+  {
+    "id": "SM_LC_002",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Binary Logic",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Consider the statement: 'If the home signal is red, then the train stops.' Assuming the statement is true, which of the following must also be true?",
+    "options": [
+      "If the train stops, then the home signal is red.",
+      "If the home signal is not red, then the train does not stop.",
+      "The train stops only when the home signal is red.",
+      "If the train does not stop, then the home signal is not red."
+    ],
+    "correctAnswer": "If the train does not stop, then the home signal is not red.",
+    "explanation": "'If P then Q' is logically equivalent only to its contrapositive 'If not Q then not P': if the train does not stop, the signal is not red. Options 1 and 3 are the converse (the train may stop for other reasons) and option 2 is the inverse; neither must be true.",
+    "questionHi": "कथन पर विचार कीजिए: 'यदि होम सिग्नल लाल है, तो ट्रेन रुकती है।' कथन को सत्य मानते हुए, निम्नलिखित में से कौन-सा कथन भी अनिवार्य रूप से सत्य होगा?",
+    "optionsHi": [
+      "यदि ट्रेन रुकती है, तो होम सिग्नल लाल है।",
+      "यदि होम सिग्नल लाल नहीं है, तो ट्रेन नहीं रुकती।",
+      "ट्रेन केवल तभी रुकती है जब होम सिग्नल लाल हो।",
+      "यदि ट्रेन नहीं रुकती, तो होम सिग्नल लाल नहीं है।"
+    ],
+    "correctAnswerHi": "यदि ट्रेन नहीं रुकती, तो होम सिग्नल लाल नहीं है।",
+    "explanationHi": "'यदि P तो Q' केवल अपने प्रतिधनात्मक रूप (contrapositive) 'यदि Q नहीं तो P नहीं' के तुल्य होता है: यदि ट्रेन नहीं रुकती, तो सिग्नल लाल नहीं है। विकल्प 1 और 3 विलोम (converse) हैं (ट्रेन अन्य कारणों से भी रुक सकती है) तथा विकल्प 2 प्रतिलोम (inverse) है; ये अनिवार्यतः सत्य नहीं हैं।"
+  },
+  {
+    "id": "SM_LC_003",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Binary Logic",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "If A is TRUE, B is FALSE and C is TRUE, which of the following logical expressions is FALSE?",
+    "options": [
+      "A AND (NOT B)",
+      "(NOT A) OR C",
+      "(NOT (A AND C)) OR B",
+      "(A OR B) AND C"
+    ],
+    "correctAnswer": "(NOT (A AND C)) OR B",
+    "explanation": "A AND (NOT B) = T AND T = T; (NOT A) OR C = F OR T = T; A AND C = T, so NOT (A AND C) = F, and F OR B = F OR F = F; (A OR B) AND C = T AND T = T. Only the third expression is FALSE.",
+    "questionHi": "यदि A सत्य (TRUE) है, B असत्य (FALSE) है और C सत्य है, तो निम्नलिखित में से कौन-सा तार्किक व्यंजक असत्य है?",
+    "optionsHi": [
+      "A AND (NOT B)",
+      "(NOT A) OR C",
+      "(NOT (A AND C)) OR B",
+      "(A OR B) AND C"
+    ],
+    "correctAnswerHi": "(NOT (A AND C)) OR B",
+    "explanationHi": "A AND (NOT B) = T AND T = T; (NOT A) OR C = F OR T = T; A AND C = T, अतः NOT (A AND C) = F तथा F OR B = F OR F = F; (A OR B) AND C = T AND T = T। केवल तीसरा व्यंजक असत्य है।"
+  },
+  {
+    "id": "SM_LC_004",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Binary Logic",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In a yard, a row of five lamps displays a number in binary: a lamp that is ON stands for 1, a lamp that is OFF stands for 0, and the rightmost lamp is the units place. If the lamps read ON, OFF, ON, ON, OFF (from left to right), which decimal number is displayed?",
+    "options": [
+      "13",
+      "26",
+      "11",
+      "22"
+    ],
+    "correctAnswer": "22",
+    "explanation": "Pattern = 10110 (binary) = 1×16 + 0×8 + 1×4 + 1×2 + 0×1 = 22.",
+    "questionHi": "एक यार्ड में पाँच लैंपों की एक पंक्ति द्विआधारी (बाइनरी) रूप में एक संख्या दर्शाती है: जलता (ON) लैंप 1 को, बुझा (OFF) लैंप 0 को दर्शाता है तथा सबसे दाहिना लैंप इकाई का स्थान है। यदि लैंप (बाएँ से दाएँ) ON, OFF, ON, ON, OFF हैं, तो कौन-सी दशमलव संख्या प्रदर्शित हो रही है?",
+    "optionsHi": [
+      "13",
+      "26",
+      "11",
+      "22"
+    ],
+    "correctAnswerHi": "22",
+    "explanationHi": "पैटर्न = 10110 (बाइनरी) = 1×16 + 0×8 + 1×4 + 1×2 + 0×1 = 22।"
+  },
+  {
+    "id": "SM_LC_005",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Binary Logic",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Six indicator lamps on a platform board show the platform number in binary (ON = 1, OFF = 0; the rightmost lamp is the units place). Which pattern (from left to right) indicates platform 19?",
+    "options": [
+      "OFF ON OFF OFF ON ON",
+      "ON ON OFF OFF ON OFF",
+      "OFF ON OFF ON OFF ON",
+      "OFF OFF ON OFF ON ON"
+    ],
+    "correctAnswer": "OFF ON OFF OFF ON ON",
+    "explanation": "19 = 16 + 2 + 1 = 010011 in six binary places → OFF ON OFF OFF ON ON. (The other patterns show 50, 21 and 11.)",
+    "questionHi": "एक प्लेटफ़ॉर्म बोर्ड पर छह संकेतक लैंप प्लेटफ़ॉर्म संख्या को बाइनरी में दर्शाते हैं (ON = 1, OFF = 0; सबसे दाहिना लैंप इकाई का स्थान है)। कौन-सा पैटर्न (बाएँ से दाएँ) प्लेटफ़ॉर्म 19 को दर्शाता है?",
+    "optionsHi": [
+      "OFF ON OFF OFF ON ON",
+      "ON ON OFF OFF ON OFF",
+      "OFF ON OFF ON OFF ON",
+      "OFF OFF ON OFF ON ON"
+    ],
+    "correctAnswerHi": "OFF ON OFF OFF ON ON",
+    "explanationHi": "19 = 16 + 2 + 1 = छह बाइनरी स्थानों में 010011 → OFF ON OFF OFF ON ON। (अन्य पैटर्न 50, 21 और 11 दर्शाते हैं।)"
+  },
+  {
+    "id": "SM_LC_006",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Binary Logic",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Statement: 'Either the express arrives on time, or the connecting passenger train is held at the junction.' It is known that the connecting passenger train was NOT held. Which of the following must be true?",
+    "options": [
+      "The express arrived late.",
+      "The express arrived on time.",
+      "The passenger train left the junction late.",
+      "Nothing definite can be concluded."
+    ],
+    "correctAnswer": "The express arrived on time.",
+    "explanation": "'E or H' is true and H (train held) is false, so E must be true: the express arrived on time (disjunctive syllogism). Nothing is stated about when the passenger train left.",
+    "questionHi": "कथन: 'या तो एक्सप्रेस समय पर पहुँचती है, या कनेक्टिंग पैसेंजर ट्रेन को जंक्शन पर रोका जाता है।' ज्ञात है कि कनेक्टिंग पैसेंजर ट्रेन को नहीं रोका गया। निम्नलिखित में से क्या अनिवार्य रूप से सत्य है?",
+    "optionsHi": [
+      "एक्सप्रेस देर से पहुँची।",
+      "एक्सप्रेस समय पर पहुँची।",
+      "पैसेंजर ट्रेन जंक्शन से देर से छूटी।",
+      "कोई निश्चित निष्कर्ष नहीं निकाला जा सकता।"
+    ],
+    "correctAnswerHi": "एक्सप्रेस समय पर पहुँची।",
+    "explanationHi": "'E या H' सत्य है और H (ट्रेन रोकी गई) असत्य है, अतः E अनिवार्यतः सत्य है: एक्सप्रेस समय पर पहुँची (वियोजक न्याय)। पैसेंजर ट्रेन के छूटने के समय के बारे में कुछ नहीं कहा गया है।"
+  },
+  {
+    "id": "SM_LC_007",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Binary Logic",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "A, B and C are each either a truth-teller (always speaks the truth) or a liar (always lies). A says, 'Exactly one of us three is a truth-teller.' B says, 'A is lying.' C says, 'B and I are of the same type.' Who is/are the truth-teller(s)?",
+    "options": [
+      "Only B",
+      "A and C",
+      "Only C",
+      "B and C"
+    ],
+    "correctAnswer": "B and C",
+    "explanation": "C's statement: if C is truthful, B is of the same type, i.e. truthful; if C lies, B is of a different type from C, i.e. again truthful. So B is a truth-teller and A is lying. A's claim 'exactly one truth-teller' is false; with B truthful and A a liar, C must also be truthful (otherwise exactly one would be truthful). Check: B and C are both truthful — same type ✓. Hence B and C.",
+    "questionHi": "A, B और C में से प्रत्येक या तो सत्यवादी (सदैव सत्य बोलता है) है या झूठा (सदैव झूठ बोलता है)। A कहता है, 'हम तीनों में से ठीक एक सत्यवादी है।' B कहता है, 'A झूठ बोल रहा है।' C कहता है, 'B और मैं एक ही प्रकार के हैं।' कौन सत्यवादी है/हैं?",
+    "optionsHi": [
+      "केवल B",
+      "A और C",
+      "केवल C",
+      "B और C"
+    ],
+    "correctAnswerHi": "B और C",
+    "explanationHi": "C का कथन: यदि C सत्यवादी है, तो B उसी प्रकार का अर्थात् सत्यवादी है; यदि C झूठा है, तो B उससे भिन्न प्रकार का अर्थात् फिर भी सत्यवादी है। अतः B सत्यवादी है और A झूठ बोल रहा है। तब A का कथन 'ठीक एक सत्यवादी' असत्य है; B सत्यवादी और A झूठा है, इसलिए C को भी सत्यवादी होना चाहिए (अन्यथा ठीक एक ही सत्यवादी होता)। जाँच: B और C दोनों सत्यवादी — एक ही प्रकार ✓। अतः B और C।"
+  },
+  {
+    "id": "SM_LC_008",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Clocks & Calendars",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the angle between the hour hand and the minute hand of a clock at 7:20?",
+    "options": [
+      "90°",
+      "110°",
+      "100°",
+      "120°"
+    ],
+    "correctAnswer": "100°",
+    "explanation": "Angle = |30H − 5.5M| = |30 × 7 − 5.5 × 20| = |210 − 110| = 100°.",
+    "questionHi": "7:20 बजे घड़ी की घंटे की सुई और मिनट की सुई के बीच कितना कोण होगा?",
+    "optionsHi": [
+      "90°",
+      "110°",
+      "100°",
+      "120°"
+    ],
+    "correctAnswerHi": "100°",
+    "explanationHi": "कोण = |30H − 5.5M| = |30 × 7 − 5.5 × 20| = |210 − 110| = 100°।"
+  },
+  {
+    "id": "SM_LC_009",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Clocks & Calendars",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "At what time between 4 o'clock and 5 o'clock will the hour hand and the minute hand of a clock coincide?",
+    "options": [
+      "21 9/11 minutes past 4",
+      "20 minutes past 4",
+      "21 3/11 minutes past 4",
+      "22 6/11 minutes past 4"
+    ],
+    "correctAnswer": "21 9/11 minutes past 4",
+    "explanation": "At 4:00 the minute hand is 20 minute-spaces behind the hour hand. It gains 55 minute-spaces in 60 minutes, so time taken = 20 × 60/55 = 240/11 = 21 9/11 minutes. The hands coincide at 21 9/11 minutes past 4.",
+    "questionHi": "4 बजे और 5 बजे के बीच किस समय घड़ी की घंटे की सुई और मिनट की सुई एक-दूसरे के ऊपर (संपाती) होंगी?",
+    "optionsHi": [
+      "4 बजकर 21 9/11 मिनट",
+      "4 बजकर 20 मिनट",
+      "4 बजकर 21 3/11 मिनट",
+      "4 बजकर 22 6/11 मिनट"
+    ],
+    "correctAnswerHi": "4 बजकर 21 9/11 मिनट",
+    "explanationHi": "4:00 बजे मिनट की सुई घंटे की सुई से 20 मिनट-खाने पीछे होती है। वह 60 मिनट में 55 मिनट-खाने आगे निकलती है, अतः लगने वाला समय = 20 × 60/55 = 240/11 = 21 9/11 मिनट। सुइयाँ 4 बजकर 21 9/11 मिनट पर संपाती होंगी।"
+  },
+  {
+    "id": "SM_LC_010",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Clocks & Calendars",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "At what time between 2 o'clock and 3 o'clock will the hands of a clock point in exactly opposite directions?",
+    "options": [
+      "42 6/11 minutes past 2",
+      "43 5/11 minutes past 2",
+      "44 4/11 minutes past 2",
+      "43 7/11 minutes past 2"
+    ],
+    "correctAnswer": "43 7/11 minutes past 2",
+    "explanation": "Opposite means the angle is 180°. 5.5M − 30H = 180 → 5.5M = 180 + 60 = 240 → M = 480/11 = 43 7/11. So the time is 43 7/11 minutes past 2.",
+    "questionHi": "2 बजे और 3 बजे के बीच किस समय घड़ी की सुइयाँ ठीक विपरीत दिशाओं में होंगी?",
+    "optionsHi": [
+      "2 बजकर 42 6/11 मिनट",
+      "2 बजकर 43 5/11 मिनट",
+      "2 बजकर 44 4/11 मिनट",
+      "2 बजकर 43 7/11 मिनट"
+    ],
+    "correctAnswerHi": "2 बजकर 43 7/11 मिनट",
+    "explanationHi": "विपरीत दिशा अर्थात् कोण 180°। 5.5M − 30H = 180 → 5.5M = 180 + 60 = 240 → M = 480/11 = 43 7/11। अतः समय 2 बजकर 43 7/11 मिनट है।"
+  },
+  {
+    "id": "SM_LC_011",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Clocks & Calendars",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "India became a Republic on 26 January 1950. What day of the week was it?",
+    "options": [
+      "Monday",
+      "Thursday",
+      "Wednesday",
+      "Saturday"
+    ],
+    "correctAnswer": "Thursday",
+    "explanation": "Odd days in 1949 completed years: 1600 years → 0; next 300 years → 1; 49 years (12 leap + 37 ordinary) → 12 × 2 + 37 = 61 → 5. Total = 6. Add 26 days of January 1950 → 5. Total = 11 → 4 odd days. Counting 0 = Sunday, 4 = Thursday.",
+    "questionHi": "भारत 26 जनवरी 1950 को गणतंत्र बना। उस दिन सप्ताह का कौन-सा दिन था?",
+    "optionsHi": [
+      "सोमवार",
+      "गुरुवार",
+      "बुधवार",
+      "शनिवार"
+    ],
+    "correctAnswerHi": "गुरुवार",
+    "explanationHi": "1949 पूर्ण वर्षों में विषम दिन: 1600 वर्ष → 0; अगले 300 वर्ष → 1; 49 वर्ष (12 लीप + 37 साधारण) → 12 × 2 + 37 = 61 → 5; कुल = 6। जनवरी 1950 के 26 दिन → 5। कुल = 11 → 4 विषम दिन। 0 = रविवार मानने पर 4 = गुरुवार।"
+  },
+  {
+    "id": "SM_LC_012",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Clocks & Calendars",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "If 1 March 2025 was a Saturday, what day of the week will 1 March 2028 be?",
+    "options": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "correctAnswer": "Wednesday",
+    "explanation": "From 1 March 2025 to 1 March 2028 there are three one-year spans. Only the last span (March 2027 – March 2028) contains 29 February 2028, so odd days = 1 + 1 + 2 = 4. Saturday + 4 days = Wednesday.",
+    "questionHi": "यदि 1 मार्च 2025 को शनिवार था, तो 1 मार्च 2028 को सप्ताह का कौन-सा दिन होगा?",
+    "optionsHi": [
+      "मंगलवार",
+      "बुधवार",
+      "गुरुवार",
+      "शुक्रवार"
+    ],
+    "correctAnswerHi": "बुधवार",
+    "explanationHi": "1 मार्च 2025 से 1 मार्च 2028 तक तीन एक-वर्षीय अवधियाँ हैं। केवल अंतिम अवधि (मार्च 2027 – मार्च 2028) में 29 फ़रवरी 2028 आता है, अतः विषम दिन = 1 + 1 + 2 = 4। शनिवार + 4 दिन = बुधवार।"
+  },
+  {
+    "id": "SM_LC_013",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Clocks & Calendars",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In which year will the calendar of the year 2026 be repeated for the first time?",
+    "options": [
+      "2032",
+      "2036",
+      "2037",
+      "2042"
+    ],
+    "correctAnswer": "2037",
+    "explanation": "2026 is an ordinary year beginning on Thursday. Odd days: 2026(1), 2027(1), 2028(2), 2029(1), 2030(1), 2031(1) → total 7, so 2032 also begins on Thursday, but it is a leap year, so its calendar differs. Continuing: 2032(2), 2033(1), 2034(1), 2035(1), 2036(2) → total 14, so 2037 — an ordinary year — begins on Thursday and repeats the 2026 calendar.",
+    "questionHi": "वर्ष 2026 का कैलेंडर पहली बार किस वर्ष में दोहराया जाएगा?",
+    "optionsHi": [
+      "2032",
+      "2036",
+      "2037",
+      "2042"
+    ],
+    "correctAnswerHi": "2037",
+    "explanationHi": "2026 गुरुवार से शुरू होने वाला साधारण वर्ष है। विषम दिन: 2026(1), 2027(1), 2028(2), 2029(1), 2030(1), 2031(1) → कुल 7, अतः 2032 भी गुरुवार से शुरू होता है, परंतु वह लीप वर्ष है, इसलिए कैलेंडर भिन्न है। आगे: 2032(2), 2033(1), 2034(1), 2035(1), 2036(2) → कुल 14, अतः साधारण वर्ष 2037 गुरुवार से शुरू होकर 2026 का कैलेंडर दोहराता है।"
+  },
+  {
+    "id": "SM_LC_014",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Assumptions",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Statement: \"The Railway Board has decided to install CCTV cameras in all reserved coaches to improve passenger safety.\" Assumptions: I. CCTV cameras can help improve the safety of passengers. II. Passengers travelling in unreserved coaches face no safety risk. Which of the assumptions is/are implicit in the statement?",
+    "options": [
+      "Only assumption I is implicit",
+      "Only assumption II is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit"
+    ],
+    "correctAnswer": "Only assumption I is implicit",
+    "explanation": "The decision is taken to improve safety, so the Board must believe that CCTV cameras help — I is implicit. Starting with reserved coaches does not mean unreserved coaches face no risk (they may be covered later or protected otherwise) — II is not implicit.",
+    "questionHi": "कथन: \"रेलवे बोर्ड ने यात्रियों की सुरक्षा बढ़ाने के लिए सभी आरक्षित डिब्बों में CCTV कैमरे लगाने का निर्णय लिया है।\" पूर्वधारणाएँ: I. CCTV कैमरे यात्रियों की सुरक्षा बढ़ाने में सहायक हो सकते हैं। II. अनारक्षित डिब्बों में यात्रा करने वाले यात्रियों को कोई सुरक्षा जोखिम नहीं है। कथन में कौन-सी पूर्वधारणा/पूर्वधारणाएँ निहित है/हैं?",
+    "optionsHi": [
+      "केवल पूर्वधारणा I निहित है",
+      "केवल पूर्वधारणा II निहित है",
+      "I और II दोनों निहित हैं",
+      "न तो I और न ही II निहित है"
+    ],
+    "correctAnswerHi": "केवल पूर्वधारणा I निहित है",
+    "explanationHi": "निर्णय सुरक्षा बढ़ाने हेतु लिया गया है, अतः बोर्ड मानता है कि CCTV कैमरे सहायक हैं — I निहित है। आरक्षित डिब्बों से शुरुआत करने का अर्थ यह नहीं कि अनारक्षित डिब्बों में कोई जोखिम नहीं है (उन्हें बाद में या अन्य उपायों से सुरक्षित किया जा सकता है) — II निहित नहीं है।"
+  },
+  {
+    "id": "SM_LC_015",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Assumptions",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Statement: \"Notice at a station: 'Passengers are advised to reach the platform at least 20 minutes before departure, as security checks may take time.'\" Assumptions: I. Security checks may delay passengers in reaching the platform. II. Passengers generally read and follow notices displayed at the station. Which of the assumptions is/are implicit in the statement?",
+    "options": [
+      "Only assumption I is implicit",
+      "Only assumption II is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit"
+    ],
+    "correctAnswer": "Both I and II are implicit",
+    "explanation": "The reason given for arriving early is that checks may take time — I is implicit. A notice is displayed only if the authority expects passengers to read it and act on it — II is implicit.",
+    "questionHi": "कथन: \"एक स्टेशन पर सूचना: 'यात्रियों को सलाह दी जाती है कि वे प्रस्थान से कम से कम 20 मिनट पहले प्लेटफ़ॉर्म पर पहुँचें, क्योंकि सुरक्षा जाँच में समय लग सकता है।'\" पूर्वधारणाएँ: I. सुरक्षा जाँच के कारण यात्रियों को प्लेटफ़ॉर्म तक पहुँचने में देर हो सकती है। II. यात्री सामान्यतः स्टेशन पर प्रदर्शित सूचनाएँ पढ़ते हैं और उनका पालन करते हैं। कथन में कौन-सी पूर्वधारणा/पूर्वधारणाएँ निहित है/हैं?",
+    "optionsHi": [
+      "केवल पूर्वधारणा I निहित है",
+      "केवल पूर्वधारणा II निहित है",
+      "I और II दोनों निहित हैं",
+      "न तो I और न ही II निहित है"
+    ],
+    "correctAnswerHi": "I और II दोनों निहित हैं",
+    "explanationHi": "जल्दी पहुँचने का कारण यही बताया गया है कि जाँच में समय लग सकता है — I निहित है। सूचना तभी प्रदर्शित की जाती है जब यह अपेक्षा हो कि यात्री उसे पढ़कर उसका पालन करेंगे — II निहित है।"
+  },
+  {
+    "id": "SM_LC_016",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Assumptions",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Statement: \"Appeal by a zonal railway: 'Book your tickets only through authorised counters or the official app, and do not buy tickets from touts.'\" Assumptions: I. The official app is the only way to book railway tickets. II. Some passengers buy tickets from touts. Which of the assumptions is/are implicit in the statement?",
+    "options": [
+      "Only assumption I is implicit",
+      "Only assumption II is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit"
+    ],
+    "correctAnswer": "Only assumption II is implicit",
+    "explanation": "The appeal itself mentions authorised counters as well, so the app is not assumed to be the only way — I is not implicit. A warning against touts makes sense only if some passengers do buy from them — II is implicit.",
+    "questionHi": "कथन: \"एक क्षेत्रीय रेलवे की अपील: 'टिकट केवल अधिकृत काउंटरों या आधिकारिक ऐप से ही बुक करें, दलालों से टिकट न खरीदें।'\" पूर्वधारणाएँ: I. आधिकारिक ऐप ही रेल टिकट बुक करने का एकमात्र माध्यम है। II. कुछ यात्री दलालों से टिकट खरीदते हैं। कथन में कौन-सी पूर्वधारणा/पूर्वधारणाएँ निहित है/हैं?",
+    "optionsHi": [
+      "केवल पूर्वधारणा I निहित है",
+      "केवल पूर्वधारणा II निहित है",
+      "I और II दोनों निहित हैं",
+      "न तो I और न ही II निहित है"
+    ],
+    "correctAnswerHi": "केवल पूर्वधारणा II निहित है",
+    "explanationHi": "अपील में अधिकृत काउंटरों का भी उल्लेख है, अतः ऐप को एकमात्र माध्यम नहीं माना गया — I निहित नहीं है। दलालों के विरुद्ध चेतावनी तभी सार्थक है जब कुछ यात्री उनसे टिकट खरीदते हों — II निहित है।"
+  },
+  {
+    "id": "SM_LC_017",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Assumptions",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Statement: \"Rajesh told his colleague, 'Let us take the 6 a.m. Shatabdi so that we reach the meeting in time.'\" Assumptions: I. There is no other train to the city where the meeting is held. II. The colleague would prefer to travel by road. Which of the assumptions is/are implicit in the statement?",
+    "options": [
+      "Only assumption I is implicit",
+      "Only assumption II is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit"
+    ],
+    "correctAnswer": "Neither I nor II is implicit",
+    "explanation": "Rajesh assumes only that the 6 a.m. Shatabdi will get them there in time; he need not assume that no other train exists — I is not implicit. Nothing in the statement suggests that the colleague prefers road travel — II is not implicit.",
+    "questionHi": "कथन: \"राजेश ने अपने सहकर्मी से कहा, 'चलो सुबह 6 बजे की शताब्दी से चलते हैं ताकि हम समय पर बैठक में पहुँच जाएँ।'\" पूर्वधारणाएँ: I. बैठक वाले शहर के लिए कोई अन्य ट्रेन नहीं है। II. सहकर्मी सड़क मार्ग से यात्रा करना पसंद करेगा। कथन में कौन-सी पूर्वधारणा/पूर्वधारणाएँ निहित है/हैं?",
+    "optionsHi": [
+      "केवल पूर्वधारणा I निहित है",
+      "केवल पूर्वधारणा II निहित है",
+      "I और II दोनों निहित हैं",
+      "न तो I और न ही II निहित है"
+    ],
+    "correctAnswerHi": "न तो I और न ही II निहित है",
+    "explanationHi": "राजेश केवल यह मानता है कि 6 बजे की शताब्दी उन्हें समय पर पहुँचा देगी; यह मानना आवश्यक नहीं कि कोई अन्य ट्रेन नहीं है — I निहित नहीं है। कथन में सहकर्मी के सड़क मार्ग को पसंद करने का कोई संकेत नहीं है — II निहित नहीं है।"
+  },
+  {
+    "id": "SM_LC_018",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Assumptions",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Statement: \"To ease crowding during the festival season, the railway will run 50 additional special trains on busy routes.\" Assumptions: I. Travel demand on busy routes rises during the festival season. II. Passengers will stop travelling by bus during the festival season. Which of the assumptions is/are implicit in the statement?",
+    "options": [
+      "Only assumption I is implicit",
+      "Only assumption II is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit"
+    ],
+    "correctAnswer": "Only assumption I is implicit",
+    "explanation": "Extra trains are planned to ease crowding, which presumes that demand rises in the festival season — I is implicit. The statement says nothing about bus travel; the railway need not assume passengers will abandon buses — II is not implicit.",
+    "questionHi": "कथन: \"त्योहारों के मौसम में भीड़ कम करने के लिए रेलवे व्यस्त मार्गों पर 50 अतिरिक्त विशेष ट्रेनें चलाएगा।\" पूर्वधारणाएँ: I. त्योहारों के मौसम में व्यस्त मार्गों पर यात्रा की माँग बढ़ जाती है। II. त्योहारों के मौसम में यात्री बस से यात्रा करना बंद कर देंगे। कथन में कौन-सी पूर्वधारणा/पूर्वधारणाएँ निहित है/हैं?",
+    "optionsHi": [
+      "केवल पूर्वधारणा I निहित है",
+      "केवल पूर्वधारणा II निहित है",
+      "I और II दोनों निहित हैं",
+      "न तो I और न ही II निहित है"
+    ],
+    "correctAnswerHi": "केवल पूर्वधारणा I निहित है",
+    "explanationHi": "भीड़ कम करने के लिए अतिरिक्त ट्रेनें चलाई जा रही हैं, जिससे स्पष्ट है कि त्योहारों में माँग बढ़ती है — I निहित है। कथन में बस यात्रा का कोई उल्लेख नहीं है; यह मानना आवश्यक नहीं कि यात्री बसों से यात्रा बंद कर देंगे — II निहित नहीं है।"
+  },
+  {
+    "id": "SM_LC_019",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Blood Relations & Family Tree",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Study the following information carefully and answer the questions given below.\nA family has seven members — A, B, C, D, E, F and G — with two married couples among them.\n• A is the husband of B.\n• C is the only son of A.\n• E is the unmarried sister of C.\n• D is the daughter-in-law of B.\n• F and G are the children of D.\n• G is a girl and F is her brother.",
+    "question": "How is E related to F?",
+    "options": [
+      "Aunt (father's sister)",
+      "Mother",
+      "Sister",
+      "Grandmother"
+    ],
+    "correctAnswer": "Aunt (father's sister)",
+    "explanation": "B's daughter-in-law D must be the wife of B's only son C, so F (D's child) is C's son. E is C's sister, i.e. F's father's sister — his aunt. (Tree: A + B → children C and E; C + D → children F and G.)",
+    "questionHi": "E, F से किस प्रकार संबंधित है?",
+    "optionsHi": [
+      "बुआ (पिता की बहन)",
+      "माता",
+      "बहन",
+      "दादी"
+    ],
+    "correctAnswerHi": "बुआ (पिता की बहन)",
+    "explanationHi": "B की पुत्रवधू D, B के इकलौते पुत्र C की पत्नी है, अतः F (D की संतान) C का पुत्र है। E, C की बहन है, अर्थात् F के पिता की बहन — बुआ। (वंशवृक्ष: A + B → संतानें C और E; C + D → संतानें F और G।)",
+    "passageHi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।\nएक परिवार में सात सदस्य — A, B, C, D, E, F और G — हैं, जिनमें दो विवाहित दंपती हैं।\n• A, B का पति है।\n• C, A का इकलौता पुत्र है।\n• E, C की अविवाहित बहन है।\n• D, B की पुत्रवधू है।\n• F और G, D की संतानें हैं।\n• G एक लड़की है और F उसका भाई है।",
+    "group": "SM_FT_1"
+  },
+  {
+    "id": "SM_LC_020",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Blood Relations & Family Tree",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Study the following information carefully and answer the questions given below.\nA family has seven members — A, B, C, D, E, F and G — with two married couples among them.\n• A is the husband of B.\n• C is the only son of A.\n• E is the unmarried sister of C.\n• D is the daughter-in-law of B.\n• F and G are the children of D.\n• G is a girl and F is her brother.",
+    "question": "How is A related to G?",
+    "options": [
+      "Father",
+      "Grandfather",
+      "Uncle",
+      "Father-in-law"
+    ],
+    "correctAnswer": "Grandfather",
+    "explanation": "G is the daughter of C and D, and C is the son of A. So A is G's paternal grandfather. (Tree: A + B → children C and E; C + D → children F and G.)",
+    "questionHi": "A, G से किस प्रकार संबंधित है?",
+    "optionsHi": [
+      "पिता",
+      "दादा",
+      "चाचा",
+      "ससुर"
+    ],
+    "correctAnswerHi": "दादा",
+    "explanationHi": "G, C और D की पुत्री है तथा C, A का पुत्र है। अतः A, G का दादा है। (वंशवृक्ष: A + B → संतानें C और E; C + D → संतानें F और G।)",
+    "passageHi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।\nएक परिवार में सात सदस्य — A, B, C, D, E, F और G — हैं, जिनमें दो विवाहित दंपती हैं।\n• A, B का पति है।\n• C, A का इकलौता पुत्र है।\n• E, C की अविवाहित बहन है।\n• D, B की पुत्रवधू है।\n• F और G, D की संतानें हैं।\n• G एक लड़की है और F उसका भाई है।",
+    "group": "SM_FT_1"
+  },
+  {
+    "id": "SM_LC_021",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Blood Relations & Family Tree",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Study the following information carefully and answer the questions given below.\nA family has seven members — A, B, C, D, E, F and G — with two married couples among them.\n• A is the husband of B.\n• C is the only son of A.\n• E is the unmarried sister of C.\n• D is the daughter-in-law of B.\n• F and G are the children of D.\n• G is a girl and F is her brother.",
+    "question": "How many female members are there in the family?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "4"
+    ],
+    "correctAnswer": "4",
+    "explanation": "Females: B (wife of A), E (sister of C), D (daughter-in-law of B) and G (a girl) = 4. Males: A, C and F. (Tree: A + B → children C and E; C + D → children F and G.)",
+    "questionHi": "परिवार में कितनी महिला सदस्य हैं?",
+    "optionsHi": [
+      "2",
+      "3",
+      "5",
+      "4"
+    ],
+    "correctAnswerHi": "4",
+    "explanationHi": "महिलाएँ: B (A की पत्नी), E (C की बहन), D (B की पुत्रवधू) और G (लड़की) = 4। पुरुष: A, C और F। (वंशवृक्ष: A + B → संतानें C और E; C + D → संतानें F और G।)",
+    "passageHi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।\nएक परिवार में सात सदस्य — A, B, C, D, E, F और G — हैं, जिनमें दो विवाहित दंपती हैं।\n• A, B का पति है।\n• C, A का इकलौता पुत्र है।\n• E, C की अविवाहित बहन है।\n• D, B की पुत्रवधू है।\n• F और G, D की संतानें हैं।\n• G एक लड़की है और F उसका भाई है।",
+    "group": "SM_FT_1"
+  },
+  {
+    "id": "SM_LC_022",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Blood Relations & Family Tree",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Introducing a man, Neha said, 'His mother is the only daughter of my mother's father.' How is the man related to Neha?",
+    "options": [
+      "Cousin",
+      "Uncle",
+      "Brother",
+      "Son"
+    ],
+    "correctAnswer": "Brother",
+    "explanation": "The only daughter of Neha's mother's father is Neha's mother herself. So the man's mother is Neha's mother, which makes him Neha's brother.",
+    "questionHi": "एक व्यक्ति का परिचय कराते हुए नेहा ने कहा, 'इसकी माँ मेरी माँ के पिता की इकलौती पुत्री है।' वह व्यक्ति नेहा से किस प्रकार संबंधित है?",
+    "optionsHi": [
+      "ममेरा भाई",
+      "मामा",
+      "भाई",
+      "पुत्र"
+    ],
+    "correctAnswerHi": "भाई",
+    "explanationHi": "नेहा की माँ के पिता की इकलौती पुत्री स्वयं नेहा की माँ है। अतः उस व्यक्ति की माँ नेहा की माँ है, इसलिए वह नेहा का भाई है।"
+  },
+  {
+    "id": "SM_LC_023",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Logic Puzzles",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Study the following information carefully and answer the questions given below.\nFive trains — Rajdhani, Shatabdi, Duronto, Garib Rath and Humsafar — are standing on five platforms numbered 1 to 5 at a junction, one train on each platform.\n• The Rajdhani is on an even-numbered platform.\n• The Shatabdi is on the platform numbered exactly one less than that of the Humsafar.\n• The Duronto is on a higher-numbered platform than the Rajdhani.\n• Exactly one platform lies between the platforms of the Garib Rath and the Duronto.\n• The Humsafar is not on platform 5.",
+    "question": "Which train is on platform 3?",
+    "options": [
+      "Rajdhani",
+      "Garib Rath",
+      "Humsafar",
+      "Duronto"
+    ],
+    "correctAnswer": "Garib Rath",
+    "explanation": "Platform 3 has the Garib Rath. Solution: Rajdhani is on 2 or 4. If Rajdhani = 4, Duronto = 5, so Garib Rath = 3, and Shatabdi–Humsafar take 1–2. If Rajdhani = 2: Duronto = 3 forces Shatabdi = 4, Humsafar = 5 (not allowed); Duronto = 4 leaves {1, 3, 5} with no consecutive pair; Duronto = 5 forces Shatabdi = 3, Humsafar = 4, Garib Rath = 1, but then Garib Rath and Duronto are not two apart. Unique arrangement: 1-Shatabdi, 2-Humsafar, 3-Garib Rath, 4-Rajdhani, 5-Duronto.",
+    "questionHi": "प्लेटफ़ॉर्म 3 पर कौन-सी ट्रेन है?",
+    "optionsHi": [
+      "राजधानी",
+      "गरीब रथ",
+      "हमसफ़र",
+      "दुरंतो"
+    ],
+    "correctAnswerHi": "गरीब रथ",
+    "explanationHi": "प्लेटफ़ॉर्म 3 पर गरीब रथ है। हल: राजधानी 2 या 4 पर है। यदि राजधानी = 4, तो दुरंतो = 5, अतः गरीब रथ = 3 और शताब्दी–हमसफ़र 1–2 पर। यदि राजधानी = 2: दुरंतो = 3 होने पर शताब्दी = 4, हमसफ़र = 5 (अमान्य); दुरंतो = 4 होने पर {1, 3, 5} में कोई क्रमागत जोड़ी नहीं; दुरंतो = 5 होने पर शताब्दी = 3, हमसफ़र = 4, गरीब रथ = 1, पर तब गरीब रथ और दुरंतो के बीच ठीक एक प्लेटफ़ॉर्म नहीं है। एकमात्र व्यवस्था: 1-शताब्दी, 2-हमसफ़र, 3-गरीब रथ, 4-राजधानी, 5-दुरंतो।",
+    "passageHi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।\nकिसी जंक्शन पर 1 से 5 तक क्रमांकित पाँच प्लेटफ़ॉर्मों पर पाँच ट्रेनें — राजधानी, शताब्दी, दुरंतो, गरीब रथ और हमसफ़र — खड़ी हैं, प्रत्येक प्लेटफ़ॉर्म पर एक ट्रेन।\n• राजधानी किसी सम संख्या वाले प्लेटफ़ॉर्म पर है।\n• शताब्दी का प्लेटफ़ॉर्म, हमसफ़र के प्लेटफ़ॉर्म से ठीक एक कम संख्या वाला है।\n• दुरंतो, राजधानी से अधिक संख्या वाले प्लेटफ़ॉर्म पर है।\n• गरीब रथ और दुरंतो के प्लेटफ़ॉर्मों के बीच ठीक एक प्लेटफ़ॉर्म है।\n• हमसफ़र प्लेटफ़ॉर्म 5 पर नहीं है।",
+    "group": "SM_LP_1"
+  },
+  {
+    "id": "SM_LC_024",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Logic Puzzles",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Study the following information carefully and answer the questions given below.\nFive trains — Rajdhani, Shatabdi, Duronto, Garib Rath and Humsafar — are standing on five platforms numbered 1 to 5 at a junction, one train on each platform.\n• The Rajdhani is on an even-numbered platform.\n• The Shatabdi is on the platform numbered exactly one less than that of the Humsafar.\n• The Duronto is on a higher-numbered platform than the Rajdhani.\n• Exactly one platform lies between the platforms of the Garib Rath and the Duronto.\n• The Humsafar is not on platform 5.",
+    "question": "Which of the following pairs of trains are on adjacent platforms?",
+    "options": [
+      "Shatabdi and Garib Rath",
+      "Humsafar and Rajdhani",
+      "Rajdhani and Duronto",
+      "Shatabdi and Duronto"
+    ],
+    "correctAnswer": "Rajdhani and Duronto",
+    "explanation": "Rajdhani (4) and Duronto (5) are on adjacent platforms; the other pairs are on 1–3, 2–4 and 1–5. Solution: Rajdhani is on 2 or 4. If Rajdhani = 4, Duronto = 5, so Garib Rath = 3, and Shatabdi–Humsafar take 1–2. If Rajdhani = 2: Duronto = 3 forces Shatabdi = 4, Humsafar = 5 (not allowed); Duronto = 4 leaves {1, 3, 5} with no consecutive pair; Duronto = 5 forces Shatabdi = 3, Humsafar = 4, Garib Rath = 1, but then Garib Rath and Duronto are not two apart. Unique arrangement: 1-Shatabdi, 2-Humsafar, 3-Garib Rath, 4-Rajdhani, 5-Duronto.",
+    "questionHi": "निम्नलिखित में से किस जोड़ी की ट्रेनें आसन्न (साथ-साथ वाले) प्लेटफ़ॉर्मों पर हैं?",
+    "optionsHi": [
+      "शताब्दी और गरीब रथ",
+      "हमसफ़र और राजधानी",
+      "राजधानी और दुरंतो",
+      "शताब्दी और दुरंतो"
+    ],
+    "correctAnswerHi": "राजधानी और दुरंतो",
+    "explanationHi": "राजधानी (4) और दुरंतो (5) आसन्न प्लेटफ़ॉर्मों पर हैं; अन्य जोड़ियाँ 1–3, 2–4 और 1–5 पर हैं। हल: राजधानी 2 या 4 पर है। यदि राजधानी = 4, तो दुरंतो = 5, अतः गरीब रथ = 3 और शताब्दी–हमसफ़र 1–2 पर। यदि राजधानी = 2: दुरंतो = 3 होने पर शताब्दी = 4, हमसफ़र = 5 (अमान्य); दुरंतो = 4 होने पर {1, 3, 5} में कोई क्रमागत जोड़ी नहीं; दुरंतो = 5 होने पर शताब्दी = 3, हमसफ़र = 4, गरीब रथ = 1, पर तब गरीब रथ और दुरंतो के बीच ठीक एक प्लेटफ़ॉर्म नहीं है। एकमात्र व्यवस्था: 1-शताब्दी, 2-हमसफ़र, 3-गरीब रथ, 4-राजधानी, 5-दुरंतो।",
+    "passageHi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।\nकिसी जंक्शन पर 1 से 5 तक क्रमांकित पाँच प्लेटफ़ॉर्मों पर पाँच ट्रेनें — राजधानी, शताब्दी, दुरंतो, गरीब रथ और हमसफ़र — खड़ी हैं, प्रत्येक प्लेटफ़ॉर्म पर एक ट्रेन।\n• राजधानी किसी सम संख्या वाले प्लेटफ़ॉर्म पर है।\n• शताब्दी का प्लेटफ़ॉर्म, हमसफ़र के प्लेटफ़ॉर्म से ठीक एक कम संख्या वाला है।\n• दुरंतो, राजधानी से अधिक संख्या वाले प्लेटफ़ॉर्म पर है।\n• गरीब रथ और दुरंतो के प्लेटफ़ॉर्मों के बीच ठीक एक प्लेटफ़ॉर्म है।\n• हमसफ़र प्लेटफ़ॉर्म 5 पर नहीं है।",
+    "group": "SM_LP_1"
+  },
+  {
+    "id": "SM_LC_025",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "Logic Puzzles",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Study the following information carefully and answer the questions given below.\nFive trains — Rajdhani, Shatabdi, Duronto, Garib Rath and Humsafar — are standing on five platforms numbered 1 to 5 at a junction, one train on each platform.\n• The Rajdhani is on an even-numbered platform.\n• The Shatabdi is on the platform numbered exactly one less than that of the Humsafar.\n• The Duronto is on a higher-numbered platform than the Rajdhani.\n• Exactly one platform lies between the platforms of the Garib Rath and the Duronto.\n• The Humsafar is not on platform 5.",
+    "question": "How many trains are on platforms numbered between those of the Shatabdi and the Rajdhani?",
+    "options": [
+      "Two",
+      "One",
+      "Three",
+      "None"
+    ],
+    "correctAnswer": "Two",
+    "explanation": "Shatabdi is on 1 and Rajdhani on 4; Humsafar (2) and Garib Rath (3) lie between them — two trains. Solution: Rajdhani is on 2 or 4. If Rajdhani = 4, Duronto = 5, so Garib Rath = 3, and Shatabdi–Humsafar take 1–2. If Rajdhani = 2: Duronto = 3 forces Shatabdi = 4, Humsafar = 5 (not allowed); Duronto = 4 leaves {1, 3, 5} with no consecutive pair; Duronto = 5 forces Shatabdi = 3, Humsafar = 4, Garib Rath = 1, but then Garib Rath and Duronto are not two apart. Unique arrangement: 1-Shatabdi, 2-Humsafar, 3-Garib Rath, 4-Rajdhani, 5-Duronto.",
+    "questionHi": "शताब्दी और राजधानी के प्लेटफ़ॉर्मों के बीच के प्लेटफ़ॉर्मों पर कितनी ट्रेनें हैं?",
+    "optionsHi": [
+      "दो",
+      "एक",
+      "तीन",
+      "एक भी नहीं"
+    ],
+    "correctAnswerHi": "दो",
+    "explanationHi": "शताब्दी 1 पर और राजधानी 4 पर है; इनके बीच हमसफ़र (2) और गरीब रथ (3) हैं — दो ट्रेनें। हल: राजधानी 2 या 4 पर है। यदि राजधानी = 4, तो दुरंतो = 5, अतः गरीब रथ = 3 और शताब्दी–हमसफ़र 1–2 पर। यदि राजधानी = 2: दुरंतो = 3 होने पर शताब्दी = 4, हमसफ़र = 5 (अमान्य); दुरंतो = 4 होने पर {1, 3, 5} में कोई क्रमागत जोड़ी नहीं; दुरंतो = 5 होने पर शताब्दी = 3, हमसफ़र = 4, गरीब रथ = 1, पर तब गरीब रथ और दुरंतो के बीच ठीक एक प्लेटफ़ॉर्म नहीं है। एकमात्र व्यवस्था: 1-शताब्दी, 2-हमसफ़र, 3-गरीब रथ, 4-राजधानी, 5-दुरंतो।",
+    "passageHi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।\nकिसी जंक्शन पर 1 से 5 तक क्रमांकित पाँच प्लेटफ़ॉर्मों पर पाँच ट्रेनें — राजधानी, शताब्दी, दुरंतो, गरीब रथ और हमसफ़र — खड़ी हैं, प्रत्येक प्लेटफ़ॉर्म पर एक ट्रेन।\n• राजधानी किसी सम संख्या वाले प्लेटफ़ॉर्म पर है।\n• शताब्दी का प्लेटफ़ॉर्म, हमसफ़र के प्लेटफ़ॉर्म से ठीक एक कम संख्या वाला है।\n• दुरंतो, राजधानी से अधिक संख्या वाले प्लेटफ़ॉर्म पर है।\n• गरीब रथ और दुरंतो के प्लेटफ़ॉर्मों के बीच ठीक एक प्लेटफ़ॉर्म है।\n• हमसफ़र प्लेटफ़ॉर्म 5 पर नहीं है।",
+    "group": "SM_LP_1"
+  },
+  {
+    "id": "SM_LC_026",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nWhen the first passenger train steamed out of Bori Bunder towards Thane in April 1853, the safety of the journey rested largely on human vigilance. Station staff waved flags and lamps, and drivers were expected to keep a sharp lookout. As traffic grew, this informal arrangement proved dangerous, particularly on single lines, where trains running in opposite directions shared the same track. The answer that railways adopted was deceptively simple: no train would enter a section of line unless its driver carried physical proof that the section was clear. On many Indian single lines this proof took the form of a metal token or tablet, released from an instrument only when the station at the other end agreed. Because the two linked instruments could never release more than one token at a time, two trains could not be authorised into the same section.\n\nThe principle behind the token — that safety should not depend on memory or goodwill — shaped every later improvement. Levers in signal cabins were mechanically interlocked so that a signal could not show 'proceed' unless the points ahead were correctly set. Relays and, more recently, electronic interlocking performed the same checks faster and over far larger yards. Today, systems such as Kavach go a step further by watching the train itself: if a loco pilot fails to slow down for a red signal, the equipment applies the brakes automatically.\n\nTechnology has not made the railwayman redundant, however. Each new layer of protection still depends on careful maintenance, accurate data and trained staff who understand why the rules exist. The history of signalling is, in the end, a story of turning hard lessons into dependable habits.",
+    "question": "Which of the following best expresses the main idea of the passage?",
+    "options": [
+      "Railway signalling has evolved by building safety into systems instead of relying on human memory alone, though trained staff remain essential.",
+      "Kavach has made station staff and signal cabins unnecessary on Indian Railways.",
+      "Single-line railways are far more dangerous than double lines and should be phased out.",
+      "The first passenger train in India ran without any safety arrangement and met with accidents."
+    ],
+    "correctAnswer": "Railway signalling has evolved by building safety into systems instead of relying on human memory alone, though trained staff remain essential.",
+    "explanation": "The passage traces signalling from flags and lamps to tokens, interlocking and Kavach, all built on one principle — safety should not depend on memory or goodwill — and ends by noting that trained staff are still needed. The option about Kavach replacing staff contradicts the last paragraph; the other two are never claimed.",
+    "questionHi": "Which of the following best expresses the main idea of the passage?",
+    "optionsHi": [
+      "Railway signalling has evolved by building safety into systems instead of relying on human memory alone, though trained staff remain essential.",
+      "Kavach has made station staff and signal cabins unnecessary on Indian Railways.",
+      "Single-line railways are far more dangerous than double lines and should be phased out.",
+      "The first passenger train in India ran without any safety arrangement and met with accidents."
+    ],
+    "correctAnswerHi": "Railway signalling has evolved by building safety into systems instead of relying on human memory alone, though trained staff remain essential.",
+    "explanationHi": "गद्यांश झंडियों-लैंपों से टोकन, इंटरलॉकिंग और कवच तक सिग्नलिंग के विकास को एक ही सिद्धांत — सुरक्षा स्मृति या सद्भावना पर निर्भर न हो — से जोड़ता है और अंत में बताता है कि प्रशिक्षित कर्मचारी अब भी आवश्यक हैं। 'कवच ने कर्मचारियों को अनावश्यक बना दिया' अंतिम अनुच्छेद के विपरीत है; अन्य दो बातें गद्यांश में कही ही नहीं गई हैं।",
+    "group": "SM_RC_1",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_027",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nWhen the first passenger train steamed out of Bori Bunder towards Thane in April 1853, the safety of the journey rested largely on human vigilance. Station staff waved flags and lamps, and drivers were expected to keep a sharp lookout. As traffic grew, this informal arrangement proved dangerous, particularly on single lines, where trains running in opposite directions shared the same track. The answer that railways adopted was deceptively simple: no train would enter a section of line unless its driver carried physical proof that the section was clear. On many Indian single lines this proof took the form of a metal token or tablet, released from an instrument only when the station at the other end agreed. Because the two linked instruments could never release more than one token at a time, two trains could not be authorised into the same section.\n\nThe principle behind the token — that safety should not depend on memory or goodwill — shaped every later improvement. Levers in signal cabins were mechanically interlocked so that a signal could not show 'proceed' unless the points ahead were correctly set. Relays and, more recently, electronic interlocking performed the same checks faster and over far larger yards. Today, systems such as Kavach go a step further by watching the train itself: if a loco pilot fails to slow down for a red signal, the equipment applies the brakes automatically.\n\nTechnology has not made the railwayman redundant, however. Each new layer of protection still depends on careful maintenance, accurate data and trained staff who understand why the rules exist. The history of signalling is, in the end, a story of turning hard lessons into dependable habits.",
+    "question": "According to the passage, why could two trains NOT be authorised into the same single-line section under the token system?",
+    "options": [
+      "Drivers were required to wave flags at every station they passed.",
+      "The two linked instruments could never release more than one token at a time.",
+      "Signal cabins were placed at both ends of every section.",
+      "Trains on single lines were allowed to run only in daylight."
+    ],
+    "correctAnswer": "The two linked instruments could never release more than one token at a time.",
+    "explanation": "Paragraph 1 states that because the two linked instruments could never release more than one token at a time, two trains could not be authorised into the same section. The other options are not mentioned as reasons.",
+    "questionHi": "According to the passage, why could two trains NOT be authorised into the same single-line section under the token system?",
+    "optionsHi": [
+      "Drivers were required to wave flags at every station they passed.",
+      "The two linked instruments could never release more than one token at a time.",
+      "Signal cabins were placed at both ends of every section.",
+      "Trains on single lines were allowed to run only in daylight."
+    ],
+    "correctAnswerHi": "The two linked instruments could never release more than one token at a time.",
+    "explanationHi": "पहले अनुच्छेद के अनुसार दोनों जुड़े हुए उपकरण एक समय में एक से अधिक टोकन जारी नहीं कर सकते थे, इसलिए एक ही सेक्शन में दो ट्रेनों को अनुमति नहीं मिल सकती थी। अन्य विकल्प कारण के रूप में वर्णित नहीं हैं।",
+    "group": "SM_RC_1",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_028",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nWhen the first passenger train steamed out of Bori Bunder towards Thane in April 1853, the safety of the journey rested largely on human vigilance. Station staff waved flags and lamps, and drivers were expected to keep a sharp lookout. As traffic grew, this informal arrangement proved dangerous, particularly on single lines, where trains running in opposite directions shared the same track. The answer that railways adopted was deceptively simple: no train would enter a section of line unless its driver carried physical proof that the section was clear. On many Indian single lines this proof took the form of a metal token or tablet, released from an instrument only when the station at the other end agreed. Because the two linked instruments could never release more than one token at a time, two trains could not be authorised into the same section.\n\nThe principle behind the token — that safety should not depend on memory or goodwill — shaped every later improvement. Levers in signal cabins were mechanically interlocked so that a signal could not show 'proceed' unless the points ahead were correctly set. Relays and, more recently, electronic interlocking performed the same checks faster and over far larger yards. Today, systems such as Kavach go a step further by watching the train itself: if a loco pilot fails to slow down for a red signal, the equipment applies the brakes automatically.\n\nTechnology has not made the railwayman redundant, however. Each new layer of protection still depends on careful maintenance, accurate data and trained staff who understand why the rules exist. The history of signalling is, in the end, a story of turning hard lessons into dependable habits.",
+    "question": "Which of the following arrangements is most clearly an application of 'the principle behind the token' described in the passage?",
+    "options": [
+      "A notice reminding drivers to slow down near a level crossing.",
+      "Posting extra watchmen along the track at night.",
+      "Allowing a driver to enter a section on a verbal message from the next station.",
+      "A level-crossing gate electrically locked so that the signal cannot clear until the gate is closed."
+    ],
+    "correctAnswer": "A level-crossing gate electrically locked so that the signal cannot clear until the gate is closed.",
+    "explanation": "The principle is that safety must be enforced by the system, not by memory or goodwill. An electrically locked gate that prevents the signal from clearing builds the safety check into the equipment, just like the token and interlocking. The other options all depend on human vigilance or word of mouth.",
+    "questionHi": "Which of the following arrangements is most clearly an application of 'the principle behind the token' described in the passage?",
+    "optionsHi": [
+      "A notice reminding drivers to slow down near a level crossing.",
+      "Posting extra watchmen along the track at night.",
+      "Allowing a driver to enter a section on a verbal message from the next station.",
+      "A level-crossing gate electrically locked so that the signal cannot clear until the gate is closed."
+    ],
+    "correctAnswerHi": "A level-crossing gate electrically locked so that the signal cannot clear until the gate is closed.",
+    "explanationHi": "सिद्धांत यह है कि सुरक्षा प्रणाली द्वारा सुनिश्चित हो, स्मृति या सद्भावना द्वारा नहीं। विद्युत रूप से लॉक किया गया फाटक, जो फाटक बंद होने तक सिग्नल को 'प्रोसीड' नहीं होने देता, सुरक्षा जाँच को उपकरण में ही समाहित करता है — ठीक टोकन और इंटरलॉकिंग की तरह। अन्य विकल्प मानवीय सतर्कता या मौखिक संदेश पर निर्भर हैं।",
+    "group": "SM_RC_1",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_029",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nWhen the first passenger train steamed out of Bori Bunder towards Thane in April 1853, the safety of the journey rested largely on human vigilance. Station staff waved flags and lamps, and drivers were expected to keep a sharp lookout. As traffic grew, this informal arrangement proved dangerous, particularly on single lines, where trains running in opposite directions shared the same track. The answer that railways adopted was deceptively simple: no train would enter a section of line unless its driver carried physical proof that the section was clear. On many Indian single lines this proof took the form of a metal token or tablet, released from an instrument only when the station at the other end agreed. Because the two linked instruments could never release more than one token at a time, two trains could not be authorised into the same section.\n\nThe principle behind the token — that safety should not depend on memory or goodwill — shaped every later improvement. Levers in signal cabins were mechanically interlocked so that a signal could not show 'proceed' unless the points ahead were correctly set. Relays and, more recently, electronic interlocking performed the same checks faster and over far larger yards. Today, systems such as Kavach go a step further by watching the train itself: if a loco pilot fails to slow down for a red signal, the equipment applies the brakes automatically.\n\nTechnology has not made the railwayman redundant, however. Each new layer of protection still depends on careful maintenance, accurate data and trained staff who understand why the rules exist. The history of signalling is, in the end, a story of turning hard lessons into dependable habits.",
+    "question": "Which of the following best describes how the passage is organised?",
+    "options": [
+      "It states a theory, rejects it with evidence and proposes an alternative.",
+      "It compares Indian and foreign signalling systems point by point.",
+      "It presents an early problem, traces a series of solutions based on one principle, and ends with a qualification.",
+      "It narrates a single railway accident and analyses its causes."
+    ],
+    "correctAnswer": "It presents an early problem, traces a series of solutions based on one principle, and ends with a qualification.",
+    "explanation": "Paragraph 1 gives the early problem (reliance on vigilance, danger on single lines) and the token solution; paragraph 2 shows later systems built on the same principle; paragraph 3 adds a qualification — technology still needs trained people. No theory is rejected, no countries are compared and no single accident is narrated.",
+    "questionHi": "Which of the following best describes how the passage is organised?",
+    "optionsHi": [
+      "It states a theory, rejects it with evidence and proposes an alternative.",
+      "It compares Indian and foreign signalling systems point by point.",
+      "It presents an early problem, traces a series of solutions based on one principle, and ends with a qualification.",
+      "It narrates a single railway accident and analyses its causes."
+    ],
+    "correctAnswerHi": "It presents an early problem, traces a series of solutions based on one principle, and ends with a qualification.",
+    "explanationHi": "पहला अनुच्छेद आरंभिक समस्या (सतर्कता पर निर्भरता, सिंगल लाइन पर खतरा) और टोकन समाधान बताता है; दूसरा उसी सिद्धांत पर आधारित बाद की प्रणालियाँ दिखाता है; तीसरा एक सीमा जोड़ता है — तकनीक को अब भी प्रशिक्षित कर्मचारियों की आवश्यकता है। न कोई सिद्धांत खारिज किया गया है, न देशों की तुलना है और न किसी एक दुर्घटना का वर्णन।",
+    "group": "SM_RC_1",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_030",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nWhen the first passenger train steamed out of Bori Bunder towards Thane in April 1853, the safety of the journey rested largely on human vigilance. Station staff waved flags and lamps, and drivers were expected to keep a sharp lookout. As traffic grew, this informal arrangement proved dangerous, particularly on single lines, where trains running in opposite directions shared the same track. The answer that railways adopted was deceptively simple: no train would enter a section of line unless its driver carried physical proof that the section was clear. On many Indian single lines this proof took the form of a metal token or tablet, released from an instrument only when the station at the other end agreed. Because the two linked instruments could never release more than one token at a time, two trains could not be authorised into the same section.\n\nThe principle behind the token — that safety should not depend on memory or goodwill — shaped every later improvement. Levers in signal cabins were mechanically interlocked so that a signal could not show 'proceed' unless the points ahead were correctly set. Relays and, more recently, electronic interlocking performed the same checks faster and over far larger yards. Today, systems such as Kavach go a step further by watching the train itself: if a loco pilot fails to slow down for a red signal, the equipment applies the brakes automatically.\n\nTechnology has not made the railwayman redundant, however. Each new layer of protection still depends on careful maintenance, accurate data and trained staff who understand why the rules exist. The history of signalling is, in the end, a story of turning hard lessons into dependable habits.",
+    "question": "As used in the passage, the phrase 'deceptively simple' suggests that the token solution was",
+    "options": [
+      "more effective and significant than its plain appearance suggested.",
+      "dishonest and misleading to the drivers who used it.",
+      "too complicated to be adopted on most lines.",
+      "cheaper than every other method available at the time."
+    ],
+    "correctAnswer": "more effective and significant than its plain appearance suggested.",
+    "explanation": "'Deceptively simple' describes something that looks simple but is more effective or significant than it appears. The token was just a physical object, yet it solved the problem of two trains entering one section.",
+    "questionHi": "As used in the passage, the phrase 'deceptively simple' suggests that the token solution was",
+    "optionsHi": [
+      "more effective and significant than its plain appearance suggested.",
+      "dishonest and misleading to the drivers who used it.",
+      "too complicated to be adopted on most lines.",
+      "cheaper than every other method available at the time."
+    ],
+    "correctAnswerHi": "more effective and significant than its plain appearance suggested.",
+    "explanationHi": "'Deceptively simple' का अर्थ है — देखने में सरल, पर वास्तव में जितना दिखता है उससे अधिक प्रभावी या महत्वपूर्ण। टोकन एक साधारण भौतिक वस्तु था, फिर भी उसने एक सेक्शन में दो ट्रेनों के प्रवेश की समस्या हल कर दी।",
+    "group": "SM_RC_1",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_031",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nAcross India, small patches of forest survive in the middle of farmland, protected not by fences or forest guards but by belief. These sacred groves — known as devrai in Maharashtra, kavu in Kerala and by many other names elsewhere — are usually dedicated to a local deity, and custom forbids cutting trees, hunting or even removing fallen branches from them. To a visitor, the rules may look like superstition. To an ecologist, they look remarkably like a conservation plan.\n\nBecause they have been left largely undisturbed for generations, many groves shelter plants that have vanished from the surrounding countryside, including medicinal herbs and old trees that act as seed banks for the region. Some protect springs and streams on which villagers depend in the dry months. In this sense, the stories attached to a grove — of a goddess who punishes the greedy, or a guardian spirit who walks its paths at night — function as a set of rules that the whole community can remember and enforce.\n\nYet the arrangement is fragile. When younger generations no longer share the old beliefs, or when land becomes valuable for roads and buildings, the taboo can weaken within a single lifetime. Several groves have already shrunk to a handful of trees around a shrine. Conservationists increasingly argue that the answer is not to replace tradition with official regulation, but to work with the communities that have guarded these forests, recognising their knowledge and giving them a voice in management.\n\nThe groves remind us that protecting nature is not only a matter of science; it is also a matter of what people choose to value.",
+    "question": "The primary purpose of the passage is to",
+    "options": [
+      "argue that every forest in India should be declared sacred.",
+      "show how traditional beliefs have helped conserve sacred groves and why that protection is now at risk.",
+      "describe the religious rituals performed in the kavu of Kerala.",
+      "prove that ecological science is superior to traditional belief."
+    ],
+    "correctAnswer": "show how traditional beliefs have helped conserve sacred groves and why that protection is now at risk.",
+    "explanation": "The passage explains how the beliefs attached to sacred groves have protected them (paragraphs 1–2) and why this protection is weakening (paragraph 3). It neither argues that all forests be declared sacred, nor describes rituals, nor claims that science is superior.",
+    "questionHi": "The primary purpose of the passage is to",
+    "optionsHi": [
+      "argue that every forest in India should be declared sacred.",
+      "show how traditional beliefs have helped conserve sacred groves and why that protection is now at risk.",
+      "describe the religious rituals performed in the kavu of Kerala.",
+      "prove that ecological science is superior to traditional belief."
+    ],
+    "correctAnswerHi": "show how traditional beliefs have helped conserve sacred groves and why that protection is now at risk.",
+    "explanationHi": "गद्यांश बताता है कि पवित्र उपवनों से जुड़ी आस्थाओं ने उनकी रक्षा कैसे की (अनुच्छेद 1–2) और यह सुरक्षा अब क्यों कमज़ोर पड़ रही है (अनुच्छेद 3)। यह न तो सभी वनों को पवित्र घोषित करने का तर्क देता है, न अनुष्ठानों का वर्णन करता है, न विज्ञान को श्रेष्ठ सिद्ध करता है।",
+    "group": "SM_RC_2",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_032",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nAcross India, small patches of forest survive in the middle of farmland, protected not by fences or forest guards but by belief. These sacred groves — known as devrai in Maharashtra, kavu in Kerala and by many other names elsewhere — are usually dedicated to a local deity, and custom forbids cutting trees, hunting or even removing fallen branches from them. To a visitor, the rules may look like superstition. To an ecologist, they look remarkably like a conservation plan.\n\nBecause they have been left largely undisturbed for generations, many groves shelter plants that have vanished from the surrounding countryside, including medicinal herbs and old trees that act as seed banks for the region. Some protect springs and streams on which villagers depend in the dry months. In this sense, the stories attached to a grove — of a goddess who punishes the greedy, or a guardian spirit who walks its paths at night — function as a set of rules that the whole community can remember and enforce.\n\nYet the arrangement is fragile. When younger generations no longer share the old beliefs, or when land becomes valuable for roads and buildings, the taboo can weaken within a single lifetime. Several groves have already shrunk to a handful of trees around a shrine. Conservationists increasingly argue that the answer is not to replace tradition with official regulation, but to work with the communities that have guarded these forests, recognising their knowledge and giving them a voice in management.\n\nThe groves remind us that protecting nature is not only a matter of science; it is also a matter of what people choose to value.",
+    "question": "According to the passage, which of the following makes sacred groves ecologically valuable?",
+    "options": [
+      "They are guarded by trained forest officials.",
+      "They are the largest forests in their regions.",
+      "They are fenced off from all human visitors.",
+      "They shelter plants that have disappeared from the surrounding countryside."
+    ],
+    "correctAnswer": "They shelter plants that have disappeared from the surrounding countryside.",
+    "explanation": "Paragraph 2 says many groves 'shelter plants that have vanished from the surrounding countryside'. The passage states that groves are protected by belief, not by fences or guards, and calls them 'small patches' of forest.",
+    "questionHi": "According to the passage, which of the following makes sacred groves ecologically valuable?",
+    "optionsHi": [
+      "They are guarded by trained forest officials.",
+      "They are the largest forests in their regions.",
+      "They are fenced off from all human visitors.",
+      "They shelter plants that have disappeared from the surrounding countryside."
+    ],
+    "correctAnswerHi": "They shelter plants that have disappeared from the surrounding countryside.",
+    "explanationHi": "दूसरे अनुच्छेद के अनुसार कई उपवन उन पौधों को आश्रय देते हैं जो आसपास के क्षेत्र से लुप्त हो चुके हैं। गद्यांश कहता है कि उपवनों की रक्षा आस्था करती है, बाड़ या वनरक्षक नहीं, और उन्हें वनों के 'छोटे टुकड़े' कहा गया है।",
+    "group": "SM_RC_2",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_033",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nAcross India, small patches of forest survive in the middle of farmland, protected not by fences or forest guards but by belief. These sacred groves — known as devrai in Maharashtra, kavu in Kerala and by many other names elsewhere — are usually dedicated to a local deity, and custom forbids cutting trees, hunting or even removing fallen branches from them. To a visitor, the rules may look like superstition. To an ecologist, they look remarkably like a conservation plan.\n\nBecause they have been left largely undisturbed for generations, many groves shelter plants that have vanished from the surrounding countryside, including medicinal herbs and old trees that act as seed banks for the region. Some protect springs and streams on which villagers depend in the dry months. In this sense, the stories attached to a grove — of a goddess who punishes the greedy, or a guardian spirit who walks its paths at night — function as a set of rules that the whole community can remember and enforce.\n\nYet the arrangement is fragile. When younger generations no longer share the old beliefs, or when land becomes valuable for roads and buildings, the taboo can weaken within a single lifetime. Several groves have already shrunk to a handful of trees around a shrine. Conservationists increasingly argue that the answer is not to replace tradition with official regulation, but to work with the communities that have guarded these forests, recognising their knowledge and giving them a voice in management.\n\nThe groves remind us that protecting nature is not only a matter of science; it is also a matter of what people choose to value.",
+    "question": "It can be inferred that the author would most likely support which of the following?",
+    "options": [
+      "A management plan for a grove drawn up together with the village that has traditionally protected it.",
+      "Handing every grove to a government department and ending village control.",
+      "Clearing groves that have shrunk to a few trees to make room for roads.",
+      "Teaching villagers that the stories about the groves are false."
+    ],
+    "correctAnswer": "A management plan for a grove drawn up together with the village that has traditionally protected it.",
+    "explanation": "Paragraph 3 says the answer is 'not to replace tradition with official regulation, but to work with the communities' and give them a voice in management. A jointly drawn plan fits exactly; the other options remove community control, clear the groves or attack the beliefs that protect them.",
+    "questionHi": "It can be inferred that the author would most likely support which of the following?",
+    "optionsHi": [
+      "A management plan for a grove drawn up together with the village that has traditionally protected it.",
+      "Handing every grove to a government department and ending village control.",
+      "Clearing groves that have shrunk to a few trees to make room for roads.",
+      "Teaching villagers that the stories about the groves are false."
+    ],
+    "correctAnswerHi": "A management plan for a grove drawn up together with the village that has traditionally protected it.",
+    "explanationHi": "तीसरे अनुच्छेद के अनुसार समाधान परंपरा को सरकारी नियमों से बदलना नहीं, बल्कि समुदायों के साथ मिलकर काम करना और प्रबंधन में उन्हें भागीदारी देना है। गाँव के साथ मिलकर बनाई गई प्रबंधन योजना इसी के अनुरूप है; अन्य विकल्प समुदाय का नियंत्रण हटाते हैं, उपवनों को साफ़ करते हैं या उनकी रक्षा करने वाली आस्थाओं पर प्रहार करते हैं।",
+    "group": "SM_RC_2",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_034",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nAcross India, small patches of forest survive in the middle of farmland, protected not by fences or forest guards but by belief. These sacred groves — known as devrai in Maharashtra, kavu in Kerala and by many other names elsewhere — are usually dedicated to a local deity, and custom forbids cutting trees, hunting or even removing fallen branches from them. To a visitor, the rules may look like superstition. To an ecologist, they look remarkably like a conservation plan.\n\nBecause they have been left largely undisturbed for generations, many groves shelter plants that have vanished from the surrounding countryside, including medicinal herbs and old trees that act as seed banks for the region. Some protect springs and streams on which villagers depend in the dry months. In this sense, the stories attached to a grove — of a goddess who punishes the greedy, or a guardian spirit who walks its paths at night — function as a set of rules that the whole community can remember and enforce.\n\nYet the arrangement is fragile. When younger generations no longer share the old beliefs, or when land becomes valuable for roads and buildings, the taboo can weaken within a single lifetime. Several groves have already shrunk to a handful of trees around a shrine. Conservationists increasingly argue that the answer is not to replace tradition with official regulation, but to work with the communities that have guarded these forests, recognising their knowledge and giving them a voice in management.\n\nThe groves remind us that protecting nature is not only a matter of science; it is also a matter of what people choose to value.",
+    "question": "The author's attitude towards the traditions associated with sacred groves is best described as",
+    "options": [
+      "dismissive",
+      "openly hostile",
+      "appreciative but realistic",
+      "completely indifferent"
+    ],
+    "correctAnswer": "appreciative but realistic",
+    "explanation": "The author values the traditions (saying they look 'remarkably like a conservation plan') yet admits that the arrangement is 'fragile' and can weaken within a lifetime — appreciative but realistic, not dismissive, hostile or indifferent.",
+    "questionHi": "The author's attitude towards the traditions associated with sacred groves is best described as",
+    "optionsHi": [
+      "dismissive",
+      "openly hostile",
+      "appreciative but realistic",
+      "completely indifferent"
+    ],
+    "correctAnswerHi": "appreciative but realistic",
+    "explanationHi": "लेखक परंपराओं को महत्व देता है (उन्हें 'संरक्षण योजना जैसा' बताता है), पर साथ ही स्वीकार करता है कि यह व्यवस्था 'नाज़ुक' (fragile) है और एक ही जीवनकाल में कमज़ोर पड़ सकती है — अतः दृष्टिकोण प्रशंसात्मक किंतु यथार्थवादी है, न कि उपेक्षापूर्ण, शत्रुतापूर्ण या उदासीन।",
+    "group": "SM_RC_2",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_LC_035",
+    "type": "mcq",
+    "category": "Logical Capability",
+    "subCategory": "English Reading Comprehension",
+    "examTag": [
+      "Station Master"
+    ],
+    "passage": "Read the passage carefully and answer the questions that follow.\n\nAcross India, small patches of forest survive in the middle of farmland, protected not by fences or forest guards but by belief. These sacred groves — known as devrai in Maharashtra, kavu in Kerala and by many other names elsewhere — are usually dedicated to a local deity, and custom forbids cutting trees, hunting or even removing fallen branches from them. To a visitor, the rules may look like superstition. To an ecologist, they look remarkably like a conservation plan.\n\nBecause they have been left largely undisturbed for generations, many groves shelter plants that have vanished from the surrounding countryside, including medicinal herbs and old trees that act as seed banks for the region. Some protect springs and streams on which villagers depend in the dry months. In this sense, the stories attached to a grove — of a goddess who punishes the greedy, or a guardian spirit who walks its paths at night — function as a set of rules that the whole community can remember and enforce.\n\nYet the arrangement is fragile. When younger generations no longer share the old beliefs, or when land becomes valuable for roads and buildings, the taboo can weaken within a single lifetime. Several groves have already shrunk to a handful of trees around a shrine. Conservationists increasingly argue that the answer is not to replace tradition with official regulation, but to work with the communities that have guarded these forests, recognising their knowledge and giving them a voice in management.\n\nThe groves remind us that protecting nature is not only a matter of science; it is also a matter of what people choose to value.",
+    "question": "What role does the sentence 'To an ecologist, they look remarkably like a conservation plan' play in the passage?",
+    "options": [
+      "It provides statistical evidence for the decline of the groves.",
+      "It contrasts two ways of viewing the groves and introduces the central claim that the passage goes on to develop.",
+      "It rejects the idea that the groves have any religious significance.",
+      "It shifts the discussion from India to forests in other countries."
+    ],
+    "correctAnswer": "It contrasts two ways of viewing the groves and introduces the central claim that the passage goes on to develop.",
+    "explanation": "The preceding sentence gives an outsider's view ('superstition'); this sentence contrasts it with the ecologist's view and sets up the main claim — that beliefs work as conservation rules — which paragraph 2 develops. It gives no statistics, does not deny religious significance and does not leave India.",
+    "questionHi": "What role does the sentence 'To an ecologist, they look remarkably like a conservation plan' play in the passage?",
+    "optionsHi": [
+      "It provides statistical evidence for the decline of the groves.",
+      "It contrasts two ways of viewing the groves and introduces the central claim that the passage goes on to develop.",
+      "It rejects the idea that the groves have any religious significance.",
+      "It shifts the discussion from India to forests in other countries."
+    ],
+    "correctAnswerHi": "It contrasts two ways of viewing the groves and introduces the central claim that the passage goes on to develop.",
+    "explanationHi": "पिछला वाक्य बाहरी व्यक्ति का दृष्टिकोण ('अंधविश्वास') देता है; यह वाक्य उसकी तुलना पारिस्थितिकीविद् के दृष्टिकोण से करके मुख्य दावा प्रस्तुत करता है — कि आस्थाएँ संरक्षण के नियमों की तरह काम करती हैं — जिसे दूसरा अनुच्छेद विस्तार देता है। इसमें न आँकड़े हैं, न धार्मिक महत्व का खंडन है और न चर्चा भारत से बाहर जाती है।",
+    "group": "SM_RC_2",
+    "note": "Reading Comprehension is in English only as per CEN 08/2026.",
+    "noteHi": "CEN 08/2026 के अनुसार रीडिंग कॉम्प्रिहेंशन केवल अंग्रेज़ी में है।"
+  },
+  {
+    "id": "SM_MR_001",
+    "type": "mcq",
+    "category": "Mental Reasoning",
+    "subCategory": "Ranking & Arrangements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In a row of students, Kavita is 14th from the left end and 19th from the right end. How many students are there in the row?",
+    "options": [
+      "31",
+      "33",
+      "34",
+      "32"
+    ],
+    "correctAnswer": "32",
+    "explanation": "Total = (position from left) + (position from right) − 1 = 14 + 19 − 1 = 32.",
+    "questionHi": "विद्यार्थियों की एक पंक्ति में कविता बाएँ छोर से 14वें और दाएँ छोर से 19वें स्थान पर है। पंक्ति में कुल कितने विद्यार्थी हैं?",
+    "optionsHi": [
+      "31",
+      "33",
+      "34",
+      "32"
+    ],
+    "correctAnswerHi": "32",
+    "explanationHi": "कुल = (बाएँ से स्थान) + (दाएँ से स्थान) − 1 = 14 + 19 − 1 = 32।"
+  },
+  {
+    "id": "SM_MR_002",
+    "type": "mcq",
+    "category": "Mental Reasoning",
+    "subCategory": "Ranking & Arrangements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In a queue, Amit is 9th from the front and Bhavna is 16th from the back. When they interchange their positions, Amit becomes 21st from the front. How many people are there in the queue?",
+    "options": [
+      "36",
+      "35",
+      "37",
+      "38"
+    ],
+    "correctAnswer": "36",
+    "explanation": "After the interchange Amit occupies Bhavna's old place, which is 21st from the front and 16th from the back. Total = 21 + 16 − 1 = 36.",
+    "questionHi": "एक कतार में अमित आगे से 9वें और भावना पीछे से 16वें स्थान पर है। जब वे अपने स्थान आपस में बदल लेते हैं, तो अमित आगे से 21वें स्थान पर आ जाता है। कतार में कुल कितने व्यक्ति हैं?",
+    "optionsHi": [
+      "36",
+      "35",
+      "37",
+      "38"
+    ],
+    "correctAnswerHi": "36",
+    "explanationHi": "स्थान बदलने के बाद अमित भावना के पुराने स्थान पर है, जो आगे से 21वाँ और पीछे से 16वाँ है। कुल = 21 + 16 − 1 = 36।"
+  },
+  {
+    "id": "SM_MR_003",
+    "type": "mcq",
+    "category": "Mental Reasoning",
+    "subCategory": "Ranking & Arrangements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In a row of 40 passengers, Ravi is 12th from the left end and Sunil is 15th from the right end. How many passengers are there between Ravi and Sunil?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "correctAnswer": "13",
+    "explanation": "Sunil's position from the left = 40 − 15 + 1 = 26. Passengers between them = 26 − 12 − 1 = 13.",
+    "questionHi": "40 यात्रियों की एक पंक्ति में रवि बाएँ छोर से 12वें और सुनील दाएँ छोर से 15वें स्थान पर है। रवि और सुनील के बीच कितने यात्री हैं?",
+    "optionsHi": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "correctAnswerHi": "13",
+    "explanationHi": "बाएँ से सुनील का स्थान = 40 − 15 + 1 = 26। दोनों के बीच यात्री = 26 − 12 − 1 = 13।"
+  },
+  {
+    "id": "SM_MR_004",
+    "type": "mcq",
+    "category": "Mental Reasoning",
+    "subCategory": "Ranking & Arrangements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Six friends P, Q, R, S, T and U are sitting in a row, all facing north. R sits third from the left end. Q sits immediately to the right of R, and P sits immediately to the left of R. T sits at one of the extreme ends. Only one person sits between S and Q. Who sits second from the right end?",
+    "options": [
+      "S",
+      "Q",
+      "U",
+      "T"
+    ],
+    "correctAnswer": "U",
+    "explanation": "R = 3, Q = 4, P = 2 (positions from the left). T is at an end: if T = 6, S would have to be at 2 or 6 (one person between S and Q), both taken — impossible. So T = 1, S = 6 and U = 5. Order (left to right): T P R Q U S. Second from the right is U.",
+    "questionHi": "छह मित्र P, Q, R, S, T और U एक पंक्ति में उत्तर की ओर मुख करके बैठे हैं। R बाएँ छोर से तीसरे स्थान पर बैठा है। Q, R के ठीक दाएँ और P, R के ठीक बाएँ बैठा है। T किसी एक अंतिम छोर पर बैठा है। S और Q के बीच केवल एक व्यक्ति बैठा है। दाएँ छोर से दूसरे स्थान पर कौन बैठा है?",
+    "optionsHi": [
+      "S",
+      "Q",
+      "U",
+      "T"
+    ],
+    "correctAnswerHi": "U",
+    "explanationHi": "बाएँ से स्थान: R = 3, Q = 4, P = 2। T किसी छोर पर है: यदि T = 6 हो, तो S को स्थान 2 या 6 पर होना होगा (S और Q के बीच एक व्यक्ति), जो दोनों भरे हैं — असंभव। अतः T = 1, S = 6 और U = 5। क्रम (बाएँ से दाएँ): T P R Q U S। दाएँ छोर से दूसरा U है।"
+  },
+  {
+    "id": "SM_MR_005",
+    "type": "mcq",
+    "category": "Mental Reasoning",
+    "subCategory": "Ranking & Arrangements",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Among the students who passed an examination, Mohan ranked 7th from the top and 28th from the bottom. If 5 students failed and 3 students were absent, how many students were there in the class?",
+    "options": [
+      "40",
+      "41",
+      "39",
+      "42"
+    ],
+    "correctAnswer": "42",
+    "explanation": "Students who passed = 7 + 28 − 1 = 34. Total in class = 34 + 5 (failed) + 3 (absent) = 42.",
+    "questionHi": "एक परीक्षा में उत्तीर्ण विद्यार्थियों में मोहन का स्थान ऊपर से 7वाँ और नीचे से 28वाँ था। यदि 5 विद्यार्थी अनुत्तीर्ण हुए और 3 विद्यार्थी अनुपस्थित रहे, तो कक्षा में कुल कितने विद्यार्थी थे?",
+    "optionsHi": [
+      "40",
+      "41",
+      "39",
+      "42"
+    ],
+    "correctAnswerHi": "42",
+    "explanationHi": "उत्तीर्ण विद्यार्थी = 7 + 28 − 1 = 34। कक्षा में कुल = 34 + 5 (अनुत्तीर्ण) + 3 (अनुपस्थित) = 42।"
+  }
+]

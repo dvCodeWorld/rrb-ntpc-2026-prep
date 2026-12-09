@@ -13,7 +13,8 @@ import {
 } from 'lucide-react';
 import type { Question, TestConfig } from '../types/exam';
 import { REPEAT_BLOCK_DAYS } from '../utils/attempts';
-import { loadPyqQuestions, PYQ_CATEGORIES, SM2026_SECTIONS, type PyqIndex } from '../utils/pyq';
+import { loadPyqQuestions, PYQ_CATEGORIES, type PyqIndex, type PyqMeta } from '../utils/pyq';
+import { SM2026_SECTIONS } from '../data/sm2026Syllabus';
 import { loadPref, savePref } from '../utils/prefs';
 import {
   activeFilters,
@@ -65,6 +66,8 @@ interface CustomTestViewProps {
   /** filter handed over from the All Questions page */
   seedFilter: QFilter | null;
   onStartTest: (config: TestConfig, questions: Question[]) => void;
+  /** Station Master mix: the app builds the mock from this PYQ pool + hand-checked SM questions */
+  onStartSm2026: (pool: PyqMeta[], title: string, practice: boolean) => void;
 }
 
 export const CustomTestView: React.FC<CustomTestViewProps> = (props) => (
@@ -77,7 +80,11 @@ const MIX_OPTIONS: Array<{ id: Mix; label: string; hint: string }> = [
   { id: 'equal', label: 'Equal sections', hint: 'Same number from each section' },
   { id: 'custom', label: 'My own count per section', hint: 'Type how many from each section' },
   { id: 'random', label: 'Any mix', hint: 'Whatever matches, no section split' },
-  { id: 'sm2026', label: 'Station Master 2026', hint: SM2026_SECTIONS.map((s) => `${s.name} ${s.count}`).join(' · ') },
+  {
+    id: 'sm2026',
+    label: 'Station Master 2026 (CEN 08/2026)',
+    hint: `${SM2026_SECTIONS.map((s) => `${s.category} ${s.questions}`).join(' · ')} · syllabus topics only`,
+  },
 ];
 
 const ORDER_OPTIONS: Array<{ id: QOrder; label: string }> = [
@@ -92,6 +99,7 @@ const CustomTestLoaded: React.FC<CustomTestViewProps & { index: PyqIndex }> = ({
   ctx,
   seedFilter,
   onStartTest,
+  onStartSm2026,
 }) => {
   const [plan, setPlan] = useState<TestPlan>(() => {
     const stored = loadPref(PLAN_KEY, (raw) => (raw === null ? null : sanitizePlan(raw)));
@@ -130,6 +138,12 @@ const CustomTestLoaded: React.FC<CustomTestViewProps & { index: PyqIndex }> = ({
 
   const start = (p: TestPlan) => {
     const composed = composeTest(index, p, ctx);
+    if (p.mix === 'sm2026' && composed.pool) {
+      // the app adds the hand-checked Station Master questions and reports any shortfall itself
+      setMessage(null);
+      onStartSm2026(composed.pool, p.name.trim() || 'Station Master 2026 (CEN 08/2026) Mock', p.practice);
+      return;
+    }
     if (composed.ids.length === 0) {
       setMessage({
         tone: 'error',

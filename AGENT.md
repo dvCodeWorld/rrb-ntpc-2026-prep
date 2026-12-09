@@ -1,7 +1,7 @@
 # AGENT.md — Project Memory & Engineering Guide
 
 > **Canonical AI Agent Memory** for **RRB NTPC & RRB Station Master 2026** Exam Prep & CBT Simulator.  
-> **Last Verified:** `2026-11-26`  
+> **Last Verified:** `2026-12-09`  
 > **Workspace Root:** `D:\f2\Personal Project\rrb-ntpc-2026-prep`  
 > **Live Production URL:** https://dvcodeworld.github.io/rrb-ntpc-2026-prep/  
 > **GitHub Repository:** https://github.com/dvCodeWorld/rrb-ntpc-2026-prep  
@@ -14,7 +14,7 @@ This is a local-first, production-grade **React + TypeScript + Tailwind CSS** we
 
 Core capabilities:
 1. Structured bilingual (Hindi + English) local question bank in [`src/data/questions.json`](src/data/questions.json) supporting both `mcq` and `fill_in_blank` items (`questionHi`, `optionsHi`, `correctAnswerHi`, `explanationHi`).
-2. Official 4-category / 45-sub-category RRB syllabus taxonomy in [`src/data/syllabus.ts`](src/data/syllabus.ts).
+2. Syllabus taxonomy in [`src/data/syllabus.ts`](src/data/syllabus.ts): NTPC sections (GA / Maths / Reasoning), the four Station Master CEN 08/2026 sections from [`src/data/sm2026Syllabus.ts`](src/data/sm2026Syllabus.ts), and CBAT. Every `SyllabusCategoryMeta` has `exam: 'NTPC' | 'SM'`; NTPC mocks use `NTPC_CATEGORIES` only.
 3. Client-side persistence in `localStorage` (`rrb_ntpc_2026_prep_v1`) for seen question IDs, bookmarks, custom imported JSON questions, test history, candidate settings, and language preference (`'both' | 'hi' | 'en'`, defaulting to `'both'`).
 4. Authentic TCS iON–style bilingual CBT Exam Simulator with live `हिं+EN` / `हिंदी` / `EN` switcher, countdown timer, section switcher, 5-state Question Palette, and `-1/3` negative marking (`0` for CBAT/Study mode).
 5. Interactive Station Master CBAT Psycho Lab (Track/Station Memory, Sum of Odd Numbers, Spatial Shortest Route).
@@ -46,6 +46,8 @@ npm run build
 npm run lint
 node -e "const qs = require('./src/data/questions.json'); const ids = new Set(qs.map(q=>q.id)); const badMcq = qs.filter(q=>q.type==='mcq' && !q.options.includes(q.correctAnswer)); const badBlank = qs.filter(q=>q.type==='fill_in_blank' && q.options.length !== 0); const badHi = qs.filter(q=>!q.questionHi || !q.explanationHi || (q.type==='mcq' && (!Array.isArray(q.optionsHi) || q.optionsHi.length !== q.options.length))); console.log({total: qs.length, uniqueIds: ids.size, badMcq: badMcq.map(q=>q.id), badBlank: badBlank.map(q=>q.id), badHi: badHi.map(q=>q.id)});"
 ```
+Station Master bank: `node scripts/check_sm2026.mjs` must report `{ total: 152, problems: 0 }` and each `node scripts/sm2026/verify_*.cjs` must print `ALL CHECKS PASSED`.
+
 Expected baseline (as of `2026-11-25`): `npm run build` exits 0, `npm run lint` reports `0 warnings and 0 errors`, and `questions.json` reports `{ total: 86, uniqueIds: 86, badMcq: [], badBlank: [], badHi: [] }`.
 
 PYQ bank check (as of `2026-12-09`): `node scripts/check_pyq.mjs` reports `problems: 0` with `questions: 49489, uniqueIds: 49489, papers: 620, sittings: 343`; `python3 scripts/check_duplicates.py` reports `duplicates: 0` across the PYQ bank and `questions.json` (see [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md)).
@@ -83,8 +85,13 @@ gh run list -L 3
 | [`src/components/QuestionExtras.tsx`](src/components/QuestionExtras.tsx) | Shared question images, passage, "asked in" chips, OCR note |
 | [`src/utils/pdfText.ts`](src/utils/pdfText.ts) / [`pdfLazy.ts`](src/utils/pdfLazy.ts) | Canvas text for Hindi in PDFs / lazy-loading of the PDF engine |
 | [`src/types/exam.ts`](src/types/exam.ts) | Canonical TypeScript interfaces (`Question`, `TestConfig`, `TestAttempt`, `ProgressStore`) |
-| [`src/data/syllabus.ts`](src/data/syllabus.ts) | 4 official categories, 45 sub-categories, `EXAM_PATTERNS`, and `matchesSubCategory()` |
-| [`src/data/questions.json`](src/data/questions.json) | Master local question bank (86 verified questions: 30 GA, 25 Math, 20 Reasoning, 11 CBAT) |
+| [`src/data/syllabus.ts`](src/data/syllabus.ts) | `SYLLABUS` (NTPC + SM + CBAT), `ALL_CATEGORIES`, `NTPC_CATEGORIES`, `EXAM_PATTERNS` (cbt1, cbt2, sm2026, cbat), `matchesSubCategory()` |
+| [`src/data/questions.json`](src/data/questions.json) | NTPC + CBAT local bank (86 verified questions: 30 GA, 25 Math, 20 Reasoning, 11 CBAT) |
+| [`src/data/sm2026Syllabus.ts`](src/data/sm2026Syllabus.ts) | Station Master CEN 08/2026 sections, topic lists, notes; source of truth for SM topic names |
+| [`src/data/sm2026/`](src/data/sm2026) | 152 hand-checked Station Master questions (4 JSON files + `index.ts`); DI sets carry `figures` + `group` |
+| [`src/utils/sm2026Mock.ts`](src/utils/sm2026Mock.ts) | Station Master mock: per-section topic round-robin, sets kept together, PYQs remapped to SM sections |
+| [`src/components/DataFigure.tsx`](src/components/DataFigure.tsx) | Draws `figures` (table, bar, line, pie, scatter, normal curve, Venn) for DI questions |
+| [`scripts/check_sm2026.mjs`](scripts/check_sm2026.mjs) / [`scripts/sm2026/`](scripts/sm2026) | SM bank integrity (syllabus topics, bilingual fields, sets) / per-file answer recomputation |
 | [`src/utils/storage.ts`](src/utils/storage.ts) | `localStorage` persistence (`rrb_ntpc_2026_prep_v1`) + `validateQuestionsPayload()` |
 | [`src/utils/scoring.ts`](src/utils/scoring.ts) | Preset/custom mock generators, unseen prioritization, answer normalization, `-1/3` scoring |
 | [`src/utils/pdfExport.ts`](src/utils/pdfExport.ts) | Client-side PDF scorecard & answer key export |
@@ -96,15 +103,11 @@ gh run list -L 3
 ## 4. Verified Domain Snapshot (Quick Reference)
 Full details and sources are stored in [`docs/EXAM_SPEC_2026.md`](docs/EXAM_SPEC_2026.md). Key facts every agent must respect:
 
-- **App Syllabus Categories (4):**
-  1. `General Awareness` — `40% weightage in CBT-1` (40/100 Qs) | `50% in CBT-2` (50/120 Qs), 9 sub-categories.
-  2. `Mathematics` — `30% weightage in CBT-1` (30/100 Qs) | `35% in CBT-2` (35/120 Qs), 15 sub-categories.
-  3. `General Intelligence & Reasoning` — `30% weightage in CBT-1` (30/100 Qs) | `35% in CBT-2` (35/120 Qs), 16 sub-categories.
-  4. `Station Master Special — CBAT` — 5 sub-categories (`Memory Test`, `Selective Attention`, `Spatial Scanning`, `Information Ordering`, `Personality/Situational Judgment`).
-- **Two Active 2026 RRB Recruitment Tracks Verified on `2026-11-25`:**
-  - **CEN 06/2026 (NTPC Graduate):** 3,548 vacancies; tentative CBT-1 start in 4th week of December 2026; CBT-1 (100 Qs, 90 min, `-1/3`) & CBT-2 (120 Qs, 90 min, `-1/3`); CBTST (typing test) dispensed with for typist-related graduate posts under CEN 06/2026.
-  - **CEN 08/2026 (Standalone Station Master, Pay Level-6):** 1,265 vacancies; notification Oct 26, 2026; applications Oct 27 – Nov 25, 2026; correction Nov 28 – Dec 7, 2026. Uses a **100-MCQ / 120-min Single-Stage CBT** (Basic Science & Math 30, Data Analysis & Interpretation 30, Logical Capability + English RC 20, Mental Reasoning 20; no separate GA section) + **CBAT** (5 batteries / 6 scores, **0 negative marking**, **min T-Score 42 in every battery with no category relaxation**, **70% CBT + 30% CBAT** final merit) + **A-2 Medical Standard**.
-- **Note on App Coverage:** The UI implements the classic CBT-1 (`40:30:30`), CBT-2 (`50:35:35`), and Station Master CBAT presets plus a Custom Builder. The **CEN 08/2026 Single-Stage Station Master** mock lives in the PYQ tab (`pickSm2026Ids` / `SM2026_SECTIONS` in `src/utils/pyq.ts`), built from PYQs by 2026 sub-topic; English RC has no questions yet. **2026 syllabus mode** (`settings.syllabus2026Mode`) starts PYQ mocks from 2025+ papers and hides outdated current affairs — see [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md) §3. Re-run `node scripts/tag_pyq_2026.mjs` whenever `public/pyq` is rebuilt.
+- **App Syllabus Categories:** NTPC — `General Awareness` (CBT-1 40/100, CBT-2 50/120), `Mathematics` (30/100, 35/120), `General Intelligence & Reasoning` (30/100, 35/120). Station Master CEN 08/2026 — `Basic Science & Mathematics` 30, `Data Analysis & Interpretation` 30, `Logical Capability` 20 (incl. English-only RC), `Mental Reasoning` 20. Plus `Station Master Special — CBAT` (SM stage 2).
+- **RRB NTPC 2026 (CEN 06/2026 Graduate, 3,548 posts; CEN 07/2026 UG, 1,688 posts):** CBT-1 (100 Qs, 90 min, −1/3, screening) → CBT-2 (120 Qs, 90 min, −1/3, merit) → DV → Medical. **No CBAT and no CBTST for NTPC from 2026.** No English section.
+- **Station Master (CEN 08/2026, standalone, Level 6, 1,265 posts; verified 2026-12-09):** single-stage CBT 100 Qs / 120 min / −1/3 — Part A 60 (Basic Science & Maths 30 + DI 30), Part B Logical Capability 20, Part C Mental Reasoning 20. **No General Awareness.** Then CBAT (T-score ≥ 42 in every battery, no relaxation, no negative marking, 30% of merit) → DV → A-2 medical. Min CBT marks UR/EWS 40%, OBC-NCL/SC 30%, ST 25%. Full topic lists: [`docs/EXAM_SPEC_2026.md`](docs/EXAM_SPEC_2026.md).
+- **Station Master questions must stay inside the CEN 08/2026 syllabus.** The SM mock (`handleStartSm2026` in `App.tsx` → `src/utils/sm2026Mock.ts`) uses only (1) `src/data/sm2026/` questions and (2) PYQs with a strict SM tag (`tags.json` v2 `sm`/`smTopics`, from `scripts/tag_pyq_2026.mjs`). Science PYQs are deliberately NOT tagged (≈25% false hits); SI/CI, directions, mathematical operations, classification, figure reasoning, decision making, statement-conclusion (except assumptions) are excluded. If a section runs short the mock starts short and says so — never fill with off-syllabus questions.
+- **2026 syllabus mode** (`settings.syllabus2026Mode`) starts NTPC PYQ mocks from 2025+ papers and hides outdated current affairs — see [`docs/PYQ_BANK.md`](docs/PYQ_BANK.md) §3. Re-run `node scripts/tag_pyq_2026.mjs` whenever `public/pyq` is rebuilt.
 
 ---
 

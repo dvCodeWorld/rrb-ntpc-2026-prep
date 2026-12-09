@@ -2,11 +2,75 @@ export type QuestionType = 'mcq' | 'fill_in_blank';
 
 export type ExamLanguage = 'both' | 'hi' | 'en';
 
+/**
+ * RRB NTPC (CEN 06/2026 & 07/2026) sections, then the four CBT sections of the standalone
+ * Station Master notification (CEN 08/2026), then the Station Master CBAT (stage 2).
+ */
 export type ExamCategory =
   | 'General Awareness'
   | 'Mathematics'
   | 'General Intelligence & Reasoning'
+  | 'Basic Science & Mathematics'
+  | 'Data Analysis & Interpretation'
+  | 'Logical Capability'
+  | 'Mental Reasoning'
   | 'Station Master Special — CBAT';
+
+/** Chart / table label: plain text, or English + Hindi. */
+export type FigLabel = string | { en: string; hi: string };
+
+/**
+ * Data drawn by the DataFigure component (Data Analysis & Interpretation questions).
+ * Venn `regions` keys are the exclusive regions: A, B, C, AB, AC, BC, ABC and `none` (outside every set).
+ */
+export type DataFigure =
+  | { kind: 'table'; title?: FigLabel; columns: FigLabel[]; rows: FigLabel[][]; note?: FigLabel }
+  | {
+      kind: 'bar' | 'line';
+      title?: FigLabel;
+      categories: FigLabel[];
+      series: Array<{ name: FigLabel; values: number[] }>;
+      xLabel?: FigLabel;
+      yLabel?: FigLabel;
+      unit?: string;
+      note?: FigLabel;
+    }
+  | {
+      kind: 'pie';
+      title?: FigLabel;
+      slices: Array<{ label: FigLabel; value: number }>;
+      /** '%' (shares), '°' (central angles) or a unit such as '₹ crore' */
+      unit?: string;
+      note?: FigLabel;
+    }
+  | {
+      kind: 'scatter';
+      title?: FigLabel;
+      xLabel: FigLabel;
+      yLabel: FigLabel;
+      points: Array<{ x: number; y: number; label?: string }>;
+      /** draw the y = x reference line */
+      diagonal?: boolean;
+      note?: FigLabel;
+    }
+  | {
+      kind: 'normal';
+      title?: FigLabel;
+      mean: number;
+      sd: number;
+      xLabel?: FigLabel;
+      /** shaded interval, in the variable's own units */
+      shadeFrom?: number;
+      shadeTo?: number;
+      note?: FigLabel;
+    }
+  | {
+      kind: 'venn';
+      title?: FigLabel;
+      sets: FigLabel[];
+      regions: Record<string, number | string>;
+      note?: FigLabel;
+    };
 
 export type ExamTag = 'CBT-1' | 'CBT-2' | 'Station Master';
 
@@ -25,6 +89,8 @@ export interface QuestionSource {
   note?: string;
   /** 2026 syllabus sub-topic guessed from keywords (approximate). */
   topic2026?: string;
+  /** Station Master CEN 08/2026 syllabus topic (strict keyword match); absent = not in the SM syllabus. */
+  smTopic2026?: string;
   /** General Awareness question whose answer depends on when it was asked (office holders, events, rankings). */
   timeSensitive?: boolean;
 }
@@ -51,6 +117,13 @@ export interface Question {
   passage?: string;
   passageHi?: string;
   passageImages?: string[];
+  /** Charts / tables drawn in the app (Data Analysis & Interpretation sets). */
+  figures?: DataFigure[];
+  /** Questions that share one passage / data set; mocks keep a set together. */
+  group?: string;
+  /** Short note shown with the question (e.g. "English-only section as per CEN 08/2026"). */
+  note?: string;
+  noteHi?: string;
   /** Present for previous-year questions. */
   source?: QuestionSource;
 }
@@ -73,6 +146,7 @@ export type TestMode =
   | 'cbt1_mock'
   | 'cbt2_mock'
   | 'cbat_mock'
+  | 'sm2026_mock'
   | 'custom_mock'
   | 'practice'
   | 'pyq_mock'

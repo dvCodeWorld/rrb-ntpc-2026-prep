@@ -1,4 +1,6 @@
 import baseQuestionsRaw from '../data/questions.json';
+import { SM2026_QUESTIONS } from '../data/sm2026/index';
+import { ALL_CATEGORIES } from '../data/syllabus';
 import type {
   ExamCategory,
   ExamTag,
@@ -26,7 +28,8 @@ const DEFAULT_STORE: ProgressStore = {
   settings: DEFAULT_SETTINGS,
 };
 
-export const BASE_QUESTIONS: Question[] = baseQuestionsRaw as Question[];
+/** Built-in bank: NTPC + CBAT questions (questions.json) and Station Master CEN 08/2026 questions. */
+export const BASE_QUESTIONS: Question[] = [...(baseQuestionsRaw as Question[]), ...SM2026_QUESTIONS];
 
 export function loadProgressStore(): ProgressStore {
   try {
@@ -74,12 +77,7 @@ export function getAllQuestions(customQuestions: Question[]): Question[] {
   return Array.from(map.values());
 }
 
-const VALID_CATEGORIES = new Set<ExamCategory>([
-  'General Awareness',
-  'Mathematics',
-  'General Intelligence & Reasoning',
-  'Station Master Special — CBAT',
-]);
+const VALID_CATEGORIES = new Set<ExamCategory>(ALL_CATEGORIES);
 
 const VALID_TAGS = new Set<ExamTag>(['CBT-1', 'CBT-2', 'Station Master']);
 
@@ -165,6 +163,12 @@ export function validateQuestionsPayload(payload: unknown): {
         typeof q.explanationHi === 'string' && q.explanationHi.trim()
           ? q.explanationHi.trim()
           : undefined,
+      ...(typeof q.passage === 'string' && q.passage.trim() ? { passage: q.passage } : {}),
+      ...(typeof q.passageHi === 'string' && q.passageHi.trim() ? { passageHi: q.passageHi } : {}),
+      ...(Array.isArray(q.figures) ? { figures: q.figures as Question['figures'] } : {}),
+      ...(typeof q.group === 'string' && q.group.trim() ? { group: q.group.trim() } : {}),
+      ...(typeof q.note === 'string' && q.note.trim() ? { note: q.note } : {}),
+      ...(typeof q.noteHi === 'string' && q.noteHi.trim() ? { noteHi: q.noteHi } : {}),
     });
   });
 

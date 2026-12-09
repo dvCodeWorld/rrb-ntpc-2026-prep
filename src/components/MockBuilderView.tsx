@@ -9,7 +9,8 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { matchesSubCategory, SYLLABUS } from '../data/syllabus';
+import { matchesSubCategory, NTPC_CATEGORIES, SYLLABUS } from '../data/syllabus';
+import { SM2026_NOTES, SM2026_SECTIONS } from '../data/sm2026Syllabus';
 import type { ExamCategory, ExamTag, Question, QuestionType } from '../types/exam';
 import type { CustomTestOptions } from '../utils/scoring';
 
@@ -19,6 +20,8 @@ interface MockBuilderViewProps {
   prioritizeUnseen: boolean;
   onTogglePrioritizeUnseen: (val: boolean) => void;
   onStartPreset: (preset: 'cbt1' | 'cbt2' | 'cbat', count?: number) => void;
+  /** Station Master CEN 08/2026 full mock (100 Qs, 120 min) */
+  onStartSm2026: () => void;
   onStartCustom: (options: CustomTestOptions) => void;
 }
 
@@ -28,6 +31,7 @@ export const MockBuilderView: React.FC<MockBuilderViewProps> = ({
   prioritizeUnseen,
   onTogglePrioritizeUnseen,
   onStartPreset,
+  onStartSm2026,
   onStartCustom,
 }) => {
   const seenSet = useMemo(() => new Set(seenIds), [seenIds]);
@@ -57,7 +61,8 @@ export const MockBuilderView: React.FC<MockBuilderViewProps> = ({
         subs.push(...meta.subCategories);
       }
     }
-    return subs;
+    // NTPC and Station Master share some topic names (Number System, Syllogism…)
+    return Array.from(new Set(subs));
   }, [selectedCategories]);
 
   const matchingCount = useMemo(() => {
@@ -90,7 +95,7 @@ export const MockBuilderView: React.FC<MockBuilderViewProps> = ({
   ]);
 
   const nonCbatCount = useMemo(
-    () => questions.filter((q) => q.category !== 'Station Master Special — CBAT').length,
+    () => questions.filter((q) => NTPC_CATEGORIES.includes(q.category)).length,
     [questions],
   );
   const cbatCount = useMemo(
@@ -131,6 +136,49 @@ export const MockBuilderView: React.FC<MockBuilderViewProps> = ({
       </div>
 
       {/* Official Presets */}
+      {/* Station Master CEN 08/2026 */}
+      <section className="rounded-2xl border border-teal-200 bg-gradient-to-r from-teal-50 to-sky-50 p-6 shadow-xs">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0">
+            <span className="rounded-full bg-teal-600 px-2.5 py-1 text-xs font-bold text-white">
+              STATION MASTER · CEN 08/2026
+            </span>
+            <h2 className="mt-3 text-lg font-bold text-slate-900">Station Master 2026 Full CBT Mock</h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              100 Qs · 120 min · −1/3 · sections exactly as in the notice. Only CEN 08/2026 syllabus topics:
+              hand-checked Station Master questions first (charts, scatter plots, Venn, English RC…), then
+              previous-year questions whose topic is in the syllabus. No General Awareness.
+            </p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {SM2026_SECTIONS.map((sec) => (
+                <div key={sec.category} className="rounded-lg bg-white/80 px-3 py-2 text-xs ring-1 ring-teal-100">
+                  <div className="flex items-center justify-between font-semibold text-slate-900">
+                    <span>{sec.category}</span>
+                    <span className="font-mono">{sec.questions}</span>
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+                    {sec.groups.flatMap((g) => g.topics).join(' · ')}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <ul className="mt-3 list-disc space-y-0.5 pl-4 text-[11px] text-teal-900">
+              {SM2026_NOTES.slice(0, 2).map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
+          <button
+            type="button"
+            onClick={onStartSm2026}
+            className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
+          >
+            <Play className="h-4 w-4 fill-current" />
+            Start SM 2026 Mock
+          </button>
+        </div>
+      </section>
+
       <div className="grid gap-5 lg:grid-cols-3">
         {/* CBT-1 */}
         <div className="flex flex-col justify-between rounded-2xl border border-indigo-200 bg-white p-6 shadow-xs">
@@ -193,7 +241,7 @@ export const MockBuilderView: React.FC<MockBuilderViewProps> = ({
               RRB NTPC CBT-2 Merit Mock
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              Follows CBT-2Mains distribution (50 GA : 35 Math : 35 Reasoning) at 45 sec/Q
+              Follows CBT-2 (Mains) distribution (50 GA : 35 Math : 35 Reasoning) at 45 sec/Q
               pace with -1/3 negative marking.
             </p>
             <div className="mt-4">
@@ -233,7 +281,7 @@ export const MockBuilderView: React.FC<MockBuilderViewProps> = ({
           <div>
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700">
-                STATION MASTER
+                STATION MASTER · STAGE 2
               </span>
               <span className="font-mono text-xs text-slate-500">Zero Negative</span>
             </div>
@@ -245,8 +293,8 @@ export const MockBuilderView: React.FC<MockBuilderViewProps> = ({
               Scanning, Information Ordering & Situational Judgment ({cbatCount} items).
             </p>
             <div className="mt-4 rounded-lg bg-rose-50/70 p-3 text-xs text-rose-800">
-              Includes both MCQ and Fill-in-the-Blank psycho calculations. No negative
-              marking.
+              CBAT is only for Station Master (not NTPC from 2026). Qualifying: T-score ≥ 42 in every
+              battery. Battery names follow the earlier RDSO pattern — CEN 08/2026 does not list them.
             </div>
           </div>
           <button

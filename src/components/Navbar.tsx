@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </div>
             <p className="hidden whitespace-nowrap text-xs text-slate-500 sm:block">
-              CBT-1 • CBT-2 • Station Master CBAT Prep
+              NTPC CBT-1 • CBT-2 • Station Master CEN 08/2026
             </p>
           </div>
         </button>

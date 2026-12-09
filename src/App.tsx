@@ -24,6 +24,8 @@ import {
   type AttemptLog,
 } from './utils/attempts';
 import type { QFilter, UserCtx } from './utils/questionFilter';
+import { loadPyqIndex, type PyqIndex, type PyqMeta } from './utils/pyq';
+import type { SmSectionReport } from './utils/sm2026Mock';
 import {
   buildCustomTest,
   buildPresetMockTest,
@@ -187,6 +189,53 @@ export function App() {
     setActiveTest(config);
   };
 
+  // Station Master CEN 08/2026 mock: hand-checked SM questions + strictly tagged PYQs (lazy-loaded).
+  const [smStatus, setSmStatus] = useState<{ tone: 'busy' | 'warn' | 'error'; text: string } | null>(null);
+  const handleStartSm2026 = async (opts: { pool?: PyqMeta[]; title?: string; practice?: boolean } = {}) => {
+    setSmStatus({ tone: 'busy', text: 'Building Station Master 2026 mock…' });
+    try {
+      const sm = await import('./utils/sm2026Mock');
+      let index: PyqIndex | null = null;
+      try {
+        index = await loadPyqIndex();
+      } catch {
+        index = null; // hand-checked questions still work offline
+      }
+      const pool = opts.pool ?? index?.metas ?? [];
+      const cands = [...sm.localSmCandidates(allQuestions), ...sm.pyqSmCandidates(pool)];
+      const seen = new Set([...store.seenQuestionIds, ...Object.keys(attemptLog)]);
+      const { ids, sections } = sm.pickSm2026(
+        cands,
+        seen,
+        store.settings.prioritizeUnseen,
+        new Set(userCtx.recent.keys()),
+      );
+      const local = new Map(allQuestions.map((q) => [q.id, q]));
+      const questions = await sm.loadSm2026Questions(index, ids, local, (d, t) =>
+        setSmStatus({ tone: 'busy', text: `Loading questions… ${d}/${t}` }),
+      );
+      if (questions.length === 0) {
+        setSmStatus({ tone: 'error', text: 'No Station Master questions could be loaded.' });
+        return;
+      }
+      const short = sections.filter((x: SmSectionReport) => x.got < x.want);
+      setSmStatus(
+        short.length
+          ? {
+              tone: 'warn',
+              text: `Only ${questions.length} of 100 questions available (${short
+                .map((x) => `${x.name} ${x.got}/${x.want}`)
+                .join(', ')}). Off-syllabus questions are never used to fill the gap.`,
+            }
+          : null,
+      );
+      const title = `${opts.title ?? 'Station Master 2026 (CEN 08/2026) Mock'} (${questions.length} Qs)`;
+      handleStartPyqTest(sm.sm2026TestConfig(title, questions.map((q) => q.id), opts.practice), questions);
+    } catch (err: unknown) {
+      setSmStatus({ tone: 'error', text: err instanceof Error ? err.message : 'Could not build the mock.' });
+    }
+  };
+
   const handleTestComplete = (attempt: TestAttempt, seenQuestionIds: string[]) => {
     const at = Date.now();
     setAttemptLog((prev) => recordAttempt(prev, attempt, seenQuestionIds, at));
@@ -251,6 +300,25 @@ export function App() {
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        {smStatus && (
+          <div
+            role="status"
+            className={`mb-4 flex items-start justify-between gap-3 rounded-xl px-4 py-2.5 text-sm ring-1 ${
+              smStatus.tone === 'error'
+                ? 'bg-rose-50 text-rose-800 ring-rose-200'
+                : smStatus.tone === 'warn'
+                  ? 'bg-amber-50 text-amber-800 ring-amber-200'
+                  : 'bg-indigo-50 text-indigo-800 ring-indigo-200'
+            }`}
+          >
+            <span>{smStatus.text}</span>
+            {smStatus.tone !== 'busy' && (
+              <button type="button" onClick={() => setSmStatus(null)} className="shrink-0 text-xs font-semibold underline">
+                Dismiss
+              </button>
+            )}
+          </div>
+        )}
         <Suspense fallback={<PageLoading />}>
         {viewingAttempt ? (
           <TestResultView
@@ -272,6 +340,7 @@ export function App() {
             settings={store.settings}
             onUpdateSettings={handleUpdateSettings}
             onStartPreset={(preset) => handleStartPreset(preset)}
+            onStartSm2026={() => void handleStartSm2026()}
             onPracticeCategory={handlePracticeCategory}
             onNavigate={(tab) => setActiveTab(tab)}
           />
@@ -280,6 +349,7 @@ export function App() {
             ctx={userCtx}
             seedFilter={customSeed}
             onStartTest={handleStartPyqTest}
+            onStartSm2026={(pool, title, practice) => void handleStartSm2026({ pool, title, practice })}
           />
         ) : activeTab === 'questions' ? (
           <AllQuestionsView
@@ -307,6 +377,7 @@ export function App() {
             syllabus2026Mode={store.settings.syllabus2026Mode}
             onToggleSyllabus2026Mode={(on) => handleUpdateSettings({ syllabus2026Mode: on })}
             onStartTest={handleStartPyqTest}
+            onStartSm2026={() => void handleStartSm2026()}
             onToggleBookmark={handleToggleBookmark}
           />
         ) : activeTab === 'mock' ? (
@@ -318,6 +389,7 @@ export function App() {
               handleUpdateSettings({ prioritizeUnseen: val })
             }
             onStartPreset={handleStartPreset}
+            onStartSm2026={() => void handleStartSm2026()}
             onStartCustom={handleStartCustom}
           />
         ) : activeTab === 'bank' ? (
@@ -363,7 +435,7 @@ export function App() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-        RRB NTPC &amp; Station Master 2026 Exam Prep • Local-first{' '}
+        RRB NTPC (CEN 06 &amp; 07/2026) &amp; Station Master (CEN 08/2026) Exam Prep • Local-first{' '}
         <code>questions.json</code> + <code>localStorage</code> • Client-side PDF
         Scorecard Export
       </footer>

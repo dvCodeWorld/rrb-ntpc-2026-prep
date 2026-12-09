@@ -1,0 +1,1728 @@
+[
+  {
+    "id": "SM_DI_101",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Scatter Plots",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "For how many stations was the footfall in 2025 higher than in 2024?",
+    "questionHi": "कितने स्टेशनों पर 2025 में यात्री संख्या 2024 की तुलना में अधिक थी?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "optionsHi": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "correctAnswer": "6",
+    "correctAnswerHi": "6",
+    "explanation": "Points above the line y = x have y > x: A (40→50), B (60→65), D (50→60), F (30→40), I (75→90), J (45→60) = 6. E (70→70) lies on the line (no change) and must not be counted.",
+    "explanationHi": "रेखा y = x के ऊपर स्थित बिंदुओं में y > x है: A (40→50), B (60→65), D (50→60), F (30→40), I (75→90), J (45→60) = 6। E (70→70) रेखा पर है (कोई परिवर्तन नहीं), इसलिए इसे नहीं गिना जाएगा।",
+    "passage": "The scatter plot shows the average daily footfall (in thousand passengers) of ten stations A–J in 2024 (x-axis) and 2025 (y-axis). Study it and answer the questions that follow.",
+    "passageHi": "प्रकीर्ण आरेख (स्कैटर प्लॉट) दस स्टेशनों A–J की 2024 (x-अक्ष) और 2025 (y-अक्ष) में औसत दैनिक यात्री संख्या (हज़ार यात्री) दर्शाता है। इसका अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।",
+    "figures": [
+      {
+        "kind": "scatter",
+        "title": {
+          "en": "Average daily footfall at 10 stations: 2024 vs 2025",
+          "hi": "10 स्टेशनों पर औसत दैनिक यात्री संख्या: 2024 बनाम 2025"
+        },
+        "xLabel": {
+          "en": "Footfall in 2024 (thousand per day)",
+          "hi": "2024 में यात्री संख्या (हज़ार प्रतिदिन)"
+        },
+        "yLabel": {
+          "en": "Footfall in 2025 (thousand per day)",
+          "hi": "2025 में यात्री संख्या (हज़ार प्रतिदिन)"
+        },
+        "points": [
+          {
+            "x": 40,
+            "y": 50,
+            "label": "A"
+          },
+          {
+            "x": 60,
+            "y": 65,
+            "label": "B"
+          },
+          {
+            "x": 80,
+            "y": 70,
+            "label": "C"
+          },
+          {
+            "x": 50,
+            "y": 60,
+            "label": "D"
+          },
+          {
+            "x": 70,
+            "y": 70,
+            "label": "E"
+          },
+          {
+            "x": 30,
+            "y": 40,
+            "label": "F"
+          },
+          {
+            "x": 100,
+            "y": 85,
+            "label": "G"
+          },
+          {
+            "x": 50,
+            "y": 40,
+            "label": "H"
+          },
+          {
+            "x": 75,
+            "y": 90,
+            "label": "I"
+          },
+          {
+            "x": 45,
+            "y": 60,
+            "label": "J"
+          }
+        ],
+        "diagonal": true,
+        "note": {
+          "en": "The dashed line is y = x. All values are multiples of 5.",
+          "hi": "धराशायी (डैश) रेखा y = x है। सभी मान 5 के गुणज हैं।"
+        }
+      }
+    ],
+    "group": "SM_DI_B1"
+  },
+  {
+    "id": "SM_DI_102",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Scatter Plots",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "For how many stations did the footfall grow by at least 20% from 2024 to 2025?",
+    "questionHi": "कितने स्टेशनों पर 2024 से 2025 तक यात्री संख्या में कम से कम 20% की वृद्धि हुई?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "optionsHi": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "correctAnswer": "5",
+    "correctAnswerHi": "5",
+    "explanation": "Need y ≥ 1.2x. A: 50 ≥ 48 (25%), D: 60 = 60 (20%), F: 40 ≥ 36 (33.3%), I: 90 = 90 (20%), J: 60 ≥ 54 (33.3%) → 5. B grew only 8.3%. \"At least\" includes exactly 20% (D and I); counting only growth above 20% gives the trap answer 3.",
+    "explanationHi": "शर्त y ≥ 1.2x है। A: 50 ≥ 48 (25%), D: 60 = 60 (20%), F: 40 ≥ 36 (33.3%), I: 90 = 90 (20%), J: 60 ≥ 54 (33.3%) → 5। B में केवल 8.3% वृद्धि हुई। \"कम से कम\" में ठीक 20% (D और I) भी शामिल है; केवल 20% से अधिक गिनने पर गलत उत्तर 3 आता है।",
+    "passage": "The scatter plot shows the average daily footfall (in thousand passengers) of ten stations A–J in 2024 (x-axis) and 2025 (y-axis). Study it and answer the questions that follow.",
+    "passageHi": "प्रकीर्ण आरेख (स्कैटर प्लॉट) दस स्टेशनों A–J की 2024 (x-अक्ष) और 2025 (y-अक्ष) में औसत दैनिक यात्री संख्या (हज़ार यात्री) दर्शाता है। इसका अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।",
+    "figures": [
+      {
+        "kind": "scatter",
+        "title": {
+          "en": "Average daily footfall at 10 stations: 2024 vs 2025",
+          "hi": "10 स्टेशनों पर औसत दैनिक यात्री संख्या: 2024 बनाम 2025"
+        },
+        "xLabel": {
+          "en": "Footfall in 2024 (thousand per day)",
+          "hi": "2024 में यात्री संख्या (हज़ार प्रतिदिन)"
+        },
+        "yLabel": {
+          "en": "Footfall in 2025 (thousand per day)",
+          "hi": "2025 में यात्री संख्या (हज़ार प्रतिदिन)"
+        },
+        "points": [
+          {
+            "x": 40,
+            "y": 50,
+            "label": "A"
+          },
+          {
+            "x": 60,
+            "y": 65,
+            "label": "B"
+          },
+          {
+            "x": 80,
+            "y": 70,
+            "label": "C"
+          },
+          {
+            "x": 50,
+            "y": 60,
+            "label": "D"
+          },
+          {
+            "x": 70,
+            "y": 70,
+            "label": "E"
+          },
+          {
+            "x": 30,
+            "y": 40,
+            "label": "F"
+          },
+          {
+            "x": 100,
+            "y": 85,
+            "label": "G"
+          },
+          {
+            "x": 50,
+            "y": 40,
+            "label": "H"
+          },
+          {
+            "x": 75,
+            "y": 90,
+            "label": "I"
+          },
+          {
+            "x": 45,
+            "y": 60,
+            "label": "J"
+          }
+        ],
+        "diagonal": true,
+        "note": {
+          "en": "The dashed line is y = x. All values are multiples of 5.",
+          "hi": "धराशायी (डैश) रेखा y = x है। सभी मान 5 के गुणज हैं।"
+        }
+      }
+    ],
+    "group": "SM_DI_B1"
+  },
+  {
+    "id": "SM_DI_103",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Scatter Plots",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which station recorded the largest percentage decline in footfall from 2024 to 2025?",
+    "questionHi": "2024 से 2025 तक किस स्टेशन की यात्री संख्या में सबसे अधिक प्रतिशत गिरावट दर्ज हुई?",
+    "options": [
+      "H",
+      "G",
+      "C",
+      "E"
+    ],
+    "optionsHi": [
+      "H",
+      "G",
+      "C",
+      "E"
+    ],
+    "correctAnswer": "H",
+    "correctAnswerHi": "H",
+    "explanation": "Stations below y = x: C 80→70 (−12.5%), G 100→85 (−15%), H 50→40 (−20%). H has the largest percentage decline. G has the largest absolute decline (15 thousand) but on a bigger base.",
+    "explanationHi": "y = x के नीचे के स्टेशन: C 80→70 (−12.5%), G 100→85 (−15%), H 50→40 (−20%)। सबसे अधिक प्रतिशत गिरावट H में है। G में निरपेक्ष गिरावट (15 हज़ार) सबसे अधिक है, पर उसका आधार बड़ा है।",
+    "passage": "The scatter plot shows the average daily footfall (in thousand passengers) of ten stations A–J in 2024 (x-axis) and 2025 (y-axis). Study it and answer the questions that follow.",
+    "passageHi": "प्रकीर्ण आरेख (स्कैटर प्लॉट) दस स्टेशनों A–J की 2024 (x-अक्ष) और 2025 (y-अक्ष) में औसत दैनिक यात्री संख्या (हज़ार यात्री) दर्शाता है। इसका अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।",
+    "figures": [
+      {
+        "kind": "scatter",
+        "title": {
+          "en": "Average daily footfall at 10 stations: 2024 vs 2025",
+          "hi": "10 स्टेशनों पर औसत दैनिक यात्री संख्या: 2024 बनाम 2025"
+        },
+        "xLabel": {
+          "en": "Footfall in 2024 (thousand per day)",
+          "hi": "2024 में यात्री संख्या (हज़ार प्रतिदिन)"
+        },
+        "yLabel": {
+          "en": "Footfall in 2025 (thousand per day)",
+          "hi": "2025 में यात्री संख्या (हज़ार प्रतिदिन)"
+        },
+        "points": [
+          {
+            "x": 40,
+            "y": 50,
+            "label": "A"
+          },
+          {
+            "x": 60,
+            "y": 65,
+            "label": "B"
+          },
+          {
+            "x": 80,
+            "y": 70,
+            "label": "C"
+          },
+          {
+            "x": 50,
+            "y": 60,
+            "label": "D"
+          },
+          {
+            "x": 70,
+            "y": 70,
+            "label": "E"
+          },
+          {
+            "x": 30,
+            "y": 40,
+            "label": "F"
+          },
+          {
+            "x": 100,
+            "y": 85,
+            "label": "G"
+          },
+          {
+            "x": 50,
+            "y": 40,
+            "label": "H"
+          },
+          {
+            "x": 75,
+            "y": 90,
+            "label": "I"
+          },
+          {
+            "x": 45,
+            "y": 60,
+            "label": "J"
+          }
+        ],
+        "diagonal": true,
+        "note": {
+          "en": "The dashed line is y = x. All values are multiples of 5.",
+          "hi": "धराशायी (डैश) रेखा y = x है। सभी मान 5 के गुणज हैं।"
+        }
+      }
+    ],
+    "group": "SM_DI_B1"
+  },
+  {
+    "id": "SM_DI_104",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Scatter Plots",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "By what percentage did the total daily footfall of all ten stations together change from 2024 to 2025?",
+    "questionHi": "2024 से 2025 तक सभी दस स्टेशनों की कुल दैनिक यात्री संख्या में कितने प्रतिशत का परिवर्तन हुआ?",
+    "options": [
+      "4.76% increase",
+      "6% increase",
+      "9.25% increase",
+      "5% increase"
+    ],
+    "optionsHi": [
+      "4.76% वृद्धि",
+      "6% वृद्धि",
+      "9.25% वृद्धि",
+      "5% वृद्धि"
+    ],
+    "correctAnswer": "5% increase",
+    "correctAnswerHi": "5% वृद्धि",
+    "explanation": "Total 2024 = 40+60+80+50+70+30+100+50+75+45 = 600; total 2025 = 50+65+70+60+70+40+85+40+90+60 = 630. Change = 30/600 × 100 = 5% increase. (30/630 = 4.76% uses the wrong base; 9.25% is the simple average of the ten individual % changes.)",
+    "explanationHi": "2024 का योग = 40+60+80+50+70+30+100+50+75+45 = 600; 2025 का योग = 50+65+70+60+70+40+85+40+90+60 = 630। परिवर्तन = 30/600 × 100 = 5% वृद्धि। (30/630 = 4.76% गलत आधार है; 9.25% दस अलग-अलग प्रतिशत परिवर्तनों का साधारण औसत है।)",
+    "passage": "The scatter plot shows the average daily footfall (in thousand passengers) of ten stations A–J in 2024 (x-axis) and 2025 (y-axis). Study it and answer the questions that follow.",
+    "passageHi": "प्रकीर्ण आरेख (स्कैटर प्लॉट) दस स्टेशनों A–J की 2024 (x-अक्ष) और 2025 (y-अक्ष) में औसत दैनिक यात्री संख्या (हज़ार यात्री) दर्शाता है। इसका अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।",
+    "figures": [
+      {
+        "kind": "scatter",
+        "title": {
+          "en": "Average daily footfall at 10 stations: 2024 vs 2025",
+          "hi": "10 स्टेशनों पर औसत दैनिक यात्री संख्या: 2024 बनाम 2025"
+        },
+        "xLabel": {
+          "en": "Footfall in 2024 (thousand per day)",
+          "hi": "2024 में यात्री संख्या (हज़ार प्रतिदिन)"
+        },
+        "yLabel": {
+          "en": "Footfall in 2025 (thousand per day)",
+          "hi": "2025 में यात्री संख्या (हज़ार प्रतिदिन)"
+        },
+        "points": [
+          {
+            "x": 40,
+            "y": 50,
+            "label": "A"
+          },
+          {
+            "x": 60,
+            "y": 65,
+            "label": "B"
+          },
+          {
+            "x": 80,
+            "y": 70,
+            "label": "C"
+          },
+          {
+            "x": 50,
+            "y": 60,
+            "label": "D"
+          },
+          {
+            "x": 70,
+            "y": 70,
+            "label": "E"
+          },
+          {
+            "x": 30,
+            "y": 40,
+            "label": "F"
+          },
+          {
+            "x": 100,
+            "y": 85,
+            "label": "G"
+          },
+          {
+            "x": 50,
+            "y": 40,
+            "label": "H"
+          },
+          {
+            "x": 75,
+            "y": 90,
+            "label": "I"
+          },
+          {
+            "x": 45,
+            "y": 60,
+            "label": "J"
+          }
+        ],
+        "diagonal": true,
+        "note": {
+          "en": "The dashed line is y = x. All values are multiples of 5.",
+          "hi": "धराशायी (डैश) रेखा y = x है। सभी मान 5 के गुणज हैं।"
+        }
+      }
+    ],
+    "group": "SM_DI_B1"
+  },
+  {
+    "id": "SM_DI_105",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Scatter Plots",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The scatter plot shows the average speed and the journey time of eight trains running on the same route. What type of correlation does it show between average speed and journey time?",
+    "questionHi": "प्रकीर्ण आरेख एक ही मार्ग पर चलने वाली आठ ट्रेनों की औसत गति और यात्रा समय दर्शाता है। औसत गति और यात्रा समय के बीच यह किस प्रकार का सहसंबंध दर्शाता है?",
+    "options": [
+      "Strong positive correlation",
+      "Strong negative correlation",
+      "No correlation",
+      "Perfect positive correlation"
+    ],
+    "optionsHi": [
+      "प्रबल धनात्मक सहसंबंध",
+      "प्रबल ऋणात्मक सहसंबंध",
+      "कोई सहसंबंध नहीं",
+      "पूर्ण धनात्मक सहसंबंध"
+    ],
+    "correctAnswer": "Strong negative correlation",
+    "correctAnswerHi": "प्रबल ऋणात्मक सहसंबंध",
+    "explanation": "As speed rises from 45 to 95 km/h, journey time falls steadily from 9.0 to 4.1 hours, and the points lie close to a falling curve. One variable increases while the other decreases → strong negative correlation (r ≈ −0.98).",
+    "explanationHi": "जैसे-जैसे गति 45 से 95 किमी/घंटा तक बढ़ती है, यात्रा समय 9.0 से 4.1 घंटे तक लगातार घटता है और बिंदु एक गिरते वक्र के निकट हैं। एक चर बढ़ता है जबकि दूसरा घटता है → प्रबल ऋणात्मक सहसंबंध (r ≈ −0.98)।",
+    "figures": [
+      {
+        "kind": "scatter",
+        "title": {
+          "en": "Average speed vs journey time of 8 trains on one route",
+          "hi": "एक मार्ग पर 8 ट्रेनों की औसत गति बनाम यात्रा समय"
+        },
+        "xLabel": {
+          "en": "Average speed (km/h)",
+          "hi": "औसत गति (किमी/घंटा)"
+        },
+        "yLabel": {
+          "en": "Journey time (hours)",
+          "hi": "यात्रा समय (घंटे)"
+        },
+        "points": [
+          {
+            "x": 45,
+            "y": 9,
+            "label": "T1"
+          },
+          {
+            "x": 50,
+            "y": 8.2,
+            "label": "T2"
+          },
+          {
+            "x": 55,
+            "y": 7.1,
+            "label": "T3"
+          },
+          {
+            "x": 60,
+            "y": 6.9,
+            "label": "T4"
+          },
+          {
+            "x": 70,
+            "y": 5.8,
+            "label": "T5"
+          },
+          {
+            "x": 75,
+            "y": 5.2,
+            "label": "T6"
+          },
+          {
+            "x": 85,
+            "y": 4.8,
+            "label": "T7"
+          },
+          {
+            "x": 95,
+            "y": 4.1,
+            "label": "T8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SM_DI_106",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Statistical Curve Distribution",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "On about how many days did between 1100 and 1300 passengers board the train?",
+    "questionHi": "लगभग कितने दिनों में ट्रेन में चढ़ने वाले यात्रियों की संख्या 1100 और 1300 के बीच थी?",
+    "options": [
+      "544",
+      "272",
+      "760",
+      "640"
+    ],
+    "optionsHi": [
+      "544",
+      "272",
+      "760",
+      "640"
+    ],
+    "correctAnswer": "544",
+    "correctAnswerHi": "544",
+    "explanation": "1100 to 1300 is mean ± 1 SD, which holds about 68% of the values. 68% of 800 = 544. (272 is only one half, 1200–1300; 760 uses the 95% band.)",
+    "explanationHi": "1100 से 1300 = माध्य ± 1 मानक विचलन, जिसमें लगभग 68% मान आते हैं। 800 का 68% = 544। (272 केवल आधा भाग 1200–1300 है; 760 में 95% वाला अंतराल लिया गया है।)",
+    "passage": "The number of passengers boarding Train T at Station S was recorded on 800 days. The daily count is approximately normally distributed with mean 1200 and standard deviation 100 (curve below). Use the empirical 68–95–99.7 rule to answer the questions.",
+    "passageHi": "स्टेशन S पर ट्रेन T में चढ़ने वाले यात्रियों की संख्या 800 दिनों तक दर्ज की गई। दैनिक संख्या लगभग प्रसामान्य (नॉर्मल) रूप से बंटित है, जिसका माध्य 1200 और मानक विचलन 100 है (नीचे वक्र देखें)। प्रश्नों के उत्तर देने के लिए आनुभविक 68–95–99.7 नियम का प्रयोग करें।",
+    "figures": [
+      {
+        "kind": "normal",
+        "title": {
+          "en": "Daily passengers boarding Train T at Station S (800 days)",
+          "hi": "स्टेशन S पर ट्रेन T में प्रतिदिन चढ़ने वाले यात्री (800 दिन)"
+        },
+        "mean": 1200,
+        "sd": 100,
+        "xLabel": {
+          "en": "Passengers boarding per day",
+          "hi": "प्रतिदिन चढ़ने वाले यात्री"
+        },
+        "note": {
+          "en": "Mean = 1200, standard deviation = 100",
+          "hi": "माध्य = 1200, मानक विचलन = 100"
+        }
+      }
+    ],
+    "group": "SM_DI_B2"
+  },
+  {
+    "id": "SM_DI_107",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Statistical Curve Distribution",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "On about how many days did more than 1400 passengers board the train?",
+    "questionHi": "लगभग कितने दिनों में ट्रेन में 1400 से अधिक यात्री चढ़े?",
+    "options": [
+      "40",
+      "20",
+      "128",
+      "24"
+    ],
+    "optionsHi": [
+      "40",
+      "20",
+      "128",
+      "24"
+    ],
+    "correctAnswer": "20",
+    "correctAnswerHi": "20",
+    "explanation": "1400 = mean + 2 SD. About 95% lie within ±2 SD, so 5% lie outside, split equally: 2.5% above 1400. 2.5% of 800 = 20. (40 counts both tails.)",
+    "explanationHi": "1400 = माध्य + 2 मानक विचलन। लगभग 95% मान ±2 मानक विचलन के भीतर हैं, अतः 5% बाहर हैं, जो दोनों ओर बराबर बँटे हैं: 1400 से ऊपर 2.5%। 800 का 2.5% = 20। (40 में दोनों छोर गिन लिए गए हैं।)",
+    "passage": "The number of passengers boarding Train T at Station S was recorded on 800 days. The daily count is approximately normally distributed with mean 1200 and standard deviation 100 (curve below). Use the empirical 68–95–99.7 rule to answer the questions.",
+    "passageHi": "स्टेशन S पर ट्रेन T में चढ़ने वाले यात्रियों की संख्या 800 दिनों तक दर्ज की गई। दैनिक संख्या लगभग प्रसामान्य (नॉर्मल) रूप से बंटित है, जिसका माध्य 1200 और मानक विचलन 100 है (नीचे वक्र देखें)। प्रश्नों के उत्तर देने के लिए आनुभविक 68–95–99.7 नियम का प्रयोग करें।",
+    "figures": [
+      {
+        "kind": "normal",
+        "title": {
+          "en": "Daily passengers boarding Train T at Station S (800 days)",
+          "hi": "स्टेशन S पर ट्रेन T में प्रतिदिन चढ़ने वाले यात्री (800 दिन)"
+        },
+        "mean": 1200,
+        "sd": 100,
+        "xLabel": {
+          "en": "Passengers boarding per day",
+          "hi": "प्रतिदिन चढ़ने वाले यात्री"
+        },
+        "note": {
+          "en": "Mean = 1200, standard deviation = 100",
+          "hi": "माध्य = 1200, मानक विचलन = 100"
+        }
+      }
+    ],
+    "group": "SM_DI_B2"
+  },
+  {
+    "id": "SM_DI_108",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Statistical Curve Distribution",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "On about how many days was the number of passengers between 1000 and 1300?",
+    "questionHi": "लगभग कितने दिनों में यात्रियों की संख्या 1000 और 1300 के बीच थी?",
+    "options": [
+      "544",
+      "760",
+      "652",
+      "600"
+    ],
+    "optionsHi": [
+      "544",
+      "760",
+      "652",
+      "600"
+    ],
+    "correctAnswer": "652",
+    "correctAnswerHi": "652",
+    "explanation": "1000 to 1200 is mean − 2 SD to mean: 95% ÷ 2 = 47.5%. 1200 to 1300 is mean to mean + 1 SD: 68% ÷ 2 = 34%. Total = 81.5%; 81.5% of 800 = 652.",
+    "explanationHi": "1000 से 1200 = (माध्य − 2 मानक विचलन) से माध्य तक: 95% ÷ 2 = 47.5%। 1200 से 1300 = माध्य से (माध्य + 1 मानक विचलन) तक: 68% ÷ 2 = 34%। कुल = 81.5%; 800 का 81.5% = 652।",
+    "passage": "The number of passengers boarding Train T at Station S was recorded on 800 days. The daily count is approximately normally distributed with mean 1200 and standard deviation 100 (curve below). Use the empirical 68–95–99.7 rule to answer the questions.",
+    "passageHi": "स्टेशन S पर ट्रेन T में चढ़ने वाले यात्रियों की संख्या 800 दिनों तक दर्ज की गई। दैनिक संख्या लगभग प्रसामान्य (नॉर्मल) रूप से बंटित है, जिसका माध्य 1200 और मानक विचलन 100 है (नीचे वक्र देखें)। प्रश्नों के उत्तर देने के लिए आनुभविक 68–95–99.7 नियम का प्रयोग करें।",
+    "figures": [
+      {
+        "kind": "normal",
+        "title": {
+          "en": "Daily passengers boarding Train T at Station S (800 days)",
+          "hi": "स्टेशन S पर ट्रेन T में प्रतिदिन चढ़ने वाले यात्री (800 दिन)"
+        },
+        "mean": 1200,
+        "sd": 100,
+        "xLabel": {
+          "en": "Passengers boarding per day",
+          "hi": "प्रतिदिन चढ़ने वाले यात्री"
+        },
+        "note": {
+          "en": "Mean = 1200, standard deviation = 100",
+          "hi": "माध्य = 1200, मानक विचलन = 100"
+        }
+      }
+    ],
+    "group": "SM_DI_B2"
+  },
+  {
+    "id": "SM_DI_109",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Statistical Curve Distribution",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "How many trains were delayed by at least 30 minutes but less than 40 minutes?",
+    "questionHi": "कितनी ट्रेनों का विलंब कम से कम 30 मिनट किंतु 40 मिनट से कम था?",
+    "options": [
+      "70",
+      "25",
+      "45",
+      "23"
+    ],
+    "optionsHi": [
+      "70",
+      "25",
+      "45",
+      "23"
+    ],
+    "correctAnswer": "25",
+    "correctAnswerHi": "25",
+    "explanation": "Frequency of class 30–40 = (less than 40) − (less than 30) = 70 − 45 = 25. Reading 70 straight off the curve gives the cumulative count, not the class count.",
+    "explanationHi": "वर्ग 30–40 की बारंबारता = (40 से कम) − (30 से कम) = 70 − 45 = 25। वक्र से सीधे 70 पढ़ना संचयी संख्या है, वर्ग की बारंबारता नहीं।",
+    "passage": "The less-than ogive below shows the arrival delays (in minutes) of 100 trains at a junction on one day. A point (x, y) means y trains were delayed by less than x minutes.",
+    "passageHi": "नीचे दिया गया \"से कम\" तोरण (ओजाइव) एक दिन किसी जंक्शन पर 100 ट्रेनों के आगमन विलंब (मिनट में) को दर्शाता है। बिंदु (x, y) का अर्थ है कि y ट्रेनों का विलंब x मिनट से कम था।",
+    "figures": [
+      {
+        "kind": "line",
+        "title": {
+          "en": "Less-than ogive: arrival delay of 100 trains",
+          "hi": "से कम तोरण (ओजाइव): 100 ट्रेनों का आगमन विलंब"
+        },
+        "categories": [
+          "0",
+          "10",
+          "20",
+          "30",
+          "40",
+          "50",
+          "60"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Cumulative number of trains",
+              "hi": "ट्रेनों की संचयी संख्या"
+            },
+            "values": [
+              0,
+              8,
+              22,
+              45,
+              70,
+              88,
+              100
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Delay less than (minutes)",
+          "hi": "विलंब से कम (मिनट)"
+        },
+        "yLabel": {
+          "en": "Cumulative number of trains",
+          "hi": "ट्रेनों की संचयी संख्या"
+        },
+        "note": {
+          "en": "Classes: 0–10, 10–20, …, 50–60 minutes",
+          "hi": "वर्ग: 0–10, 10–20, …, 50–60 मिनट"
+        }
+      }
+    ],
+    "group": "SM_DI_B3"
+  },
+  {
+    "id": "SM_DI_110",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Statistical Curve Distribution",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Using linear interpolation within the median class, what is the median delay?",
+    "questionHi": "माध्यिका वर्ग में रैखिक अंतर्वेशन (इंटरपोलेशन) का प्रयोग करते हुए माध्यिका विलंब ज्ञात कीजिए।",
+    "options": [
+      "32 minutes",
+      "35 minutes",
+      "30 minutes",
+      "34 minutes"
+    ],
+    "optionsHi": [
+      "32 मिनट",
+      "35 मिनट",
+      "30 मिनट",
+      "34 मिनट"
+    ],
+    "correctAnswer": "32 minutes",
+    "correctAnswerHi": "32 मिनट",
+    "explanation": "N/2 = 50. Cumulative 45 at 30 and 70 at 40, so the median class is 30–40 (cf = 45, f = 25, h = 10). Median = 30 + (50 − 45)/25 × 10 = 30 + 2 = 32 minutes. (35 is just the class mid-point.)",
+    "explanationHi": "N/2 = 50। 30 पर संचयी 45 और 40 पर 70 है, अतः माध्यिका वर्ग 30–40 है (cf = 45, f = 25, h = 10)। माध्यिका = 30 + (50 − 45)/25 × 10 = 30 + 2 = 32 मिनट। (35 केवल वर्ग का मध्य-बिंदु है।)",
+    "passage": "The less-than ogive below shows the arrival delays (in minutes) of 100 trains at a junction on one day. A point (x, y) means y trains were delayed by less than x minutes.",
+    "passageHi": "नीचे दिया गया \"से कम\" तोरण (ओजाइव) एक दिन किसी जंक्शन पर 100 ट्रेनों के आगमन विलंब (मिनट में) को दर्शाता है। बिंदु (x, y) का अर्थ है कि y ट्रेनों का विलंब x मिनट से कम था।",
+    "figures": [
+      {
+        "kind": "line",
+        "title": {
+          "en": "Less-than ogive: arrival delay of 100 trains",
+          "hi": "से कम तोरण (ओजाइव): 100 ट्रेनों का आगमन विलंब"
+        },
+        "categories": [
+          "0",
+          "10",
+          "20",
+          "30",
+          "40",
+          "50",
+          "60"
+        ],
+        "series": [
+          {
+            "name": {
+              "en": "Cumulative number of trains",
+              "hi": "ट्रेनों की संचयी संख्या"
+            },
+            "values": [
+              0,
+              8,
+              22,
+              45,
+              70,
+              88,
+              100
+            ]
+          }
+        ],
+        "xLabel": {
+          "en": "Delay less than (minutes)",
+          "hi": "विलंब से कम (मिनट)"
+        },
+        "yLabel": {
+          "en": "Cumulative number of trains",
+          "hi": "ट्रेनों की संचयी संख्या"
+        },
+        "note": {
+          "en": "Classes: 0–10, 10–20, …, 50–60 minutes",
+          "hi": "वर्ग: 0–10, 10–20, …, 50–60 मिनट"
+        }
+      }
+    ],
+    "group": "SM_DI_B3"
+  },
+  {
+    "id": "SM_DI_111",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Statistical Curve Distribution",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "For the number of wagons loaded per day at a goods shed, the mean is 52 and the median is 48. Using the empirical relation between mean, median and mode, find the mode and the nature of skewness of the distribution.",
+    "questionHi": "किसी माल गोदाम में प्रतिदिन लदान किए गए वैगनों की संख्या का माध्य 52 और माध्यिका 48 है। माध्य, माध्यिका और बहुलक के आनुभविक संबंध का प्रयोग करके बहुलक तथा बंटन की विषमता की प्रकृति ज्ञात कीजिए।",
+    "options": [
+      "60; negatively skewed",
+      "40; negatively skewed",
+      "44; positively skewed",
+      "40; positively skewed"
+    ],
+    "optionsHi": [
+      "60; ऋणात्मक विषमता",
+      "40; ऋणात्मक विषमता",
+      "44; धनात्मक विषमता",
+      "40; धनात्मक विषमता"
+    ],
+    "correctAnswer": "40; positively skewed",
+    "correctAnswerHi": "40; धनात्मक विषमता",
+    "explanation": "Mode = 3 × Median − 2 × Mean = 3 × 48 − 2 × 52 = 144 − 104 = 40. Since Mean (52) > Median (48) > Mode (40), the long tail is on the right → positively skewed. (60 comes from swapping mean and median.)",
+    "explanationHi": "बहुलक = 3 × माध्यिका − 2 × माध्य = 3 × 48 − 2 × 52 = 144 − 104 = 40। चूँकि माध्य (52) > माध्यिका (48) > बहुलक (40), लंबी पूँछ दाईं ओर है → धनात्मक विषमता। (60 माध्य और माध्यिका को आपस में बदलने से आता है।)"
+  },
+  {
+    "id": "SM_DI_112",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Venn Diagrams",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "How many staff are trained in exactly one of the three areas?",
+    "questionHi": "कितने कर्मचारी तीनों में से ठीक एक क्षेत्र में प्रशिक्षित हैं?",
+    "options": [
+      "55",
+      "95",
+      "103",
+      "120"
+    ],
+    "optionsHi": [
+      "55",
+      "95",
+      "103",
+      "120"
+    ],
+    "correctAnswer": "95",
+    "correctAnswerHi": "95",
+    "explanation": "First Aid only = 73 − (15 + 10 + 8) = 40. Exactly one = 40 + 30 + 25 = 95. (55 forgets the First-Aid-only region.)",
+    "explanationHi": "केवल प्राथमिक चिकित्सा = 73 − (15 + 10 + 8) = 40। ठीक एक = 40 + 30 + 25 = 95। (55 में केवल प्राथमिक चिकित्सा वाला क्षेत्र छूट गया है।)",
+    "passage": "200 staff of a railway division were surveyed about their training in First Aid, Fire Safety and Signalling. The Venn diagram shows the number of staff in each separate region; two regions are marked \"?\". In all, 73 staff are trained in First Aid.",
+    "passageHi": "एक रेलवे मंडल के 200 कर्मचारियों से प्राथमिक चिकित्सा, अग्नि सुरक्षा और सिग्नलिंग में उनके प्रशिक्षण के बारे में सर्वेक्षण किया गया। वेन आरेख प्रत्येक अलग क्षेत्र में कर्मचारियों की संख्या दर्शाता है; दो क्षेत्रों पर \"?\" अंकित है। कुल 73 कर्मचारी प्राथमिक चिकित्सा में प्रशिक्षित हैं।",
+    "figures": [
+      {
+        "kind": "venn",
+        "title": {
+          "en": "Training of 200 staff of a division",
+          "hi": "एक मंडल के 200 कर्मचारियों का प्रशिक्षण"
+        },
+        "sets": [
+          {
+            "en": "First Aid",
+            "hi": "प्राथमिक चिकित्सा"
+          },
+          {
+            "en": "Fire Safety",
+            "hi": "अग्नि सुरक्षा"
+          },
+          {
+            "en": "Signalling",
+            "hi": "सिग्नलिंग"
+          }
+        ],
+        "regions": {
+          "A": "?",
+          "B": 30,
+          "C": 25,
+          "AB": 15,
+          "AC": 10,
+          "BC": 12,
+          "ABC": 8,
+          "none": "?"
+        },
+        "note": {
+          "en": "Each number is the count in that region only. Total staff = 200; staff trained in First Aid = 73.",
+          "hi": "प्रत्येक संख्या केवल उसी क्षेत्र की गिनती है। कुल कर्मचारी = 200; प्राथमिक चिकित्सा में प्रशिक्षित कर्मचारी = 73।"
+        }
+      }
+    ],
+    "group": "SM_DI_B4"
+  },
+  {
+    "id": "SM_DI_113",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Venn Diagrams",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "How many staff are trained in exactly two of the three areas?",
+    "questionHi": "कितने कर्मचारी तीनों में से ठीक दो क्षेत्रों में प्रशिक्षित हैं?",
+    "options": [
+      "45",
+      "29",
+      "37",
+      "61"
+    ],
+    "optionsHi": [
+      "45",
+      "29",
+      "37",
+      "61"
+    ],
+    "correctAnswer": "37",
+    "correctAnswerHi": "37",
+    "explanation": "Exactly two = 15 + 10 + 12 = 37. The centre region (8, all three) must not be added; adding it gives 45, the count for \"at least two\".",
+    "explanationHi": "ठीक दो = 15 + 10 + 12 = 37। केंद्र क्षेत्र (8, तीनों) नहीं जोड़ना है; उसे जोड़ने पर 45 आता है, जो \"कम से कम दो\" की संख्या है।",
+    "passage": "200 staff of a railway division were surveyed about their training in First Aid, Fire Safety and Signalling. The Venn diagram shows the number of staff in each separate region; two regions are marked \"?\". In all, 73 staff are trained in First Aid.",
+    "passageHi": "एक रेलवे मंडल के 200 कर्मचारियों से प्राथमिक चिकित्सा, अग्नि सुरक्षा और सिग्नलिंग में उनके प्रशिक्षण के बारे में सर्वेक्षण किया गया। वेन आरेख प्रत्येक अलग क्षेत्र में कर्मचारियों की संख्या दर्शाता है; दो क्षेत्रों पर \"?\" अंकित है। कुल 73 कर्मचारी प्राथमिक चिकित्सा में प्रशिक्षित हैं।",
+    "figures": [
+      {
+        "kind": "venn",
+        "title": {
+          "en": "Training of 200 staff of a division",
+          "hi": "एक मंडल के 200 कर्मचारियों का प्रशिक्षण"
+        },
+        "sets": [
+          {
+            "en": "First Aid",
+            "hi": "प्राथमिक चिकित्सा"
+          },
+          {
+            "en": "Fire Safety",
+            "hi": "अग्नि सुरक्षा"
+          },
+          {
+            "en": "Signalling",
+            "hi": "सिग्नलिंग"
+          }
+        ],
+        "regions": {
+          "A": "?",
+          "B": 30,
+          "C": 25,
+          "AB": 15,
+          "AC": 10,
+          "BC": 12,
+          "ABC": 8,
+          "none": "?"
+        },
+        "note": {
+          "en": "Each number is the count in that region only. Total staff = 200; staff trained in First Aid = 73.",
+          "hi": "प्रत्येक संख्या केवल उसी क्षेत्र की गिनती है। कुल कर्मचारी = 200; प्राथमिक चिकित्सा में प्रशिक्षित कर्मचारी = 73।"
+        }
+      }
+    ],
+    "group": "SM_DI_B4"
+  },
+  {
+    "id": "SM_DI_114",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Venn Diagrams",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "How many staff are trained in none of the three areas?",
+    "questionHi": "कितने कर्मचारी तीनों में से किसी भी क्षेत्र में प्रशिक्षित नहीं हैं?",
+    "options": [
+      "60",
+      "27",
+      "68",
+      "52"
+    ],
+    "optionsHi": [
+      "60",
+      "27",
+      "68",
+      "52"
+    ],
+    "correctAnswer": "60",
+    "correctAnswerHi": "60",
+    "explanation": "First Aid only = 73 − 33 = 40. Staff in at least one area = 40 + 30 + 25 + 15 + 10 + 12 + 8 = 140. None = 200 − 140 = 60. (Taking 73 as the First-Aid-only region gives 27.)",
+    "explanationHi": "केवल प्राथमिक चिकित्सा = 73 − 33 = 40। कम से कम एक क्षेत्र में = 40 + 30 + 25 + 15 + 10 + 12 + 8 = 140। किसी में नहीं = 200 − 140 = 60। (73 को ही \"केवल प्राथमिक चिकित्सा\" मानने पर 27 आता है।)",
+    "passage": "200 staff of a railway division were surveyed about their training in First Aid, Fire Safety and Signalling. The Venn diagram shows the number of staff in each separate region; two regions are marked \"?\". In all, 73 staff are trained in First Aid.",
+    "passageHi": "एक रेलवे मंडल के 200 कर्मचारियों से प्राथमिक चिकित्सा, अग्नि सुरक्षा और सिग्नलिंग में उनके प्रशिक्षण के बारे में सर्वेक्षण किया गया। वेन आरेख प्रत्येक अलग क्षेत्र में कर्मचारियों की संख्या दर्शाता है; दो क्षेत्रों पर \"?\" अंकित है। कुल 73 कर्मचारी प्राथमिक चिकित्सा में प्रशिक्षित हैं।",
+    "figures": [
+      {
+        "kind": "venn",
+        "title": {
+          "en": "Training of 200 staff of a division",
+          "hi": "एक मंडल के 200 कर्मचारियों का प्रशिक्षण"
+        },
+        "sets": [
+          {
+            "en": "First Aid",
+            "hi": "प्राथमिक चिकित्सा"
+          },
+          {
+            "en": "Fire Safety",
+            "hi": "अग्नि सुरक्षा"
+          },
+          {
+            "en": "Signalling",
+            "hi": "सिग्नलिंग"
+          }
+        ],
+        "regions": {
+          "A": "?",
+          "B": 30,
+          "C": 25,
+          "AB": 15,
+          "AC": 10,
+          "BC": 12,
+          "ABC": 8,
+          "none": "?"
+        },
+        "note": {
+          "en": "Each number is the count in that region only. Total staff = 200; staff trained in First Aid = 73.",
+          "hi": "प्रत्येक संख्या केवल उसी क्षेत्र की गिनती है। कुल कर्मचारी = 200; प्राथमिक चिकित्सा में प्रशिक्षित कर्मचारी = 73।"
+        }
+      }
+    ],
+    "group": "SM_DI_B4"
+  },
+  {
+    "id": "SM_DI_115",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Venn Diagrams",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In a survey of 250 daily commuters at a suburban station, 140 use a Monthly Season Ticket (MST), 95 book tickets on the UTS app, and 30 use both. How many commuters use neither?",
+    "questionHi": "एक उपनगरीय स्टेशन पर 250 दैनिक यात्रियों के सर्वेक्षण में 140 मासिक सीज़न टिकट (MST) का उपयोग करते हैं, 95 UTS ऐप पर टिकट बुक करते हैं और 30 दोनों का उपयोग करते हैं। कितने यात्री दोनों में से किसी का भी उपयोग नहीं करते?",
+    "options": [
+      "15",
+      "45",
+      "75",
+      "110"
+    ],
+    "optionsHi": [
+      "15",
+      "45",
+      "75",
+      "110"
+    ],
+    "correctAnswer": "45",
+    "correctAnswerHi": "45",
+    "explanation": "n(MST ∪ UTS) = 140 + 95 − 30 = 205. Neither = 250 − 205 = 45. (15 forgets to subtract the 30 counted twice.)",
+    "explanationHi": "n(MST ∪ UTS) = 140 + 95 − 30 = 205। किसी का भी नहीं = 250 − 205 = 45। (15 में दो बार गिने गए 30 को घटाना भूल गए हैं।)"
+  },
+  {
+    "id": "SM_DI_116",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Venn Diagrams",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Of 300 trains on a route in a month, 120 were late at Station A, 100 at Station B and 90 at Station C. 40 were late at both A and B, 30 at both B and C, and 35 at both A and C (each of these pair counts includes trains late at all three). 80 trains were late at none of the three stations. How many trains were late at all three stations?",
+    "questionHi": "एक महीने में किसी मार्ग की 300 ट्रेनों में से 120 स्टेशन A पर, 100 स्टेशन B पर और 90 स्टेशन C पर विलंबित थीं। 40 ट्रेनें A और B दोनों पर, 30 B और C दोनों पर तथा 35 A और C दोनों पर विलंबित थीं (इन प्रत्येक युग्म संख्याओं में तीनों पर विलंबित ट्रेनें भी शामिल हैं)। 80 ट्रेनें तीनों में से किसी भी स्टेशन पर विलंबित नहीं थीं। कितनी ट्रेनें तीनों स्टेशनों पर विलंबित थीं?",
+    "options": [
+      "95",
+      "25",
+      "15",
+      "10"
+    ],
+    "optionsHi": [
+      "95",
+      "25",
+      "15",
+      "10"
+    ],
+    "correctAnswer": "15",
+    "correctAnswerHi": "15",
+    "explanation": "Trains late at least once = 300 − 80 = 220. 220 = 120 + 100 + 90 − 40 − 30 − 35 + x = 205 + x, so x = 15. (Ignoring the 80 \"none\" trains and using 300 gives 95.)",
+    "explanationHi": "कम से कम एक स्टेशन पर विलंबित = 300 − 80 = 220। 220 = 120 + 100 + 90 − 40 − 30 − 35 + x = 205 + x, अतः x = 15। (80 \"किसी पर नहीं\" वाली ट्रेनों को छोड़कर 300 लेने पर 95 आता है।)"
+  },
+  {
+    "id": "SM_DI_117",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Sufficiency",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Each question below is followed by two statements. Decide whether the data in the statements are sufficient to answer the question.\nWhat is the speed of train T (in km/h)?\nI. Train T covers 360 km in 4 hours at a uniform speed.\nII. Train T, 250 m long, crosses a signal post in 10 seconds at a uniform speed.",
+    "questionHi": "नीचे दिए गए प्रश्न के साथ दो कथन दिए गए हैं। तय कीजिए कि प्रश्न का उत्तर देने के लिए कथनों में दिए गए आँकड़े पर्याप्त हैं या नहीं।\nट्रेन T की गति (किमी/घंटा में) क्या है?\nI. ट्रेन T एकसमान गति से 360 किमी की दूरी 4 घंटे में तय करती है।\nII. 250 मीटर लंबी ट्रेन T एकसमान गति से एक सिग्नल खंभे को 10 सेकंड में पार करती है।",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Either statement alone is sufficient",
+      "Both statements together are needed"
+    ],
+    "optionsHi": [
+      "केवल कथन I पर्याप्त है",
+      "केवल कथन II पर्याप्त है",
+      "दोनों में से कोई भी एक कथन अकेले पर्याप्त है",
+      "दोनों कथन एक साथ आवश्यक हैं"
+    ],
+    "correctAnswer": "Either statement alone is sufficient",
+    "correctAnswerHi": "दोनों में से कोई भी एक कथन अकेले पर्याप्त है",
+    "explanation": "From I: 360 ÷ 4 = 90 km/h. From II: 250 m ÷ 10 s = 25 m/s = 25 × 18/5 = 90 km/h. Each statement alone gives the speed.",
+    "explanationHi": "कथन I से: 360 ÷ 4 = 90 किमी/घंटा। कथन II से: 250 मीटर ÷ 10 सेकंड = 25 मी/से = 25 × 18/5 = 90 किमी/घंटा। प्रत्येक कथन अकेले गति दे देता है।"
+  },
+  {
+    "id": "SM_DI_118",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Sufficiency",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Each question below is followed by two statements. Decide whether the data in the statements are sufficient to answer the question.\nBy what percentage did the passenger revenue of Division D increase from 2024 to 2025?\nI. The ratio of its passenger revenue in 2024 to that in 2025 was 4 : 5.\nII. Its passenger revenue in 2025 was ₹500 crore.",
+    "questionHi": "नीचे दिए गए प्रश्न के साथ दो कथन दिए गए हैं। तय कीजिए कि प्रश्न का उत्तर देने के लिए कथनों में दिए गए आँकड़े पर्याप्त हैं या नहीं।\n2024 से 2025 तक मंडल D के यात्री राजस्व में कितने प्रतिशत की वृद्धि हुई?\nI. 2024 और 2025 में इसके यात्री राजस्व का अनुपात 4 : 5 था।\nII. 2025 में इसका यात्री राजस्व ₹500 करोड़ था।",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Either statement alone is sufficient",
+      "Both statements together are needed"
+    ],
+    "optionsHi": [
+      "केवल कथन I पर्याप्त है",
+      "केवल कथन II पर्याप्त है",
+      "दोनों में से कोई भी एक कथन अकेले पर्याप्त है",
+      "दोनों कथन एक साथ आवश्यक हैं"
+    ],
+    "correctAnswer": "Statement I alone is sufficient",
+    "correctAnswerHi": "केवल कथन I पर्याप्त है",
+    "explanation": "From I: increase = (5 − 4)/4 × 100 = 25%; a percentage change needs only the ratio, not the actual values. II gives only the 2025 value, with nothing for 2024, so it is not sufficient.",
+    "explanationHi": "कथन I से: वृद्धि = (5 − 4)/4 × 100 = 25%; प्रतिशत परिवर्तन के लिए केवल अनुपात पर्याप्त है, वास्तविक मान आवश्यक नहीं। कथन II केवल 2025 का मान देता है, 2024 का नहीं, इसलिए पर्याप्त नहीं है।"
+  },
+  {
+    "id": "SM_DI_119",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Sufficiency",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Each question below is followed by two statements. Decide whether the data in the statements are sufficient to answer the question.\nWhat was the average number of tickets sold per day at counter K during a particular week of 7 days?\nI. On Monday of that week, counter K sold 420 tickets, the highest in the week.\nII. Counter K sold 2,520 tickets in that week.",
+    "questionHi": "नीचे दिए गए प्रश्न के साथ दो कथन दिए गए हैं। तय कीजिए कि प्रश्न का उत्तर देने के लिए कथनों में दिए गए आँकड़े पर्याप्त हैं या नहीं।\nकिसी विशेष सप्ताह (7 दिन) में काउंटर K पर प्रतिदिन बिके टिकटों की औसत संख्या कितनी थी?\nI. उस सप्ताह के सोमवार को काउंटर K ने 420 टिकट बेचे, जो सप्ताह में सर्वाधिक थे।\nII. उस सप्ताह काउंटर K ने 2,520 टिकट बेचे।",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Either statement alone is sufficient",
+      "Both statements together are needed"
+    ],
+    "optionsHi": [
+      "केवल कथन I पर्याप्त है",
+      "केवल कथन II पर्याप्त है",
+      "दोनों में से कोई भी एक कथन अकेले पर्याप्त है",
+      "दोनों कथन एक साथ आवश्यक हैं"
+    ],
+    "correctAnswer": "Statement II alone is sufficient",
+    "correctAnswerHi": "केवल कथन II पर्याप्त है",
+    "explanation": "From II: average = 2520 ÷ 7 = 360 tickets per day. I gives only the highest day; the weekly total could be anything from 420 to 2940, so I is not sufficient.",
+    "explanationHi": "कथन II से: औसत = 2520 ÷ 7 = 360 टिकट प्रतिदिन। कथन I केवल सर्वाधिक दिन की बिक्री देता है; साप्ताहिक योग 420 से 2940 तक कुछ भी हो सकता है, इसलिए I पर्याप्त नहीं है।"
+  },
+  {
+    "id": "SM_DI_120",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Sufficiency",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Each question below is followed by two statements. Decide whether the data in the statements are sufficient to answer the question.\nWhat is the length of train X?\nI. Train X crosses a signal pole in 15 seconds.\nII. Train X crosses a 300 m long platform in 25 seconds.\n(Assume train X runs at the same uniform speed in both cases.)",
+    "questionHi": "नीचे दिए गए प्रश्न के साथ दो कथन दिए गए हैं। तय कीजिए कि प्रश्न का उत्तर देने के लिए कथनों में दिए गए आँकड़े पर्याप्त हैं या नहीं।\nट्रेन X की लंबाई क्या है?\nI. ट्रेन X एक सिग्नल खंभे को 15 सेकंड में पार करती है।\nII. ट्रेन X 300 मीटर लंबे प्लेटफॉर्म को 25 सेकंड में पार करती है।\n(मान लें कि दोनों स्थितियों में ट्रेन X एक ही एकसमान गति से चलती है।)",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Either statement alone is sufficient",
+      "Both statements together are needed"
+    ],
+    "optionsHi": [
+      "केवल कथन I पर्याप्त है",
+      "केवल कथन II पर्याप्त है",
+      "दोनों में से कोई भी एक कथन अकेले पर्याप्त है",
+      "दोनों कथन एक साथ आवश्यक हैं"
+    ],
+    "correctAnswer": "Both statements together are needed",
+    "correctAnswerHi": "दोनों कथन एक साथ आवश्यक हैं",
+    "explanation": "Neither alone is enough because the speed is unknown. Together: L/15 = (L + 300)/25 → 25L = 15L + 4500 → L = 450 m (speed 30 m/s).",
+    "explanationHi": "गति अज्ञात होने से कोई भी कथन अकेले पर्याप्त नहीं है। दोनों को मिलाकर: L/15 = (L + 300)/25 → 25L = 15L + 4500 → L = 450 मीटर (गति 30 मी/से)।"
+  },
+  {
+    "id": "SM_DI_121",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Sufficiency",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Each question below is followed by two statements. Decide whether the data in the statements are sufficient to answer the question.\nHow many coaches does rake R have?\nI. The square of the difference between the number of coaches in rake R and 20 is 16.\nII. Rake R has more than 20 coaches.",
+    "questionHi": "नीचे दिए गए प्रश्न के साथ दो कथन दिए गए हैं। तय कीजिए कि प्रश्न का उत्तर देने के लिए कथनों में दिए गए आँकड़े पर्याप्त हैं या नहीं।\nरेक R में कितने डिब्बे हैं?\nI. रेक R के डिब्बों की संख्या और 20 के अंतर का वर्ग 16 है।\nII. रेक R में 20 से अधिक डिब्बे हैं।",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Either statement alone is sufficient",
+      "Both statements together are needed"
+    ],
+    "optionsHi": [
+      "केवल कथन I पर्याप्त है",
+      "केवल कथन II पर्याप्त है",
+      "दोनों में से कोई भी एक कथन अकेले पर्याप्त है",
+      "दोनों कथन एक साथ आवश्यक हैं"
+    ],
+    "correctAnswer": "Both statements together are needed",
+    "correctAnswerHi": "दोनों कथन एक साथ आवश्यक हैं",
+    "explanation": "From I: (n − 20)² = 16 → n − 20 = ±4 → n = 24 or 16, two values, so I alone is not sufficient. II alone gives only n > 20. Together: n = 24.",
+    "explanationHi": "कथन I से: (n − 20)² = 16 → n − 20 = ±4 → n = 24 या 16, दो मान, अतः I अकेले पर्याप्त नहीं है। कथन II अकेले केवल n > 20 बताता है। दोनों से: n = 24।"
+  },
+  {
+    "id": "SM_DI_122",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Arrangement",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the total number of WDG-4 locomotives in the three sheds?",
+    "questionHi": "तीनों शेडों में WDG-4 लोकोमोटिवों की कुल संख्या कितनी है?",
+    "options": [
+      "54",
+      "46",
+      "60",
+      "50"
+    ],
+    "optionsHi": [
+      "54",
+      "46",
+      "60",
+      "50"
+    ],
+    "correctAnswer": "50",
+    "correctAnswerHi": "50",
+    "explanation": "P = 70, Q = 80, R = 210 − 150 = 60. WAP-7: P 24, Q 18, R 70 − 42 = 28. Q: WAG-9 = 36, WDG-4 = 80 − 54 = 26. R: WAG-9 = 60 − 28 − 12 = 20. P: WAG-9 = 34, WDG-4 = 70 − 58 = 12. WDG-4 total = 12 + 26 + 12 = 50.",
+    "explanationHi": "P = 70, Q = 80, R = 210 − 150 = 60। WAP-7: P 24, Q 18, R 70 − 42 = 28। Q: WAG-9 = 36, WDG-4 = 80 − 54 = 26। R: WAG-9 = 60 − 28 − 12 = 20। P: WAG-9 = 34, WDG-4 = 70 − 58 = 12। WDG-4 का योग = 12 + 26 + 12 = 50।",
+    "passage": "Read the information and answer the questions. Three loco sheds P, Q and R together hold 210 locomotives of three types: WAP-7, WAG-9 and WDG-4. Shed Q holds 80 locomotives, which is 10 more than shed P. Shed P has 24 WAP-7 locomotives, which is 6 more than the WAP-7 locomotives in shed Q. The three sheds together have 70 WAP-7 locomotives. In shed Q, the number of WAG-9 locomotives is twice the number of WAP-7 locomotives. Shed R has 12 WDG-4 locomotives. The number of WAG-9 locomotives in shed P is 14 more than that in shed R.",
+    "passageHi": "जानकारी पढ़ें और प्रश्नों के उत्तर दें। तीन लोको शेड P, Q और R में कुल मिलाकर तीन प्रकार — WAP-7, WAG-9 और WDG-4 — के 210 लोकोमोटिव हैं। शेड Q में 80 लोकोमोटिव हैं, जो शेड P से 10 अधिक हैं। शेड P में 24 WAP-7 लोकोमोटिव हैं, जो शेड Q के WAP-7 लोकोमोटिवों से 6 अधिक हैं। तीनों शेडों में कुल 70 WAP-7 लोकोमोटिव हैं। शेड Q में WAG-9 लोकोमोटिवों की संख्या WAP-7 लोकोमोटिवों की दोगुनी है। शेड R में 12 WDG-4 लोकोमोटिव हैं। शेड P में WAG-9 लोकोमोटिवों की संख्या शेड R से 14 अधिक है।",
+    "group": "SM_DI_B5"
+  },
+  {
+    "id": "SM_DI_123",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Arrangement",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "In which shed do WAG-9 locomotives form the largest share of that shed's own fleet?",
+    "questionHi": "किस शेड में WAG-9 लोकोमोटिव उस शेड के अपने कुल बेड़े का सबसे बड़ा हिस्सा हैं?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "P and Q equally"
+    ],
+    "optionsHi": [
+      "P",
+      "Q",
+      "R",
+      "P और Q बराबर"
+    ],
+    "correctAnswer": "P",
+    "correctAnswerHi": "P",
+    "explanation": "Table: P = 24 WAP-7, 34 WAG-9, 12 WDG-4 (70); Q = 18, 36, 26 (80); R = 28, 20, 12 (60). WAG-9 share: P = 34/70 ≈ 48.6%, Q = 36/80 = 45%, R = 20/60 ≈ 33.3%. P has the largest share, although Q has the most WAG-9 locomotives in number.",
+    "explanationHi": "तालिका: P = 24 WAP-7, 34 WAG-9, 12 WDG-4 (70); Q = 18, 36, 26 (80); R = 28, 20, 12 (60)। WAG-9 का हिस्सा: P = 34/70 ≈ 48.6%, Q = 36/80 = 45%, R = 20/60 ≈ 33.3%। सबसे बड़ा हिस्सा P में है, यद्यपि संख्या में सबसे अधिक WAG-9 लोकोमोटिव Q में हैं।",
+    "passage": "Read the information and answer the questions. Three loco sheds P, Q and R together hold 210 locomotives of three types: WAP-7, WAG-9 and WDG-4. Shed Q holds 80 locomotives, which is 10 more than shed P. Shed P has 24 WAP-7 locomotives, which is 6 more than the WAP-7 locomotives in shed Q. The three sheds together have 70 WAP-7 locomotives. In shed Q, the number of WAG-9 locomotives is twice the number of WAP-7 locomotives. Shed R has 12 WDG-4 locomotives. The number of WAG-9 locomotives in shed P is 14 more than that in shed R.",
+    "passageHi": "जानकारी पढ़ें और प्रश्नों के उत्तर दें। तीन लोको शेड P, Q और R में कुल मिलाकर तीन प्रकार — WAP-7, WAG-9 और WDG-4 — के 210 लोकोमोटिव हैं। शेड Q में 80 लोकोमोटिव हैं, जो शेड P से 10 अधिक हैं। शेड P में 24 WAP-7 लोकोमोटिव हैं, जो शेड Q के WAP-7 लोकोमोटिवों से 6 अधिक हैं। तीनों शेडों में कुल 70 WAP-7 लोकोमोटिव हैं। शेड Q में WAG-9 लोकोमोटिवों की संख्या WAP-7 लोकोमोटिवों की दोगुनी है। शेड R में 12 WDG-4 लोकोमोटिव हैं। शेड P में WAG-9 लोकोमोटिवों की संख्या शेड R से 14 अधिक है।",
+    "group": "SM_DI_B5"
+  },
+  {
+    "id": "SM_DI_124",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Arrangement",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "What is the ratio of WAP-7 locomotives in shed R to WDG-4 locomotives in shed Q?",
+    "questionHi": "शेड R के WAP-7 लोकोमोटिवों और शेड Q के WDG-4 लोकोमोटिवों का अनुपात क्या है?",
+    "options": [
+      "13 : 14",
+      "7 : 6",
+      "14 : 13",
+      "4 : 3"
+    ],
+    "optionsHi": [
+      "13 : 14",
+      "7 : 6",
+      "14 : 13",
+      "4 : 3"
+    ],
+    "correctAnswer": "14 : 13",
+    "correctAnswerHi": "14 : 13",
+    "explanation": "WAP-7 in R = 70 − 24 − 18 = 28. WDG-4 in Q = 80 − 18 − 36 = 26. Ratio = 28 : 26 = 14 : 13.",
+    "explanationHi": "R में WAP-7 = 70 − 24 − 18 = 28। Q में WDG-4 = 80 − 18 − 36 = 26। अनुपात = 28 : 26 = 14 : 13।",
+    "passage": "Read the information and answer the questions. Three loco sheds P, Q and R together hold 210 locomotives of three types: WAP-7, WAG-9 and WDG-4. Shed Q holds 80 locomotives, which is 10 more than shed P. Shed P has 24 WAP-7 locomotives, which is 6 more than the WAP-7 locomotives in shed Q. The three sheds together have 70 WAP-7 locomotives. In shed Q, the number of WAG-9 locomotives is twice the number of WAP-7 locomotives. Shed R has 12 WDG-4 locomotives. The number of WAG-9 locomotives in shed P is 14 more than that in shed R.",
+    "passageHi": "जानकारी पढ़ें और प्रश्नों के उत्तर दें। तीन लोको शेड P, Q और R में कुल मिलाकर तीन प्रकार — WAP-7, WAG-9 और WDG-4 — के 210 लोकोमोटिव हैं। शेड Q में 80 लोकोमोटिव हैं, जो शेड P से 10 अधिक हैं। शेड P में 24 WAP-7 लोकोमोटिव हैं, जो शेड Q के WAP-7 लोकोमोटिवों से 6 अधिक हैं। तीनों शेडों में कुल 70 WAP-7 लोकोमोटिव हैं। शेड Q में WAG-9 लोकोमोटिवों की संख्या WAP-7 लोकोमोटिवों की दोगुनी है। शेड R में 12 WDG-4 लोकोमोटिव हैं। शेड P में WAG-9 लोकोमोटिवों की संख्या शेड R से 14 अधिक है।",
+    "group": "SM_DI_B5"
+  },
+  {
+    "id": "SM_DI_125",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Data Arrangement",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "The table shows the tickets sold at three counters in three shifts on one day, with some values missing. How many tickets did counter C3 sell in the night shift?",
+    "questionHi": "तालिका एक दिन में तीन पालियों में तीन काउंटरों पर बिके टिकट दर्शाती है, जिसमें कुछ मान लुप्त हैं। काउंटर C3 ने रात की पाली में कितने टिकट बेचे?",
+    "options": [
+      "100",
+      "130",
+      "60",
+      "50"
+    ],
+    "optionsHi": [
+      "100",
+      "130",
+      "60",
+      "50"
+    ],
+    "correctAnswer": "50",
+    "correctAnswerHi": "50",
+    "explanation": "C1 night = 260 − 120 − 90 = 50. Night column: C3 night = 140 − 50 − 40 = 50. Check: C3 afternoon = 280 − 90 − 110 = 80 and 100 + 80 + 50 = 230 ✓. (100 ignores C1's night sales; 130 ignores C3's afternoon sales.)",
+    "explanationHi": "C1 रात = 260 − 120 − 90 = 50। रात का स्तंभ: C3 रात = 140 − 50 − 40 = 50। जाँच: C3 दोपहर = 280 − 90 − 110 = 80 और 100 + 80 + 50 = 230 ✓। (100 में C1 की रात की बिक्री छूट गई है; 130 में C3 की दोपहर की बिक्री छूट गई है।)",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Tickets sold at three PRS counters in one day",
+          "hi": "एक दिन में तीन PRS काउंटरों पर बिके टिकट"
+        },
+        "columns": [
+          {
+            "en": "Counter",
+            "hi": "काउंटर"
+          },
+          {
+            "en": "Morning",
+            "hi": "सुबह"
+          },
+          {
+            "en": "Afternoon",
+            "hi": "दोपहर"
+          },
+          {
+            "en": "Night",
+            "hi": "रात"
+          },
+          {
+            "en": "Total",
+            "hi": "कुल"
+          }
+        ],
+        "rows": [
+          [
+            "C1",
+            "120",
+            "90",
+            "?",
+            "260"
+          ],
+          [
+            "C2",
+            "?",
+            "110",
+            "40",
+            "280"
+          ],
+          [
+            "C3",
+            "100",
+            "?",
+            "?",
+            "230"
+          ],
+          [
+            {
+              "en": "Total",
+              "hi": "कुल"
+            },
+            "350",
+            "280",
+            "140",
+            "770"
+          ]
+        ],
+        "note": {
+          "en": "\"?\" marks a missing value.",
+          "hi": "\"?\" लुप्त मान दर्शाता है।"
+        }
+      }
+    ]
+  },
+  {
+    "id": "SM_DI_126",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Drawing Inferences",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which of the following can be inferred from the table?\nI. Zone M showed the largest percentage-point improvement in punctuality from 2024 to 2025.\nII. Zone L's punctuality fell because it ran more trains in 2025 than in 2024.",
+    "questionHi": "तालिका से निम्नलिखित में से क्या निष्कर्षित किया जा सकता है?\nI. 2024 से 2025 तक समयपालनता में सबसे अधिक प्रतिशत-अंक सुधार ज़ोन M में हुआ।\nII. ज़ोन L की समयपालनता इसलिए गिरी क्योंकि उसने 2024 की तुलना में 2025 में अधिक ट्रेनें चलाईं।",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "optionsHi": [
+      "केवल I",
+      "केवल II",
+      "I और II दोनों",
+      "न तो I और न ही II"
+    ],
+    "correctAnswer": "Only I",
+    "correctAnswerHi": "केवल I",
+    "explanation": "I: changes are K +4, L −1, M +8, N +1 percentage points → M is largest, so I follows. II is a causal claim; the table gives no 2024 train count and no reason for the fall, so II cannot be inferred. Answer: Only I.",
+    "explanationHi": "I: परिवर्तन K +4, L −1, M +8, N +1 प्रतिशत-अंक → M सबसे अधिक, अतः I सही है। II एक कारण-संबंधी दावा है; तालिका में 2024 की ट्रेनों की संख्या या गिरावट का कारण नहीं दिया गया, अतः II निष्कर्षित नहीं किया जा सकता। उत्तर: केवल I।",
+    "passage": "The table gives the number of scheduled trains in 2025 and the on-time percentage in 2024 and 2025 for four railway zones K, L, M and N. Study it and decide which of the given statements can be inferred from the data.",
+    "passageHi": "तालिका चार रेलवे ज़ोनों K, L, M और N के लिए 2025 में निर्धारित ट्रेनों की संख्या तथा 2024 और 2025 में समय पर चलने का प्रतिशत देती है। इसका अध्ययन करें और तय करें कि दिए गए कथनों में से कौन-से आँकड़ों से निष्कर्षित किए जा सकते हैं।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Punctuality of four zones",
+          "hi": "चार ज़ोनों की समयपालनता"
+        },
+        "columns": [
+          {
+            "en": "Zone",
+            "hi": "ज़ोन"
+          },
+          {
+            "en": "Scheduled trains (2025)",
+            "hi": "निर्धारित ट्रेनें (2025)"
+          },
+          {
+            "en": "On-time % (2024)",
+            "hi": "समय पर % (2024)"
+          },
+          {
+            "en": "On-time % (2025)",
+            "hi": "समय पर % (2025)"
+          }
+        ],
+        "rows": [
+          [
+            "K",
+            "800",
+            "78",
+            "82"
+          ],
+          [
+            "L",
+            "600",
+            "85",
+            "84"
+          ],
+          [
+            "M",
+            "500",
+            "80",
+            "88"
+          ],
+          [
+            "N",
+            "900",
+            "90",
+            "91"
+          ]
+        ],
+        "note": {
+          "en": "On-time % = on-time trains ÷ scheduled trains × 100",
+          "hi": "समय पर % = समय पर चली ट्रेनें ÷ निर्धारित ट्रेनें × 100"
+        }
+      }
+    ],
+    "group": "SM_DI_B6"
+  },
+  {
+    "id": "SM_DI_127",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Drawing Inferences",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which of the following can be inferred from the table?\nI. In 2025, Zone N ran the largest number of trains on time.\nII. In 2025, more than 2,400 trains ran on time in the four zones taken together.",
+    "questionHi": "तालिका से निम्नलिखित में से क्या निष्कर्षित किया जा सकता है?\nI. 2025 में ज़ोन N ने सबसे अधिक ट्रेनें समय पर चलाईं।\nII. 2025 में चारों ज़ोनों में मिलाकर 2,400 से अधिक ट्रेनें समय पर चलीं।",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "optionsHi": [
+      "केवल I",
+      "केवल II",
+      "I और II दोनों",
+      "न तो I और न ही II"
+    ],
+    "correctAnswer": "Both I and II",
+    "correctAnswerHi": "I और II दोनों",
+    "explanation": "On-time trains in 2025: K = 82% of 800 = 656, L = 84% of 600 = 504, M = 88% of 500 = 440, N = 91% of 900 = 819. I: N (819) is the largest ✓. II: total = 656 + 504 + 440 + 819 = 2419 > 2400 ✓. Answer: Both I and II.",
+    "explanationHi": "2025 में समय पर चली ट्रेनें: K = 800 का 82% = 656, L = 600 का 84% = 504, M = 500 का 88% = 440, N = 900 का 91% = 819। I: N (819) सबसे अधिक ✓। II: योग = 656 + 504 + 440 + 819 = 2419 > 2400 ✓। उत्तर: I और II दोनों।",
+    "passage": "The table gives the number of scheduled trains in 2025 and the on-time percentage in 2024 and 2025 for four railway zones K, L, M and N. Study it and decide which of the given statements can be inferred from the data.",
+    "passageHi": "तालिका चार रेलवे ज़ोनों K, L, M और N के लिए 2025 में निर्धारित ट्रेनों की संख्या तथा 2024 और 2025 में समय पर चलने का प्रतिशत देती है। इसका अध्ययन करें और तय करें कि दिए गए कथनों में से कौन-से आँकड़ों से निष्कर्षित किए जा सकते हैं।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Punctuality of four zones",
+          "hi": "चार ज़ोनों की समयपालनता"
+        },
+        "columns": [
+          {
+            "en": "Zone",
+            "hi": "ज़ोन"
+          },
+          {
+            "en": "Scheduled trains (2025)",
+            "hi": "निर्धारित ट्रेनें (2025)"
+          },
+          {
+            "en": "On-time % (2024)",
+            "hi": "समय पर % (2024)"
+          },
+          {
+            "en": "On-time % (2025)",
+            "hi": "समय पर % (2025)"
+          }
+        ],
+        "rows": [
+          [
+            "K",
+            "800",
+            "78",
+            "82"
+          ],
+          [
+            "L",
+            "600",
+            "85",
+            "84"
+          ],
+          [
+            "M",
+            "500",
+            "80",
+            "88"
+          ],
+          [
+            "N",
+            "900",
+            "90",
+            "91"
+          ]
+        ],
+        "note": {
+          "en": "On-time % = on-time trains ÷ scheduled trains × 100",
+          "hi": "समय पर % = समय पर चली ट्रेनें ÷ निर्धारित ट्रेनें × 100"
+        }
+      }
+    ],
+    "group": "SM_DI_B6"
+  },
+  {
+    "id": "SM_DI_128",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Drawing Inferences",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Which of the following can be inferred from the table?\nI. The overall on-time percentage of the four zones taken together in 2025 was 86.25%.\nII. In 2025, Zone N ran more than twice as many trains on time as Zone M.",
+    "questionHi": "तालिका से निम्नलिखित में से क्या निष्कर्षित किया जा सकता है?\nI. 2025 में चारों ज़ोनों का मिलाकर समग्र समय पर प्रतिशत 86.25% था।\nII. 2025 में ज़ोन N ने ज़ोन M की तुलना में दोगुने से अधिक ट्रेनें समय पर चलाईं।",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "optionsHi": [
+      "केवल I",
+      "केवल II",
+      "I और II दोनों",
+      "न तो I और न ही II"
+    ],
+    "correctAnswer": "Neither I nor II",
+    "correctAnswerHi": "न तो I और न ही II",
+    "explanation": "I: 86.25% is the simple average of the four percentages; the true overall figure is weighted: 2419 ÷ 2800 × 100 ≈ 86.39%, so I is false. II: N = 819, M = 440, and 2 × 440 = 880 > 819, so II is false. Answer: Neither I nor II.",
+    "explanationHi": "I: 86.25% चारों प्रतिशतों का साधारण औसत है; सही समग्र आँकड़ा भारित है: 2419 ÷ 2800 × 100 ≈ 86.39%, अतः I गलत है। II: N = 819, M = 440, और 2 × 440 = 880 > 819, अतः II गलत है। उत्तर: न तो I और न ही II।",
+    "passage": "The table gives the number of scheduled trains in 2025 and the on-time percentage in 2024 and 2025 for four railway zones K, L, M and N. Study it and decide which of the given statements can be inferred from the data.",
+    "passageHi": "तालिका चार रेलवे ज़ोनों K, L, M और N के लिए 2025 में निर्धारित ट्रेनों की संख्या तथा 2024 और 2025 में समय पर चलने का प्रतिशत देती है। इसका अध्ययन करें और तय करें कि दिए गए कथनों में से कौन-से आँकड़ों से निष्कर्षित किए जा सकते हैं।",
+    "figures": [
+      {
+        "kind": "table",
+        "title": {
+          "en": "Punctuality of four zones",
+          "hi": "चार ज़ोनों की समयपालनता"
+        },
+        "columns": [
+          {
+            "en": "Zone",
+            "hi": "ज़ोन"
+          },
+          {
+            "en": "Scheduled trains (2025)",
+            "hi": "निर्धारित ट्रेनें (2025)"
+          },
+          {
+            "en": "On-time % (2024)",
+            "hi": "समय पर % (2024)"
+          },
+          {
+            "en": "On-time % (2025)",
+            "hi": "समय पर % (2025)"
+          }
+        ],
+        "rows": [
+          [
+            "K",
+            "800",
+            "78",
+            "82"
+          ],
+          [
+            "L",
+            "600",
+            "85",
+            "84"
+          ],
+          [
+            "M",
+            "500",
+            "80",
+            "88"
+          ],
+          [
+            "N",
+            "900",
+            "90",
+            "91"
+          ]
+        ],
+        "note": {
+          "en": "On-time % = on-time trains ÷ scheduled trains × 100",
+          "hi": "समय पर % = समय पर चली ट्रेनें ÷ निर्धारित ट्रेनें × 100"
+        }
+      }
+    ],
+    "group": "SM_DI_B6"
+  },
+  {
+    "id": "SM_DI_129",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Textual Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "Foodgrains formed what percentage of the division's total freight loading in 2025?",
+    "questionHi": "2025 में मंडल के कुल माल लदान में खाद्यान्न का प्रतिशत कितना था?",
+    "options": [
+      "25%",
+      "41.67%",
+      "20%",
+      "30%"
+    ],
+    "optionsHi": [
+      "25%",
+      "41.67%",
+      "20%",
+      "30%"
+    ],
+    "correctAnswer": "25%",
+    "correctAnswerHi": "25%",
+    "explanation": "Coal = 40% of 80 = 32 MT; remainder = 48 MT; iron ore = 48 ÷ 4 = 12 MT; cement = 16 MT; foodgrains = 48 − 12 − 16 = 20 MT. Share = 20/80 × 100 = 25%. (20/48 = 41.67% uses the remainder as the base.)",
+    "explanationHi": "कोयला = 80 का 40% = 32 MT; शेष = 48 MT; लौह अयस्क = 48 ÷ 4 = 12 MT; सीमेंट = 16 MT; खाद्यान्न = 48 − 12 − 16 = 20 MT। हिस्सा = 20/80 × 100 = 25%। (20/48 = 41.67% में शेष को आधार माना गया है।)",
+    "passage": "Read the paragraph and answer the questions. In 2025, a railway division loaded 80 million tonnes (MT) of freight. Coal made up 40% of the total loading. Of the remaining freight, one-fourth was iron ore. Cement accounted for 16 MT, and the rest was foodgrains.",
+    "passageHi": "अनुच्छेद पढ़ें और प्रश्नों के उत्तर दें। 2025 में एक रेलवे मंडल ने 80 मिलियन टन (MT) माल का लदान किया। कुल लदान में कोयले का हिस्सा 40% था। शेष माल का एक-चौथाई लौह अयस्क था। सीमेंट 16 MT था और बाकी खाद्यान्न था।",
+    "group": "SM_DI_B7"
+  },
+  {
+    "id": "SM_DI_130",
+    "type": "mcq",
+    "category": "Data Analysis & Interpretation",
+    "subCategory": "Textual Data",
+    "examTag": [
+      "Station Master"
+    ],
+    "question": "If coal loading rises by 50% in 2026 while the loading of every other commodity stays the same as in 2025, what will be coal's share of the total loading in 2026?",
+    "questionHi": "यदि 2026 में कोयले का लदान 50% बढ़ जाए जबकि अन्य सभी वस्तुओं का लदान 2025 के समान रहे, तो 2026 में कुल लदान में कोयले का हिस्सा कितना होगा?",
+    "options": [
+      "60%",
+      "50%",
+      "48%",
+      "45%"
+    ],
+    "optionsHi": [
+      "60%",
+      "50%",
+      "48%",
+      "45%"
+    ],
+    "correctAnswer": "50%",
+    "correctAnswerHi": "50%",
+    "explanation": "Coal 2026 = 32 × 1.5 = 48 MT. Others = 48 MT (unchanged). Total = 96 MT. Share = 48/96 × 100 = 50%. (60% wrongly multiplies the 40% share by 1.5; the total also grows.)",
+    "explanationHi": "2026 में कोयला = 32 × 1.5 = 48 MT। अन्य = 48 MT (अपरिवर्तित)। कुल = 96 MT। हिस्सा = 48/96 × 100 = 50%। (60% में 40% हिस्से को ही 1.5 से गुणा कर दिया गया है; कुल भी बढ़ता है।)",
+    "passage": "Read the paragraph and answer the questions. In 2025, a railway division loaded 80 million tonnes (MT) of freight. Coal made up 40% of the total loading. Of the remaining freight, one-fourth was iron ore. Cement accounted for 16 MT, and the rest was foodgrains.",
+    "passageHi": "अनुच्छेद पढ़ें और प्रश्नों के उत्तर दें। 2025 में एक रेलवे मंडल ने 80 मिलियन टन (MT) माल का लदान किया। कुल लदान में कोयले का हिस्सा 40% था। शेष माल का एक-चौथाई लौह अयस्क था। सीमेंट 16 MT था और बाकी खाद्यान्न था।",
+    "group": "SM_DI_B7"
+  }
+]

@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 import { matchesSubCategory, SYLLABUS } from '../data/syllabus';
+import { QuestionFigures, QuestionNote } from './DataFigure';
+import { PassageBlock } from './QuestionExtras';
 import type {
   ExamCategory,
   ExamLanguage,
@@ -80,7 +82,7 @@ export const QuestionBankView: React.FC<QuestionBankViewProps> = ({
 
   const subCategoriesForSelect = useMemo(() => {
     if (selectedCategory === 'All') {
-      return SYLLABUS.flatMap((c) => c.subCategories);
+      return Array.from(new Set(SYLLABUS.flatMap((c) => c.subCategories)));
     }
     return (
       SYLLABUS.find((c) => c.category === selectedCategory)?.subCategories ?? []
@@ -401,6 +403,9 @@ export const QuestionBankView: React.FC<QuestionBankViewProps> = ({
                 </div>
 
                 <div className="mt-3 space-y-1">
+                  <PassageBlock passage={q.passage} passageHi={q.passageHi} images={q.passageImages} />
+                  <QuestionNote note={q.note} noteHi={q.noteHi} />
+                  <QuestionFigures figures={q.figures} />
                   {(language === 'hi' || language === 'both') && q.questionHi && (
                     <p className="text-sm font-semibold leading-relaxed text-slate-900">
                       {q.questionHi}

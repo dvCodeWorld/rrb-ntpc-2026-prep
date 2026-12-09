@@ -26,6 +26,7 @@ import type {
 } from '../types/exam';
 import { evaluateTestAttempt, formatDuration, isAnswerCorrect } from '../utils/scoring';
 import { AskedInChips, ImageList, PassageBlock, SourceNotes } from './QuestionExtras';
+import { QuestionFigures, QuestionNote } from './DataFigure';
 
 interface ExamSimulatorProps {
   config: TestConfig;
@@ -506,6 +507,8 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({
               passageHi={currentQuestion.passageHi}
               images={currentQuestion.passageImages}
             />
+            <QuestionNote note={currentQuestion.note} noteHi={currentQuestion.noteHi} />
+            <QuestionFigures key={currentQuestion.group ?? currentQuestion.id} figures={currentQuestion.figures} />
 
             {/* Question Stem */}
             <div className="space-y-2">

@@ -57,39 +57,20 @@ export const QuestionFilters: React.FC<{
   facets: Facets | null;
   /** show the "hide last 6 days" checkbox (the Custom Test page has its own) */
   showHideRecent?: boolean;
-  /**
-   * Only offer options that occur in this set of questions (e.g. the saved list): an option with no
-   * question behind it is hidden unless it is already selected. Counts still follow `facets`.
-   */
-  limit?: { facets: Facets; shifts: Set<number> } | null;
-}> = ({ index, filter: f, onChange, facets, showHideRecent = true, limit = null }) => {
+}> = ({ index, filter: f, onChange, facets, showHideRecent = true }) => {
   const set = (patch: Partial<QFilter>) => onChange({ ...f, ...patch });
   const [shiftQuery, setShiftQuery] = useState('');
   const [shiftsOpen, setShiftsOpen] = useState(f.sittings.length > 0);
 
-  /** Is this option worth showing? Always without a limit, or when it is already selected. */
-  const offer = <K,>(map: Map<K, number> | undefined, key: K, selected: boolean) =>
-    !limit || selected || (map?.get(key) ?? 0) > 0;
-  const lf = limit?.facets;
-
   const latest = index.years[index.years.length - 1];
   const recent = recentYears(index);
-  const yearsDesc = [...index.years].sort((a, b) => b - a).filter((y) => offer(lf?.years, y, f.years.includes(y)));
-  const allRanges: Array<{ label: string; years: number[] }> = [
+  const yearsDesc = [...index.years].sort((a, b) => b - a);
+  const ranges: Array<{ label: string; years: number[] }> = [
     { label: 'All years', years: [] },
     { label: `${latest} only`, years: [latest] },
     ...(recent.length > 1 ? [{ label: `${recent[0]}–${latest}`, years: recent }] : []),
     { label: `2021–${latest}`, years: index.years.filter((y) => y >= 2021) },
   ];
-  // with a limit, a range is useful only if it narrows the list without emptying it
-  const ranges = limit
-    ? allRanges.filter(
-        (r) =>
-          r.years.length === 0 ||
-          sameSet(f.years, r.years) ||
-          (r.years.some((y) => (lf?.years.get(y) ?? 0) > 0) && yearsDesc.some((y) => !r.years.includes(y))),
-      )
-    : allRanges;
 
   // exam shifts that match the other exam filters, newest first
   const shiftOptions = useMemo(() => {
@@ -98,52 +79,27 @@ export const QuestionFilters: React.FC<{
     return index.sittings
       .map((s, i) => ({ s, i, label: shortSitting(index, i) }))
       .filter(
-        ({ s, i, label }) =>
+        ({ s, label }) =>
           (years.size === 0 || (s.y !== null && years.has(s.y))) &&
           (f.stage === 'any' || s.s === f.stage) &&
           (f.level === 'any' || s.lv === f.level) &&
           (f.cens.length === 0 || f.cens.includes(s.cen)) &&
-          (!limit || limit.shifts.has(i) || f.sittings.includes(i)) &&
           (!needle || label.toLowerCase().includes(needle) || s.d.includes(needle)),
       )
       .sort((a, b) => b.s.d.localeCompare(a.s.d) || startMinutes(a.s.t) - startMinutes(b.s.t));
-  }, [index, f.years, f.stage, f.level, f.cens, f.sittings, shiftQuery, limit]);
+  }, [index, f.years, f.stage, f.level, f.cens, shiftQuery]);
 
-  const allCens = useMemo(
+  const cens = useMemo(
     () => Array.from(new Set(index.sittings.map((s) => s.cen).filter(Boolean))).sort(),
     [index],
   );
-  const cens = allCens.filter((cen) => offer(lf?.cens, cen, f.cens.includes(cen)));
 
   const topicGroups = useMemo(() => {
     const available = new Set(index.topics);
     return SYLLABUS.filter(
       (s) => PYQ_CATEGORIES.includes(s.category) && (f.categories.length === 0 || f.categories.includes(s.category)),
-    )
-      .map((s) => ({
-        category: s.category,
-        topics: s.subCategories.filter(
-          (t) => available.has(t) && (!limit || f.topics.includes(t) || (limit.facets.topics.get(t) ?? 0) > 0),
-        ),
-      }))
-      .filter((g) => g.topics.length > 0);
-  }, [index, f.categories, f.topics, limit]);
-  const sections = PYQ_CATEGORIES.filter((cat) => offer(lf?.categories, cat, f.categories.includes(cat)));
-  const showUntagged = offer(lf?.topics, UNTAGGED, f.topics.includes(UNTAGGED));
-  // option lists for the smaller groups, trimmed to what the limited set has
-  const stages = (['CBT-1', 'CBT-2'] as const).filter((s) => offer(lf?.stage, s, f.stage === s));
-  const levels = (['Graduate', 'Undergraduate'] as const).filter((l) => offer(lf?.level, l, f.level === l));
-  const langs = (['en', 'hi'] as const).filter((v) => offer(lf?.lang, v, f.paperLang === v));
-  const imageKinds = (['with', 'without'] as const).filter((v) => offer(lf?.images, v, f.images === v));
-  const repeats = [-1, 2, 3, 4].filter((n) => offer(lf?.repeat, n, f.repeat === n));
-  const caKinds = (['only', 'hideOutdated', 'hideAll'] as CurrentAffairs[]).filter((v) =>
-    offer(lf?.currentAffairs, v, f.currentAffairs === v),
-  );
-  const statuses = (['unseen', 'seen', 'wrong', 'everWrong', 'correct', 'skipped', 'recent'] as MyStatus[]).filter(
-    (s) => offer(lf?.status, s, f.status === s),
-  );
-  // a choice between one real option and "Any" filters nothing, so the field is left out
-  const worth = (n: number, selected: boolean) => !limit || selected || n > 1;
+    ).map((s) => ({ category: s.category, topics: s.subCategories.filter((t) => available.has(t)) }));
+  }, [index, f.categories]);
 
   const c = <K,>(map: Map<K, number> | undefined, key: K) => (facets ? (map?.get(key) ?? 0) : undefined);
 
